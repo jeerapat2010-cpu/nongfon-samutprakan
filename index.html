@@ -900,7 +900,7 @@ html.intro-on #intro{display:block}
   </div>
   <div class="card pm-card">
     <div class="province-title">🗺️ แผนที่ฝุ่น PM2.5 สมุทรปราการ</div>
-    <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ แตะที่วงกลมเพื่อดูรายละเอียด</div>
+    <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ แตะที่วงกลมเพื่อดูรายละเอียด <span id="pmMapAsOf"></span></div>
     <div id="pmMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div>
     <div id="pmLegend" class="pm-legend"></div>
   </div>
@@ -946,7 +946,7 @@ html.intro-on #intro{display:block}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.0</b> • ปรับปรุงล่าสุด 17 พฤศจิกายน 2569 (17 NOV 2026)<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.1</b> • ปรับปรุงล่าสุด 2 ธันวาคม 2569 เวลา 04:31 น. (2 DEC 2026)<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1340,6 +1340,7 @@ async function loadPM(){
   });
   pmStations=(j.stations||[]).filter(x=>typeof x.pm25==='number'&&fresh(x.time));
  }
+ try{if(window.nfApplyLive)window.nfApplyLive()}catch(e){}
  renderPM();
 }
 function renderPM(){
@@ -1355,6 +1356,10 @@ function renderPM(){
  }
  const top=[...rows].sort((a,b)=>b.now-a.now)[0], lv=pmLevel(top.now);
  note.textContent=(nMeas?`📍 ค่าวัดจริงจากสถานีตรวจวัด คพ. (Air4Thai) ${nMeas}/${rows.length} อำเภอ ส่วนที่เหลือใช้ค่าแบบจำลอง`:'🧪 ตอนนี้ใช้ค่าแบบจำลอง (ยังไม่มีค่าวัดจริงจากสถานีใกล้เคียง)')+' • เฉลี่ย 24 ชม./แนวโน้มมาจากแบบจำลอง • อัปเดต '+formatThaiTime(new Date());
+ {const ts=rows.filter(d=>d.src==='measured'&&d.station&&d.station.time).map(d=>Date.parse(d.station.time)).filter(Number.isFinite);
+  const t=ts.length?new Date(Math.max(...ts)).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}):null;
+  if(t)note.textContent+=` • ค่าวัดจริงล่าสุด ${t} น.`;
+  const mn=document.getElementById('pmMapAsOf');if(mn)mn.textContent=(t?`• ค่าวัดจริง ณ ${t} น. `:'')+'• ค่าอำเภอ = สถานีวัดที่ใกล้ที่สุดภายใน 15 กม. (ถ้าไม่มีใช้ค่าแบบจำลอง)'}
  sum.hidden=false;
  sum.innerHTML=`${top.now>37.5?'⚠️':'😷'} สูงสุดตอนนี้: ${top.name} ${top.now.toFixed(1)} µg/m³ (${lv.label})<small>${lv.tip}</small>`;
  grid.innerHTML=rows.map(d=>{
@@ -1372,7 +1377,7 @@ function renderPM(){
   </div>`}).join('');
  if(typeof renderPMMap==='function')renderPMMap();
 }
-async function refresh(){loadPM();if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
+async function refresh(){loadPM().finally(()=>{try{if(window.nfAirFetch)window.nfAirFetch(false)}catch(e){}});if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
 function tierThai(t){return t==='severe'?'ฝนหนัก/รุนแรง':t==='imminent'?'ฝนใกล้ถึง':t==='prepare'?'เตรียมรับฝน':t==='early'?'เฝ้าระวัง':'แจ้งเตือน'}
 function pushStatusThai(s){return s==='sent'?'ส่งสำเร็จ ✅':'ส่งไม่สำเร็จ ⚠️'}
 function severityHistoryThai(s){return s==='very_heavy'?'หนักมาก':s==='heavy'?'หนัก':s==='moderate'?'ปานกลาง':s==='light'?'เบา':'ยังไม่ชัด'}
@@ -1863,6 +1868,28 @@ function parseObs(s){
  const m={};AIRKEYS.forEach(([k])=>{m[k]=val(k)});
  return{id:s.stationID,name:(s.nameTH||s.nameEN||s.stationID||'').trim(),area:(s.areaTH||'').trim(),lat:+s.lat,lon:+s.long,ms,m};
 }
+/* ===== ค่าฝุ่นรายอำเภอ = จากสถานีสดชุดเดียวกับการ์ดด้านบน (สถานีที่ใกล้ที่สุดภายใน 15 กม.) ===== */
+const PM_RADIUS=15,PM_FRESH_MS=3*3600e3;
+function applyLivePM(){
+ if(typeof pmCache==='undefined'||!pmCache||!air.stations.length)return false;
+ const now=Date.now();
+ const fresh=air.stations.filter(s=>Number.isFinite(s.ms)&&now-s.ms<=PM_FRESH_MS&&s.ms-now<3600e3&&s.m.PM25&&Number.isFinite(s.lat)&&Number.isFinite(s.lon));
+ if(!fresh.length)return false;
+ pmCache.forEach((row,i)=>{
+  const D=DISTRICTS[i];if(!D)return;
+  let b=null;fresh.forEach(s=>{const d=km(D.lat,D.lon,s.lat,s.lon);if(d<=PM_RADIUS&&(!b||d<b.d))b={s,d}});
+  if(b){
+   if(row.src!=='measured')row.modelNow=row.now;
+   row.now=b.s.m.PM25.v;row.src='measured';
+   row.station={name:String(b.s.name||'').trim(),km:+b.d.toFixed(1),time:new Date(b.s.ms).toISOString()};
+  }else if(row.src==='measured'){
+   row.now=row.modelNow;row.src='model';delete row.station;
+  }
+ });
+ pmStations=fresh.map(s=>({name:s.name,area:s.area,lat:s.lat,lon:s.lon,pm25:s.m.PM25.v,time:new Date(s.ms).toISOString()}));
+ return true;
+}
+window.nfApplyLive=applyLivePM;
 async function airFetch(manual){
  if(airBusy)return;airBusy=true;
  const btn=$('airUpdate');if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึง…'}
@@ -1882,6 +1909,7 @@ async function airFetch(manual){
   }catch(e2){air.err=String(e2&&e2.message||e2)}
  }
  air.t=new Date();
+ try{if(applyLivePM()&&typeof renderPM==='function')renderPM()}catch(e){}
  try{
   const j=await jget('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+DISTRICTS.map(d=>d.lat).join(',')+'&longitude='+DISTRICTS.map(d=>d.lon).join(',')+'&hourly=pm2_5&forecast_days=2&timezone=Asia%2FBangkok',15000);
   const arr=Array.isArray(j)?j:[j],now=Date.now();let best=null;
@@ -1895,15 +1923,16 @@ function airRender(){
  const root=$('airLive');if(!root)return;
  const now=Date.now(),fresh=air.stations.filter(s=>Number.isFinite(s.ms)&&now-s.ms<=3*3600e3&&s.m.PM25);
  const top=[...fresh].sort((a,b)=>b.m.PM25.v-a.m.PM25.v)[0];
+ const rowsD=((typeof pmCache!=='undefined'&&pmCache)||[]).filter(d=>d.now!=null),topD=[...rowsD].sort((a,b)=>b.now-a.now)[0];
  const rp=refPoint();
  let near=null;fresh.forEach(s=>{const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
  const model=(typeof pmCache!=='undefined'&&pmCache||[]).map(d=>d.modelNow!=null?d.modelNow:(d.src==='model'?d.now:null)).filter(v=>v!=null);
  const mmax=model.length?Math.max(...model):null;
  const k=[];
- k.push(top?`<div class="air-kpi"><span>PM2.5 สูงสุดในจังหวัด</span><b style="color:${pm25Col(top.m.PM25.v)}">${top.m.PM25.v.toFixed(0)}</b><small>${esc(top.name)}</small></div>`:`<div class="air-kpi"><span>PM2.5 สูงสุดในจังหวัด</span><b>—</b><small>ไม่มีข้อมูลสถานีที่สดพอ</small></div>`);
+ k.push(topD?`<div class="air-kpi"><span>PM2.5 สูงสุดใน 6 อำเภอ</span><b style="color:${pm25Col(topD.now)}">${topD.now.toFixed(1)}</b><small>อ.${esc(topD.short||topD.name)} • ${topD.src==='measured'&&topD.station?esc(topD.station.name):'ค่าแบบจำลอง'}</small></div>`:`<div class="air-kpi"><span>PM2.5 สูงสุดใน 6 อำเภอ</span><b>—</b><small>ยังไม่มีข้อมูลรายอำเภอ</small></div>`);
  k.push(`<div class="air-kpi"><span>สถานีที่มีข้อมูล (≤3 ชม.)</span><b>${fresh.length}<small style="display:inline;font-size:13px"> / ${air.stations.length}</small></b><small>${air.err&&!air.stations.length?'ดึงไม่สำเร็จ':'สถานีในสมุทรปราการ'}</small></div>`);
- if(near&&near.d<=25)k.push(`<div class="air-kpi"><span>${rp.user?'ที่คุณอยู่':'อำเภอที่เลือก'} (สถานีใกล้สุด)</span><b style="color:${pm25Col(near.s.m.PM25.v)}">${near.s.m.PM25.v.toFixed(0)}</b><small>${esc(near.s.name)} • ${near.d.toFixed(1)} กม.</small></div>`);
- else k.push(`<div class="air-kpi"><span>${rp.user?'ที่คุณอยู่':'อำเภอที่เลือก'}</span><b>—</b><small>ไม่มีสถานีวัดจริงใน 25 กม.</small></div>`);
+ if(near&&near.d<=PM_RADIUS)k.push(`<div class="air-kpi"><span>${rp.user?'ที่คุณอยู่':'อำเภอที่เลือก'} (สถานีใกล้สุด)</span><b style="color:${pm25Col(near.s.m.PM25.v)}">${near.s.m.PM25.v.toFixed(1)}</b><small>${esc(near.s.name)} • ${near.d.toFixed(1)} กม.</small></div>`);
+ else k.push(`<div class="air-kpi"><span>${rp.user?'ที่คุณอยู่':'อำเภอที่เลือก'}</span><b>—</b><small>ไม่มีสถานีวัดจริงใน 15 กม.</small></div>`);
  k.push(`<div class="air-kpi"><span>โมเดลสูงสุด (CAMS)</span><b style="color:${mmax!=null?pm25Col(mmax):'#789'}">${mmax!=null?mmax.toFixed(0):'—'}</b><small>ค่าพยากรณ์รายอำเภอ</small></div>`);
  k.push(`<div class="air-kpi" style="grid-column:1/-1"><span>พยากรณ์สูงสุดใน 24 ชม. ข้างหน้า</span><b style="color:${air.fc?pm25Col(air.fc.v):'#789'}">${air.fc?air.fc.v.toFixed(0):'—'}<small style="display:inline;font-size:12px"> µg/m³</small></b><small>${air.fc?`อ.${esc(DISTRICTS[air.fc.i].name)} เวลา ~${hhmm(new Date(air.fc.ms))} น. (Open-Meteo CAMS)`:'ดึงพยากรณ์ไม่สำเร็จ'}</small></div>`);
  $('airKpis').innerHTML=k.join('');
@@ -1914,7 +1943,7 @@ function airRender(){
  $('airList').innerHTML=rows.length?rows.map(s=>{
   const x=s.m[airKey],col=airKey==='PM25'&&!x.c?pm25Col(x.v):(AIRCOL[x.c]||'#9aa7b0'),old=!(Number.isFinite(s.ms)&&now-s.ms<=3*3600e3);
   return `<div class="air-row" style="${old?'opacity:.55':''}"><i style="background:${col}"></i><div class="nm">${esc(s.name)}<small>${esc(s.area)} • ${Number.isFinite(s.ms)?hhmm(new Date(s.ms))+' น.':'—'}${old?' (เก่ากว่า 3 ชม.)':''}</small></div><b>${airKey==='CO'||airKey==='AQI'?x.v:x.v.toFixed(airKey==='PM25'||airKey==='PM10'?0:1)}<small style="font-size:10px;font-weight:700"> ${unit}</small></b></div>`}).join(''):'<div class="province-note">ไม่มีสถานีที่รายงานค่านี้ในตอนนี้</div>';
- $('airMeta').innerHTML=`ข้อมูลล่าสุด ${air.t?hhmm(air.t)+' น.':'—'} • แหล่งที่มา: ${esc(air.src||'—')}${air.err&&air.stations.length?` <i>(${esc(air.err)})</i>`:''}<br>เทียบแหล่งอื่น: <a href="https://www.iqair.com/thailand/samut-prakan" target="_blank" rel="noopener">IQAir สมุทรปราการ</a> • <a href="http://air4thai.com" target="_blank" rel="noopener">Air4Thai</a> • <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo CAMS</a>`;
+ $('airMeta').innerHTML=`ดึงข้อมูลเมื่อ ${air.t?hhmm(air.t)+' น.':'—'} (แผนที่และรายอำเภอใช้ข้อมูลชุดเดียวกันนี้) • แหล่งที่มา: ${esc(air.src||'—')}${air.err&&air.stations.length?` <i>(${esc(air.err)})</i>`:''}<br>เทียบแหล่งอื่น: <a href="https://www.iqair.com/thailand/samut-prakan" target="_blank" rel="noopener">IQAir สมุทรปราการ</a> • <a href="http://air4thai.com" target="_blank" rel="noopener">Air4Thai</a> • <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo CAMS</a>`;
 }
 function airTick(){const c=$('airClock');if(c){const d=new Date();c.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}}
 setInterval(()=>{const pg=$('pagePM');if(pg&&!pg.hidden)airTick()},1000);
@@ -1922,6 +1951,7 @@ setInterval(()=>{const pg=$('pagePM');if(pg&&!pg.hidden&&!document.hidden)airFet
 if($('airUpdate'))$('airUpdate').onclick=()=>airFetch(true);
 document.addEventListener('userloc',()=>{if(airOpened)airRender()});
 window.nfAskGPS=askGPS;window.nfOpenPicker=openPicker;window.nfSetLoc=setLoc;window.nfLoc=()=>userLoc;window.nfRef=refPoint;
+window.nfAirFetch=airFetch;
 window.airOpen=function(){airTick();drawPin();if(!airOpened||!air.t||Date.now()-air.t.getTime()>10*60*1000){airOpened=true;airFetch(false)}else airRender()};
 
 /* ---------- 3) ศูนย์แจ้งภัย 11 หมวด ---------- */
