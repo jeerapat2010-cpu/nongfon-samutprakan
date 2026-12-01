@@ -352,6 +352,9 @@ html.intro-on #intro{display:block}
 
 /* ===== PM map ===== */
 .pm-map{height:400px;border-radius:18px;overflow:hidden;margin-top:10px;border:2px solid #f1dfc9;background:#eef3f6}
+.pm-switch{display:flex;gap:8px;margin:6px 0 2px}
+.pm-switch button{font-family:inherit;font-weight:900;font-size:13px;border:0;border-radius:999px;padding:7px 16px;background:#f1e6d8;color:#7a5c3c;cursor:pointer}
+.pm-switch button.on{background:#238ff3;color:#fff;box-shadow:0 3px 0 #1668b3}
 .pm-map-fail{padding:30px 16px;text-align:center;color:#7a5c3c;font-weight:800;font-size:14px}
 .pm-pin{min-width:36px;height:36px;padding:0 3px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:14px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .pm-pop{font-family:inherit;line-height:1.5;min-width:150px}
@@ -889,6 +892,13 @@ html.intro-on #intro{display:block}
   </div>
 
   <div id="pagePM" class="page" hidden>
+  <div class="card pm-card">
+    <div class="province-title" id="pmMapTitle">🗺️ แผนที่ฝุ่น PM2.5 สมุทรปราการ</div>
+    <div class="pm-switch" id="pmMapSwitch"><button type="button" data-k="PM25" class="on">PM2.5</button><button type="button" data-k="PM10">PM10</button></div>
+    <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ (สี่เหลี่ยมเล็ก = สถานีวัด) แตะที่วงกลมเพื่อดูรายละเอียด <span id="pmMapAsOf"></span></div>
+    <div id="pmMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div>
+    <div id="pmLegend" class="pm-legend"></div>
+  </div>
   <div class="card pm-card air-live" id="airLive">
     <div class="province-title">📡 เฝ้าระวังฝุ่นสด สมุทรปราการ</div>
     <div class="air-top"><span class="air-clock" id="airClock">--:--:--</span><button type="button" class="up" id="airUpdate">⟳ ดึงค่าล่าสุด</button></div>
@@ -898,13 +908,6 @@ html.intro-on #intro{display:block}
     <div class="air-list" id="airList"></div>
     <div class="pm-foot" id="airMeta"></div>
   </div>
-  <div class="card pm-card">
-    <div class="province-title">🗺️ แผนที่ฝุ่น PM2.5 สมุทรปราการ</div>
-    <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ แตะที่วงกลมเพื่อดูรายละเอียด <span id="pmMapAsOf"></span></div>
-    <div id="pmMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div>
-    <div id="pmLegend" class="pm-legend"></div>
-  </div>
-
   <div class="card pm-card" id="pmCard">
     <div class="province-title">😷 ฝุ่น PM2.5 รายอำเภอ</div>
     <div class="province-note" id="pmNote">กำลังโหลดข้อมูลฝุ่น…</div>
@@ -946,7 +949,7 @@ html.intro-on #intro{display:block}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.1</b> • ปรับปรุงล่าสุด 2 ธันวาคม 2569 เวลา 04:31 น. (2 DEC 2026)<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.2</b> • ปรับปรุงล่าสุด 2 ธันวาคม 2569 เวลา 05:21 น. (2 DEC 2026)<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1299,7 +1302,7 @@ const PM_LEVELS=[
  {max:Infinity,label:'มีผลกระทบต่อสุขภาพ',color:'#e5484d',range:'มากกว่า 75',tip:'ทุกคนควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก N95'}
 ];
 const pmLevel=v=>PM_LEVELS.find(l=>v<=l.max);
-const pmApi=()=>`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${DISTRICTS.map(d=>d.lat).join(',')}&longitude=${DISTRICTS.map(d=>d.lon).join(',')}&current=pm2_5&hourly=pm2_5&past_days=1&forecast_days=2&timezone=Asia%2FBangkok`;
+const pmApi=()=>`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${DISTRICTS.map(d=>d.lat).join(',')}&longitude=${DISTRICTS.map(d=>d.lon).join(',')}&current=pm2_5,pm10&hourly=pm2_5&past_days=1&forecast_days=2&timezone=Asia%2FBangkok`;
 let pmCache=null,pmStations=[];
 const OBS_MAX_AGE_MS=3.5*3600e3;
 async function loadPM(){
@@ -1324,10 +1327,11 @@ async function loadPM(){
    const cur=x.current?.pm2_5;
    const avg24=past.length?past.reduce((a,b)=>a+b,0)/past.length:null;
    const max6=next.length?Math.max(...next):null;
-   return {name:d.name,short:d.short,now:cur==null?(past.length?past[past.length-1]:null):cur,avg24,max6,src:'model'};
+   const c10=x.current&&Number.isFinite(x.current.pm10)?x.current.pm10:null;
+   return {name:d.name,short:d.short,now:cur==null?(past.length?past[past.length-1]:null):cur,avg24,max6,src:'model',now10:c10,model10:c10,src10:'model'};
   });
  }else{
-  pmCache=DISTRICTS.map(d=>({name:d.name,short:d.short,now:null,avg24:null,max6:null,src:'model'}));
+  pmCache=DISTRICTS.map(d=>({name:d.name,short:d.short,now:null,avg24:null,max6:null,src:'model',now10:null,model10:null,src10:'model'}));
  }
  // 2) ค่าวัดจริง Air4Thai (ไฟล์ที่ GitHub Actions ดึงให้ทุกชั่วโมง) ทับค่าโมเดลเมื่อสถานีใกล้และข้อมูลยังสด
  pmStations=[];
@@ -1502,11 +1506,25 @@ function loadLeaflet(){
  });
  return _leafP;
 }
+const PM10_LEVELS=[
+ {max:50,label:'ดีมาก',color:'#2fb7e8',range:'0–50',tip:'อากาศดีมาก'},
+ {max:80,label:'ดี',color:'#3cc47c',range:'51–80',tip:'อากาศดี'},
+ {max:120,label:'ปานกลาง',color:'#e0a800',fg:'#3a2a00',range:'81–120',tip:'กลุ่มเสี่ยงควรสังเกตอาการผิดปกติ'},
+ {max:180,label:'เริ่มมีผลกระทบ',color:'#ff8a3d',range:'121–180',tip:'กลุ่มเสี่ยงควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก'},
+ {max:Infinity,label:'มีผลกระทบต่อสุขภาพ',color:'#e5484d',range:'มากกว่า 180',tip:'ทุกคนควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก'}
+];
+const pmLevel10=v=>PM10_LEVELS.find(l=>v<=l.max);
+let pmMapKey='PM25';
 function renderPMLegend(){
  const el=document.getElementById('pmLegend');if(!el)return;
- el.innerHTML=PM_LEVELS.map(l=>`<div><i style="background:${l.color}"></i><span><b>${l.label}</b> (${l.range} µg/m³)<br>${l.tip}</span></div>`).join('');
+ const is10=pmMapKey==='PM10',lv=is10?PM10_LEVELS:PM_LEVELS;
+ el.innerHTML=lv.map(l=>`<div><i style="background:${l.color}"></i><span><b>${l.label}</b> (${l.range} µg/m³)<br>${l.tip}</span></div>`).join('');
+ const t=document.getElementById('pmMapTitle');if(t)t.textContent=`🗺️ แผนที่ฝุ่น ${is10?'PM10':'PM2.5'} สมุทรปราการ`;
+ document.querySelectorAll('#pmMapSwitch button').forEach(b=>b.classList.toggle('on',b.dataset.k===pmMapKey));
 }
+function setPMMapKey(k){pmMapKey=k;renderPMLegend();renderPMMap();try{gaEvent('pm_map_'+k.toLowerCase())}catch(e){}}
 function initPMMap(){
+ document.querySelectorAll('#pmMapSwitch button').forEach(b=>{b.onclick=()=>setPMMapKey(b.dataset.k)});
  renderPMLegend();
  const el=document.getElementById('pmMap');if(!el)return;
  if(pmMap){setTimeout(()=>{pmMap.invalidateSize();fitPMMap()},60);renderPMMap();return}
@@ -1535,21 +1553,29 @@ function fitPMMap(){
 function renderPMMap(){
  if(!pmMap||!pmLayer)return;
  pmLayer.clearLayers();
+ const is10=pmMapKey==='PM10',lvf=is10?pmLevel10:pmLevel;
+ const tm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
  (pmCache||[]).forEach((d,i)=>{
-  if(d.now==null)return;
-  const D=DISTRICTS[i],l=pmLevel(d.now),fg=l.fg||'#fff';
-  L.circle([D.lat,D.lon],{radius:4800,color:l.color,weight:1.5,fillColor:l.color,fillOpacity:.28}).addTo(pmLayer);
-  const icon=L.divIcon({className:'',html:`<div class="pm-pin" style="background:${l.color};color:${fg}">${Math.round(d.now)}</div>`,iconSize:[36,36],iconAnchor:[18,18]});
+  const val=is10?d.now10:d.now,src=is10?d.src10:d.src,st=is10?d.st10:d.station;
+  const D=DISTRICTS[i];
+  const l=val==null?null:lvf(val),fg=(l&&l.fg)||'#fff';
+  const lab=val==null?'—':Math.round(val);
+  const col=l?l.color:'#9aa7b0';
+  L.circle([D.lat,D.lon],{radius:4800,color:col,weight:1.5,fillColor:col,fillOpacity:val==null?.12:.28}).addTo(pmLayer);
+  const icon=L.divIcon({className:'',html:`<div class="pm-pin" style="background:${col};color:${fg}">${lab}</div>`,iconSize:[36,36],iconAnchor:[18,18]});
   let trend='';
-  if(d.max6!=null){const base=d.modelNow!=null?d.modelNow:d.now,diff=d.max6-base;trend=diff>=5?`↑ 6 ชม. ข้างหน้าอาจสูงถึง ${d.max6.toFixed(0)}`:diff<=-5?'↓ มีแนวโน้มลดลง':'→ ใกล้เคียงเดิม'}
-  const srcTxt=d.src==='measured'?`<br>📍 วัดจริง: ${d.station.name.trim()}${d.station.km!=null?` (${d.station.km} กม.)`:''}`:'<br>🧪 ค่าแบบจำลอง';
+  if(!is10&&d.max6!=null){const base=d.modelNow!=null?d.modelNow:d.now,diff=d.max6-base;trend=diff>=5?`↑ 6 ชม. ข้างหน้าอาจสูงถึง ${d.max6.toFixed(0)}`:diff<=-5?'↓ มีแนวโน้มลดลง':'→ ใกล้เคียงเดิม'}
+  const srcTxt=src==='measured'&&st?`<br>📍 วัดจริง: ${String(st.name).trim()}${st.km!=null?` (${st.km} กม.)`:''}${st.time?' • '+tm(st.time)+' น.':''}`:(val==null?'<br>ไม่มีข้อมูล':'<br>🧪 ค่าแบบจำลอง');
+  const other=is10?(d.now!=null?`<br>PM2.5: ${d.now.toFixed(1)} µg/m³`:''):(d.now10!=null?`<br>PM10: ${d.now10.toFixed(1)} µg/m³`:'');
   L.marker([D.lat,D.lon],{icon,title:D.name}).addTo(pmLayer).bindPopup(
-   `<div class="pm-pop"><b>${D.name}</b><br>PM2.5 ตอนนี้ <b style="color:${l.color}">${d.now.toFixed(1)}</b> µg/m³<br>ระดับ: ${l.label}<br>เฉลี่ย 24 ชม.: ${d.avg24==null?'—':d.avg24.toFixed(1)}<br>${trend}${srcTxt}</div>`);
+   `<div class="pm-pop"><b>${D.name}</b><br>${is10?'PM10':'PM2.5'} ตอนนี้ <b style="color:${col}">${val==null?'—':val.toFixed(1)}</b> µg/m³<br>ระดับ: ${l?l.label:'—'}${is10?'':`<br>เฉลี่ย 24 ชม.: ${d.avg24==null?'—':d.avg24.toFixed(1)}<br>${trend}`}${srcTxt}${other}</div>`);
  });
  (pmStations||[]).forEach(st=>{
-  const l=pmLevel(st.pm25),fg=l.fg||'#fff';
-  const icon=L.divIcon({className:'',html:`<div class="pm-station" style="background:${l.color};color:${fg}"><b>${Math.round(st.pm25)}</b></div>`,iconSize:[20,20],iconAnchor:[10,10]});
-  L.marker([st.lat,st.lon],{icon,title:st.name,zIndexOffset:-500}).addTo(pmLayer).bindPopup(`<div class="pm-pop"><b>สถานี ${String(st.name).trim()}</b><br>${String(st.area||'').trim()}<br>PM2.5 วัดจริง <b style="color:${l.color}">${st.pm25.toFixed(1)}</b> µg/m³<br>${new Date(st.time).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})} น. • กรมควบคุมมลพิษ</div>`);
+  const v=is10?st.pm10:st.pm25;
+  if(typeof v!=='number'||!Number.isFinite(v))return;
+  const l=lvf(v),fg=l.fg||'#fff';
+  const icon=L.divIcon({className:'',html:`<div class="pm-station" style="background:${l.color};color:${fg}"><b>${Math.round(v)}</b></div>`,iconSize:[20,20],iconAnchor:[10,10]});
+  L.marker([st.lat,st.lon],{icon,title:st.name,zIndexOffset:-500}).addTo(pmLayer).bindPopup(`<div class="pm-pop"><b>สถานี ${String(st.name).trim()}</b><br>${String(st.area||'').trim()}<br>${is10?'PM10':'PM2.5'} วัดจริง <b style="color:${l.color}">${v.toFixed(1)}</b> µg/m³<br>${tm(st.time)} น. • กรมควบคุมมลพิษ</div>`);
  });
 }
 
@@ -1886,7 +1912,14 @@ function applyLivePM(){
    row.now=row.modelNow;row.src='model';delete row.station;
   }
  });
- pmStations=fresh.map(s=>({name:s.name,area:s.area,lat:s.lat,lon:s.lon,pm25:s.m.PM25.v,time:new Date(s.ms).toISOString()}));
+ const f10=fresh.filter(s=>s.m.PM10&&Number.isFinite(s.m.PM10.v));
+ pmCache.forEach((row,i)=>{
+  const D=DISTRICTS[i];if(!D)return;
+  let b=null;f10.forEach(s=>{const d=km(D.lat,D.lon,s.lat,s.lon);if(d<=PM_RADIUS&&(!b||d<b.d))b={s,d}});
+  if(b){row.now10=b.s.m.PM10.v;row.src10='measured';row.st10={name:String(b.s.name||'').trim(),km:+b.d.toFixed(1),time:new Date(b.s.ms).toISOString()}}
+  else{row.now10=row.model10!=null?row.model10:null;row.src10='model';delete row.st10}
+ });
+ pmStations=fresh.map(s=>({name:s.name,area:s.area,lat:s.lat,lon:s.lon,pm25:s.m.PM25.v,pm10:s.m.PM10&&Number.isFinite(s.m.PM10.v)?s.m.PM10.v:null,time:new Date(s.ms).toISOString()}));
  return true;
 }
 window.nfApplyLive=applyLivePM;
