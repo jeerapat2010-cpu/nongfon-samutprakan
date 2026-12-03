@@ -728,16 +728,53 @@ def maybe_write_status(status):
         STATUS_PATH.write_text(json.dumps(status,ensure_ascii=False,indent=2),encoding="utf-8");return True
     return False
 
-def main():
-    run_started=datetime.now(timezone.utc);state=read_json(STATE_PATH,{});verification=load_verification();offsets=calibration_offsets(verification)
+def acquire_radar():
+    """ดึงภาพเรดาร์ TMD Composite — ถ้าไม่ได้เลย (เช่น TMD ตอบ 403 ให้ IP ของ GitHub Actions) จะ raise RuntimeError"""
     frames=scrape_frames(8)
-    if not frames:raise SystemExit("No TMD composite frames found")
+    if not frames:raise RuntimeError("No TMD composite frames found")
     stamps=[];urls=[];images=[];masks=[]
     for stamp,url in frames:
         try:
             im=load_image(url);stamps.append(stamp);urls.append(url);images.append(im);masks.append(rain_strength(im))
         except Exception as e:print("skip radar",stamp,e)
-    if not images:raise SystemExit("No radar images downloaded")
+    if not images:raise RuntimeError("No radar images downloaded")
+    return stamps,urls,images,masks
+
+def run_degraded(reason,state,run_started):
+    """โหมดสำรองเมื่อเรดาร์ TMD ใช้ไม่ได้: ไม่ให้ workflow ล้ม, ไม่ส่ง Push จากข้อมูลเก่า, และติดป้ายสถานะให้แอปแสดงว่าเรดาร์ไม่อัปเดต"""
+    old=read_json(STATUS_PATH,{})
+    if not old:raise SystemExit(f"Radar unavailable and no previous status to fall back on: {reason}")
+    now=datetime.now(timezone.utc)
+    print(f"::warning title=TMD radar unavailable::{reason[:200]} — wrote degraded status, push alerts suppressed")
+    try:age=max(0,(now-datetime.fromisoformat(old["radar_time"])).total_seconds()/60)
+    except Exception:age=9999.0
+    status=dict(old)
+    status["generated_at"]=now.isoformat();status["run_started_at"]=run_started.isoformat();status["radar_age_min"]=round(age,1)
+    health=dict(old.get("system_health",{}))
+    health.update({"state":"stale","radar_fresh":False,"radar_unavailable":True,"radar_age_min":round(age,1),"radar_error":reason[:200],"stale_push_guard":True})
+    status["system_health"]=health
+    prov=dict(old.get("province",{}))
+    ago=f"{round(age/1440,1)} วัน" if age>=2880 else f"{round(age/60,1)} ชม."
+    prov["summary"]=f"⚠️ เรดาร์ TMD ใช้งานไม่ได้ชั่วคราว (ข้อมูลเรดาร์ล่าสุดเมื่อ {ago} ก่อน) — ดูพยากรณ์ฝนและดาวเทียมประกอบ"
+    prov["data_quality"]=min(int(prov.get("data_quality",0) or 0),20);prov["model_confidence"]=min(int(prov.get("model_confidence",0) or 0),20)
+    status["province"]=prov
+    rows=[]
+    for d in old.get("districts",[]):
+        d=dict(d);d["alert_candidate"]=None;d["alert_reason"]="เรดาร์ TMD ไม่พร้อมใช้งาน จึงงดแจ้งเตือนจากข้อมูลเก่า"
+        d["data_quality"]=min(int(d.get("data_quality",0) or 0),20);d["model_confidence"]=min(int(d.get("model_confidence",0) or 0),20)
+        d["radar_stale"]=True;rows.append(d)
+    status["districts"]=rows
+    status["push_engine"]={"configured":bool(old.get("push_engine",{}).get("configured")),"decision":{"action":"suppressed","reason":"เรดาร์ TMD ใช้งานไม่ได้ งดส่ง Push จากข้อมูลเก่า"},"policy":"v10 probabilistic + consensus + hysteresis"}
+    state["last_radar_error_at"]=now.isoformat();state["last_radar_error"]=reason[:200]
+    STATE_PATH.write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
+    wrote=maybe_write_status(status)
+    print(json.dumps({"degraded":True,"status_written":wrote,"radar_age_min":status["radar_age_min"],"reason":reason[:120]},ensure_ascii=False))
+
+def main():
+    run_started=datetime.now(timezone.utc);state=read_json(STATE_PATH,{});verification=load_verification();offsets=calibration_offsets(verification)
+    try:stamps,urls,images,masks=acquire_radar()
+    except Exception as e:
+        run_degraded(f"{type(e).__name__}: {e}",state,run_started);return
     motion=estimate_motion(images,masks,stamps);radar_dt=parse_stamp(stamps[-1]);radar_age=max(0,(datetime.now(BKK)-radar_dt).total_seconds()/60)
     multi_meta=multi_radar_meta(radar_dt,urls[-1],state);station_meta=multi_meta["selected"]
     sframes,slatest,sat_health=satellite_frames();sat_dt=None
