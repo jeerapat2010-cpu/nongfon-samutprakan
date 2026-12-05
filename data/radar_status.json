@@ -1,14 +1,14 @@
 {
   "version": "10.0 FinalAccuracy",
-  "generated_at": "2026-12-04T23:30:06.628797+00:00",
-  "run_started_at": "2026-12-04T23:30:05.301021+00:00",
+  "generated_at": "2026-12-05T03:51:05.862154+00:00",
+  "run_started_at": "2026-12-05T03:51:04.843695+00:00",
   "radar_time": "2026-11-25T03:15:00+00:00",
-  "radar_age_min": 14175.1,
+  "radar_age_min": 14436.1,
   "event_key": "4f76c42acb9988",
   "province": {
     "risk": 25,
     "level": "normal",
-    "summary": "⚠️ เรดาร์ TMD ใช้งานไม่ได้ชั่วคราว (ข้อมูลเรดาร์ล่าสุดเมื่อ 9.8 วัน ก่อน) — ดูพยากรณ์ฝนและดาวเทียมประกอบ",
+    "summary": "⚠️ เรดาร์ TMD ใช้งานไม่ได้ชั่วคราว (ข้อมูลเรดาร์ล่าสุดเมื่อ 10.0 วัน ก่อน) — ดูพยากรณ์ฝนและดาวเทียมประกอบ",
     "top_district": "เมืองสมุทรปราการ",
     "p15": 13,
     "p30": 18,
@@ -19,7 +19,7 @@
   "system_health": {
     "state": "stale",
     "radar_fresh": false,
-    "radar_age_min": 14175.1,
+    "radar_age_min": 14436.1,
     "satellite_state": "online",
     "satellite_age_min": 5.8,
     "workflow_expected_minutes": 5,
