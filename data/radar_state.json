@@ -79,6 +79,6 @@
   },
   "last_success_at": "2026-11-25T03:35:51.001963+00:00",
   "engine_version": "10.0 FinalAccuracy",
-  "last_radar_error_at": "2026-12-08T22:09:52.649226+00:00",
+  "last_radar_error_at": "2026-12-09T04:19:57.387156+00:00",
   "last_radar_error": "RuntimeError: No radar composite frames found"
 }
