@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-18T05:52:14.096087+07:00",
+  "generated_at": "2026-12-18T09:27:57.411985+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -12,113 +12,134 @@
     "quiet_hours": "22:00-06:00",
     "max_push_per_day": 4
   },
-  "measured_count": 3,
+  "measured_count": 6,
   "air4thai": {
     "ok": true,
     "stations_total": 183,
     "insecure_tls": true
   },
   "province": {
-    "level": 3,
-    "label": "เริ่มมีผลกระทบต่อสุขภาพ",
-    "max_district": "เมืองสมุทรปราการ",
-    "max_value": 36.7
+    "level": 2,
+    "label": "ปานกลาง",
+    "max_district": "บางพลี",
+    "max_value": 35.6
   },
   "districts": [
     {
       "name": "เมืองสมุทรปราการ",
       "short": "เมืองฯ",
-      "now": 34.3,
-      "avg3": 36.7,
-      "avg24": 35.7,
+      "now": 28.9,
+      "avg3": 31.6,
+      "avg24": 34.7,
       "max6": 41.9,
-      "model_now": 31.5,
+      "model_now": 40.3,
       "source": "measured",
       "station": {
         "id": "16t",
         "name": "โรงไฟฟ้าพระนครใต้",
         "km": 4.8,
-        "time": "2026-12-18T05:00:00+07:00"
+        "time": "2026-12-18T09:00:00+07:00"
       },
-      "level": 3,
-      "label": "เริ่มมีผลกระทบต่อสุขภาพ"
+      "level": 2,
+      "label": "ปานกลาง"
     },
     {
       "name": "บางพลี",
       "short": "บางพลี",
-      "now": 25.8,
-      "avg3": 25.0,
-      "avg24": 24.6,
+      "now": 35.6,
+      "avg3": 35.6,
+      "avg24": 25.6,
       "max6": 35.2,
-      "source": "model",
-      "level": 1,
-      "label": "ดี"
+      "model_now": 33.4,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 9.4,
+        "time": "2026-12-18T09:00:00+07:00"
+      },
+      "level": 2,
+      "label": "ปานกลาง"
     },
     {
       "name": "บางบ่อ",
       "short": "บางบ่อ",
-      "now": 25.8,
-      "avg3": 25.0,
-      "avg24": 24.6,
+      "now": 35.6,
+      "avg3": 35.6,
+      "avg24": 25.6,
       "max6": 35.2,
-      "source": "model",
-      "level": 1,
-      "label": "ดี"
+      "model_now": 33.4,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 8.6,
+        "time": "2026-12-18T09:00:00+07:00"
+      },
+      "level": 2,
+      "label": "ปานกลาง"
     },
     {
       "name": "พระประแดง",
       "short": "พระประแดง",
-      "now": 31.6,
-      "avg3": 35.0,
-      "avg24": 35.7,
+      "now": 29.0,
+      "avg3": 30.3,
+      "avg24": 34.7,
       "max6": 41.9,
-      "model_now": 31.5,
+      "model_now": 40.3,
       "source": "measured",
       "station": {
         "id": "17t",
         "name": "บ้านพักกรมอุตสาหกรรมพื้นฐานและการเหมืองแร่",
         "km": 0.7,
-        "time": "2026-12-18T05:00:00+07:00"
+        "time": "2026-12-18T09:00:00+07:00"
       },
-      "level": 3,
-      "label": "เริ่มมีผลกระทบต่อสุขภาพ"
+      "level": 2,
+      "label": "ปานกลาง"
     },
     {
       "name": "พระสมุทรเจดีย์",
       "short": "พระสมุทรเจดีย์",
-      "now": 34.3,
-      "avg3": 36.7,
-      "avg24": 35.7,
+      "now": 28.9,
+      "avg3": 31.6,
+      "avg24": 34.7,
       "max6": 41.9,
-      "model_now": 31.5,
+      "model_now": 40.3,
       "source": "measured",
       "station": {
         "id": "16t",
         "name": "โรงไฟฟ้าพระนครใต้",
         "km": 5.5,
-        "time": "2026-12-18T05:00:00+07:00"
+        "time": "2026-12-18T09:00:00+07:00"
       },
-      "level": 3,
-      "label": "เริ่มมีผลกระทบต่อสุขภาพ"
+      "level": 2,
+      "label": "ปานกลาง"
     },
     {
       "name": "บางเสาธง",
       "short": "บางเสาธง",
-      "now": 25.8,
-      "avg3": 25.0,
-      "avg24": 24.6,
+      "now": 35.6,
+      "avg3": 35.6,
+      "avg24": 25.6,
       "max6": 35.2,
-      "source": "model",
-      "level": 1,
-      "label": "ดี"
+      "model_now": 33.4,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 5.4,
+        "time": "2026-12-18T09:00:00+07:00"
+      },
+      "level": 2,
+      "label": "ปานกลาง"
     }
   ],
   "push": {
     "last_decision": {
-      "time": "2026-12-18T05:52:14.096087+07:00",
-      "action": "skipped",
-      "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
-      "level": 3,
+      "time": "2026-12-18T09:27:57.411985+07:00",
+      "action": "none",
+      "reason": "ฝุ่นต่ำกว่าเกณฑ์แจ้งเตือน",
+      "level": 2,
       "kind": null
     },
     "last_sent_at": "2026-12-17T20:22:57.622178+07:00",
