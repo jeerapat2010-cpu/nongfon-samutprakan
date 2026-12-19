@@ -2288,8 +2288,9 @@ const PM01_REF={site:'มจพ. (มหาวิทยาลัยเทคโ�
  dry:{m:17.0,lo:11.8,hi:21.4},wet:{m:12.0,lo:7.5,hi:15.5},year:14.5,max:27.0,
  rangsit:{dry:18.9,wet:13.5}};
 const NO2_TRAFFIC=40; /* ppb — ถือว่าไอเสียจราจรหนาแน่น */
-function pm01Dry(d){const m=(d||new Date()).getMonth()+1;return m>=11||m<=4}
-function pm01Rush(d){const x=d||new Date(),h=x.getHours()+x.getMinutes()/60;return(h>=6&&h<9.5)||(h>=16&&h<20)}
+function pm01BKK(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',month:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return p}
+function pm01Dry(){const m=pm01BKK().month;return m>=11||m<=4}
+function pm01Rush(){const b=pm01BKK(),h=b.hour+b.minute/60;return(h>=6&&h<9.5)||(h>=16&&h<20)}
 function pm01Signal(i,pt){
  const row=(typeof pmCache!=='undefined'&&pmCache||[])[i];
  if(!row||row.now==null)return null;
