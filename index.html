@@ -628,6 +628,17 @@ html.intro-on #intro{display:block}
 .page-tabs button{flex:none;white-space:nowrap;padding:10px 13px!important}
 .page-tabs button[data-page^="hz-"].on{background:#e5384d;box-shadow:0 4px 0 #a82234}
 .pm-item a,a.pm-item{color:inherit}
+/* ===== PM0.1 ฝุ่นจิ๋ว (v11.3) ===== */
+.pm01-card .pm01-badge{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:#fff4e5;border:1px solid #f3c98b;color:#8a4b00;font-size:11.5px;font-weight:900}
+.pm01-sig{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px;border-radius:16px;background:#fff;border:1px solid #f1dfc9;box-shadow:0 6px 16px rgba(120,80,30,.07)}
+.pm01-sig .dot{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.12)}
+.pm01-sig b{font-size:15px;color:#5a3a1a}.pm01-sig small{display:block;font-size:11.5px;color:#8a6a4a;line-height:1.45;margin-top:3px}
+.pm01-ref{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;background:#fff;border-radius:12px;overflow:hidden}
+.pm01-ref th,.pm01-ref td{padding:6px 8px;border-bottom:1px solid #f3e6d6;text-align:left;vertical-align:top}
+.pm01-ref th{background:#fbf1e4;color:#6b4520;font-weight:900}.pm01-ref tr.now td{background:#fff8e6;font-weight:900}
+.pm01-card details{margin-top:9px;background:#fff;border:1px solid #f1dfc9;border-radius:14px;padding:8px 11px;font-size:12.5px;line-height:1.6;color:#5a3a1a}
+.pm01-card details summary{cursor:pointer;font-weight:1000;color:#7a4a18}
+.pm01-card details ul{margin:6px 0 2px;padding-left:18px}
 .credit{line-height:1.7;font-size:12px;color:#456b82}.credit b{color:#123c5b}
 
 /* ---- onboarding (หลังอนิเมชัน): ติดตั้ง • แจ้งเตือน • GPS ---- */
@@ -738,13 +749,13 @@ html.intro-on #intro{display:block}
 <div class="app"><div class="shell">
 <section class="panel">
   <div class="headbar"><h1><img class="mascot-mini" src="character-girl-hd.png" alt="น้องมายด์"><span>น้องมายด์เฝ้าภัย สมุทรปราการ 💗</span></h1>
-    <div class="sub">วิเคราะห์ฝนและฝุ่น PM2.5 • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
+    <div class="sub">วิเคราะห์ฝนและฝุ่น PM2.5 / ฝุ่นจิ๋ว PM0.1 • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
   </div>
 
   <nav class="page-tabs" id="pageTabs" role="tablist" aria-label="เลือกหน้าข้อมูล">
     <button type="button" role="tab" data-page="hazard" aria-selected="false">🚨 แจ้งภัย</button>
     <button type="button" role="tab" data-page="rain" class="on" aria-selected="true">🌧️ ข้อมูลฝน</button>
-    <button type="button" role="tab" data-page="pm" aria-selected="false">😷 ฝุ่น PM2.5</button>
+    <button type="button" role="tab" data-page="pm" aria-selected="false">😷 ฝุ่น PM2.5 / PM0.1</button>
   </nav>
   <div class="gps-bar" id="gpsBar">
     <div class="gps-row"><button type="button" id="gpsBtn">📍 ใช้ตำแหน่งของฉัน</button><button type="button" id="gpsMap">🗺️ เลือกบนแผนที่</button><select id="gpsManual" aria-label="เลือกอำเภอเอง"></select><button type="button" id="gpsClear">ล้าง</button></div>
@@ -916,6 +927,30 @@ html.intro-on #intro{display:block}
     <div class="pm-foot">ค่าวัดจริงจากสถานีตรวจวัดของกรมควบคุมมลพิษ (<a href="http://air4thai.pcd.go.th" target="_blank" rel="noopener">Air4Thai</a>) ใช้แทนอำเภอที่มีสถานีใกล้ ส่วนอำเภอที่ไม่มีสถานีใกล้พอใช้ค่าประมาณจากแบบจำลอง CAMS (Open-Meteo) • สี่เหลี่ยมเล็กบนแผนที่คือตำแหน่งสถานีวัดจริง • เกณฑ์ระดับตามกรมควบคุมมลพิษ (ค่ามาตรฐาน 24 ชม. = 37.5 µg/m³)</div>
   </div>
   
+  <div class="card pm-card pm01-card" id="pm01Card">
+    <div class="province-title">🔬 เฝ้าฝุ่นจิ๋ว PM0.1 (ฝุ่นนาโน)</div>
+    <span class="pm01-badge">⚠️ ยังไม่มีสถานีวัด PM0.1 แบบเรียลไทม์ในไทย — หน้านี้เป็นค่าประมาณการ ไม่ใช่ค่าวัด</span>
+    <div id="pm01Sig" class="pm01-sig"><div class="dot" style="background:#e9edf0">⏳</div><div><b>กำลังประเมิน…</b><small>รอค่าฝุ่น PM2.5 และ NO₂ จากสถานีใกล้คุณ</small></div></div>
+    <div id="pm01Grid" class="simple-grid"></div>
+    <div class="province-title" style="margin-top:12px;font-size:14px">📚 ค่าที่วัดจริงจากงานวิจัย (ใกล้สมุทรปราการที่สุด)</div>
+    <div id="pm01Ref"></div>
+    <details data-pm01="what"><summary>PM0.1 คืออะไร อันตรายอย่างไร</summary>
+      <ul>
+        <li>ฝุ่นที่เล็กไม่เกิน 0.1 ไมครอน (100 นาโนเมตร) เล็กกว่า PM2.5 ราว 25 เท่า</li>
+        <li>มาจากไอเสียรถยนต์ โดยเฉพาะเครื่องยนต์ดีเซล การเผาไหม้ การเผาชีวมวล โรงงาน และควันจากการทอด/ปิ้งย่าง</li>
+        <li>เข้าลึกถึงถุงลมปอดและผ่านเข้ากระแสเลือดได้ งานวิจัยเชื่อมโยงกับโรคหัวใจ หลอดเลือด และปอด (หลักฐานยังอยู่ระหว่างการศึกษา)</li>
+        <li>ไทยและ WHO ยังไม่มีค่ามาตรฐานแบบน้ำหนัก (µg/m³) สำหรับ PM0.1 — WHO แนะนำให้วัดเป็นจำนวนอนุภาค และถือว่าสูงเมื่อเกิน 10,000 อนุภาค/ลบ.ซม. (เฉลี่ย 24 ชม.)</li>
+      </ul></details>
+    <details data-pm01="care"><summary>ควรระวังอย่างไร</summary>
+      <ul>
+        <li>สวมหน้ากาก N95/KN95 ให้แนบหน้า กรองฝุ่นจิ๋วได้ดี ส่วนหน้ากากผ้าและหน้ากากอนามัยกรองได้น้อย</li>
+        <li>เลี่ยงเดิน วิ่ง หรือปั่นจักรยานริมถนนใหญ่ช่วงรถติดเช้า–เย็น การอยู่ห่างถนนแม้ไม่กี่สิบเมตรช่วยลดได้มาก</li>
+        <li>ในบ้าน: ปิดหน้าต่างช่วงฝุ่นสูง ใช้เครื่องฟอกอากาศ HEPA และเปิดเครื่องดูดควันขณะทำอาหาร</li>
+        <li>กลุ่มเสี่ยงควรระวังเป็นพิเศษ: เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหัวใจ ปอด และหอบหืด</li>
+      </ul></details>
+    <div class="pm-foot" id="pm01Foot"></div>
+  </div>
+
   <div class="card pm-alert-card" id="pmAlertCard">
     <div class="province-title">🔔 แจ้งเตือนฝุ่นอัตโนมัติ</div>
     <div class="province-note">ระบบตรวจฝุ่นทุกชั่วโมงและส่ง Push ให้ผู้ที่เปิดแจ้งเตือนไว้</div>
@@ -949,7 +984,7 @@ html.intro-on #intro{display:block}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.2</b> • ปรับปรุงล่าสุด 2 ธันวาคม 2569 เวลา 05:21 น. (2 DEC 2026)<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.3</b> • ปรับปรุงล่าสุด 19 ธันวาคม 2569 เวลา 09:33 น. (19 DEC 2026) • เพิ่มเฝ้าฝุ่นจิ๋ว PM0.1<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1380,6 +1415,7 @@ function renderPM(){
    ${srcLine}
   </div>`}).join('');
  if(typeof renderPMMap==='function')renderPMMap();
+ try{if(window.renderPM01)window.renderPM01()}catch(e){}
 }
 async function refresh(){loadPM().finally(()=>{try{if(window.nfAirFetch)window.nfAirFetch(false)}catch(e){}});if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
 function tierThai(t){return t==='severe'?'ฝนหนัก/รุนแรง':t==='imminent'?'ฝนใกล้ถึง':t==='prepare'?'เตรียมรับฝน':t==='early'?'เฝ้าระวัง':'แจ้งเตือน'}
@@ -1969,6 +2005,7 @@ function airRender(){
  k.push(`<div class="air-kpi"><span>โมเดลสูงสุด (CAMS)</span><b style="color:${mmax!=null?pm25Col(mmax):'#789'}">${mmax!=null?mmax.toFixed(0):'—'}</b><small>ค่าพยากรณ์รายอำเภอ</small></div>`);
  k.push(`<div class="air-kpi" style="grid-column:1/-1"><span>พยากรณ์สูงสุดใน 24 ชม. ข้างหน้า</span><b style="color:${air.fc?pm25Col(air.fc.v):'#789'}">${air.fc?air.fc.v.toFixed(0):'—'}<small style="display:inline;font-size:12px"> µg/m³</small></b><small>${air.fc?`อ.${esc(DISTRICTS[air.fc.i].name)} เวลา ~${hhmm(new Date(air.fc.ms))} น. (Open-Meteo CAMS)`:'ดึงพยากรณ์ไม่สำเร็จ'}</small></div>`);
  $('airKpis').innerHTML=k.join('');
+ try{renderPM01()}catch(e){}
  $('airChips').innerHTML=AIRKEYS.map(([key,lab])=>`<button type="button" data-k="${key}" class="${key===airKey?'on':''}">${lab}</button>`).join('');
  $('airChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{airKey=b.dataset.k;ga('air_pollutant',{pollutant:airKey});airRender()});
  const unit=(AIRKEYS.find(x=>x[0]===airKey)||[])[2]||'';
@@ -2059,7 +2096,8 @@ function evalH(c){
   const lv=pm>150?3:pm>75?2:pm>37.5?1:0;
   const rp=hzPoint();let near=null;air.stations.forEach(s=>{if(!s.m.PM25||!Number.isFinite(s.ms)||Date.now()-s.ms>3*3600e3)return;const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
   const pm10=near&&near.d<=25&&near.s.m.PM10?` • PM10 ${near.s.m.PM10.v.toFixed(0)}`:'';
-  return{lv,t:T.air||air.t,text:`PM2.5 ${pm.toFixed(0)} µg/m³${pm10} ${near&&near.d<=25?`(สถานี ${esc(near.s.name)} ${near.d.toFixed(1)} กม.)`:'(ค่าโมเดล)'}<br><small>${esc(c.nolive)}</small>`};
+  const u=pm01Signal(rp.di,rp);
+  return{lv,t:T.air||air.t,text:`PM2.5 ${pm.toFixed(0)} µg/m³${pm10} ${near&&near.d<=25?`(สถานี ${esc(near.s.name)} ${near.d.toFixed(1)} กม.)`:'(ค่าโมเดล)'}${u?`<br>🔬 ฝุ่นจิ๋ว PM0.1: <b style="color:${PM01_LV[u.lv].c}">${PM01_LV[u.lv].t}</b> <small>(ค่าประมาณการจาก PM2.5${u.no2!=null?' + NO₂':''} — ยังไม่มีสถานีวัด PM0.1 จริง)</small>`:''}<br><small>${esc(c.nolive)}</small>`};
  }
  if(c.id==='quake'){
   const f=(D.quake.features||[]).map(x=>{const g=x.geometry.coordinates,pr=x.properties;return{m:pr.mag,place:pr.place,ms:pr.time,d:km(p.lat,p.lon,g[1],g[0])}}).filter(x=>x.m!=null);
@@ -2233,6 +2271,59 @@ window.hzPageOpen=function(id){
 document.addEventListener('userloc',()=>{const pg=$('pageHz');if(pg&&!pg.hidden&&curHz){const c=HZ.find(x=>x.id===curHz);if(c.live.length)runKeys(c.live);else renderHzPage()}});
 window._hzRenderPage=()=>{const pg=$('pageHz');if(pg&&!pg.hidden&&curHz)renderHzPage()};
 try{if(/^#hz-/.test(location.hash))showPage(pageFromHash(),false)}catch(e){}
+
+/* ---------- 3.5) เฝ้าฝุ่นจิ๋ว PM0.1 (v11.3) ----------
+   ยังไม่มีสถานีวัด PM0.1 แบบเรียลไทม์ในไทย จึงไม่แสดงตัวเลข PM0.1 สด
+   ระดับเฝ้าระวัง = ประมาณการจากตัวแทนที่วัดจริง: PM2.5 (ฝุ่นจากการเผาไหม้ขึ้นลงไปด้วยกัน)
+   + NO₂ (ตัวบ่งชี้ไอเสียจราจร ซึ่งเป็นแหล่งหลักของ PM0.1 ในกรุงเทพฯ ตามงานวิจัย)
+   ค่าอ้างอิงที่วัดจริง: Phairuang et al. 2022 (Atmosphere 13:1676) มจพ. กรุงเทพฯ พ.ค. 2559–เม.ย. 2560
+   และ Boongla et al. 2021 (Environ. Pollut. 272:115940) รังสิต ปทุมธานี */
+const PM01_LV=[
+ {t:'ต่ำ',c:'#22b965',i:'🙂',tip:'ทำกิจกรรมได้ตามปกติ'},
+ {t:'เฝ้าระวัง',c:'#d9a800',i:'😐',tip:'กลุ่มเสี่ยงเลี่ยงริมถนนใหญ่ช่วงรถติด'},
+ {t:'สูง',c:'#ff8a3d',i:'😷',tip:'สวม N95 เมื่ออยู่กลางแจ้ง ลดเวลาริมถนน'},
+ {t:'สูงมาก',c:'#e5384d',i:'🚨',tip:'ทุกคนควรสวม N95 อยู่ในอาคารที่ปิดและใช้เครื่องฟอกอากาศ'}
+];
+const PM01_REF={site:'มจพ. (มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ) บางซื่อ กรุงเทพฯ',lat:13.83,lon:100.51,
+ dry:{m:17.0,lo:11.8,hi:21.4},wet:{m:12.0,lo:7.5,hi:15.5},year:14.5,max:27.0,
+ rangsit:{dry:18.9,wet:13.5}};
+const NO2_TRAFFIC=40; /* ppb — ถือว่าไอเสียจราจรหนาแน่น */
+function pm01Dry(d){const m=(d||new Date()).getMonth()+1;return m>=11||m<=4}
+function pm01Rush(d){const x=d||new Date(),h=x.getHours()+x.getMinutes()/60;return(h>=6&&h<9.5)||(h>=16&&h<20)}
+function pm01Signal(i,pt){
+ const row=(typeof pmCache!=='undefined'&&pmCache||[])[i];
+ if(!row||row.now==null)return null;
+ const P=pt||DISTRICTS[i],now=Date.now();
+ let nb=null;(air.stations||[]).forEach(s=>{if(!s.m||!s.m.NO2||!Number.isFinite(s.ms)||now-s.ms>3*3600e3)return;const d=km(P.lat,P.lon,s.lat,s.lon);if(d<=15&&(!nb||d<nb.d))nb={s,d}});
+ const pm=(pt&&typeof dustVal==='function'&&dustVal()!=null)?dustVal():row.now;
+ let lv=pm>75?3:pm>37.5?2:pm>25?1:0;
+ const no2=nb?nb.s.m.NO2.v:null,traffic=no2!=null&&no2>=NO2_TRAFFIC;
+ if(traffic)lv=Math.min(3,lv+1);
+ return{lv,pm,no2,traffic,no2St:nb?{name:nb.s.name,km:nb.d}:null,src:row.src};
+}
+function renderPM01(){
+ const sig=$('pm01Sig'),grid=$('pm01Grid'),ref=$('pm01Ref'),foot=$('pm01Foot');if(!sig)return;
+ const dry=pm01Dry(),rush=pm01Rush(),rp=refPoint(),R=PM01_REF,season=dry?R.dry:R.wet;
+ const dKm=km(rp.lat,rp.lon,R.lat,R.lon);
+ const u=pm01Signal(rp.di,rp);
+ if(u){
+  const L=PM01_LV[u.lv];
+  sig.innerHTML=`<div class="dot" style="background:${L.c}">${L.i}</div><div><b>ระดับเฝ้าระวังฝุ่นจิ๋ว: <span style="color:${L.c}">${L.t}</span></b><small>📍 ${esc(rp.label)}<br>ประเมินจาก PM2.5 ${u.pm.toFixed(0)} µg/m³${u.no2!=null?` และ NO₂ ${u.no2.toFixed(0)} ppb (สถานี ${esc(u.no2St.name)} ${u.no2St.km.toFixed(1)} กม.)`:' (สถานีใกล้คุณไม่รายงาน NO₂ ตอนนี้)'}${u.traffic?' • ไอเสียจราจรหนาแน่น':''}${rush?' • ช่วงรถติด ฝุ่นจิ๋วริมถนนมักสูงขึ้น':''}<br>👉 ${esc(L.tip)}</small></div>`;
+ }else{
+  sig.innerHTML=`<div class="dot" style="background:#e9edf0">⏳</div><div><b>ยังประเมินไม่ได้</b><small>ยังไม่มีค่าฝุ่น PM2.5 ของพื้นที่นี้ กด “ดึงค่าล่าสุด” ด้านบน</small></div>`;
+ }
+ grid.innerHTML=DISTRICTS.map((D,i)=>{const x=pm01Signal(i);if(!x)return'';const L=PM01_LV[x.lv];
+  return `<div class="pm-item"><div class="pm-name">${esc(D.short||D.name)}</div><div class="pm-val" style="color:${L.c};font-size:22px">${L.i} ${L.t}</div><span class="pm-lvl" style="background:${L.c};color:${x.lv===1?'#3a2a00':'#fff'}">ประมาณการ</span><div class="pm-bar"><div class="pm-fill" style="width:${(x.lv+1)*25}%;background:${L.c}"></div></div><div class="pm-meta"><span>PM2.5 <b>${x.pm.toFixed(0)}</b></span><span>NO₂ <b>${x.no2!=null?x.no2.toFixed(0)+' ppb':'—'}</b></span></div><div class="pm-src">${x.src==='measured'?'📍 PM2.5 วัดจริง Air4Thai':'🧪 PM2.5 จากแบบจำลอง'}${x.traffic?' • 🚗 ไอเสียจราจรหนาแน่น':''}</div></div>`}).join('');
+ ref.innerHTML=`<table class="pm01-ref"><tr><th>ช่วง</th><th>PM0.1 เฉลี่ย (µg/m³)</th><th>ช่วงที่วัดได้</th></tr>
+  <tr class="${dry?'now':''}"><td>ฤดูแล้ง (พ.ย.–เม.ย.)${dry?' ← ตอนนี้':''}</td><td>${R.dry.m.toFixed(1)}</td><td>${R.dry.lo}–${R.dry.hi}</td></tr>
+  <tr class="${dry?'':'now'}"><td>ฤดูฝน (พ.ค.–ต.ค.)${dry?'':' ← ตอนนี้'}</td><td>${R.wet.m.toFixed(1)}</td><td>${R.wet.lo}–${R.wet.hi}</td></tr>
+  <tr><td>ทั้งปี</td><td>${R.year.toFixed(1)}</td><td>สูงสุดรายวัน ${R.max.toFixed(1)}</td></tr></table>
+  <div class="province-note" style="margin-top:6px">วัดที่ ${esc(R.site)} ห่างจุดอ้างอิงของคุณ ~${dKm.toFixed(0)} กม. • เก็บตัวอย่าง 24 ชม. ทุก 6 วัน พ.ค. 2559–เม.ย. 2560 (Phairuang และคณะ, 2565) • ที่รังสิต จ.ปทุมธานี วัดได้ ${R.rangsit.dry} (แล้ง ม.ค.–ก.พ. 2563) และ ${R.rangsit.wet} (ฝน ต.ค. 2562) µg/m³ (Boongla และคณะ, 2564)<br>ฤดูนี้คาดว่าฝุ่นจิ๋วในเมืองทั่วไปอยู่ราว <b>${season.lo}–${season.hi} µg/m³</b> (อิงค่างานวิจัย ไม่ใช่ค่าวันนี้)</div>`;
+ foot.innerHTML=`วิธีคิดระดับ: เริ่มจาก PM2.5 (≤25 ต่ำ • 25.1–37.5 เฝ้าระวัง • 37.6–75 สูง • >75 สูงมาก) แล้วเพิ่ม 1 ระดับถ้า NO₂ จากสถานีภายใน 15 กม. ≥ ${NO2_TRAFFIC} ppb (ไอเสียจราจร ซึ่งเป็นแหล่งหลักของ PM0.1 ในกรุงเทพฯ) • ใช้เกณฑ์ PM2.5 เข้มกว่าหมวดฝุ่นทั่วไป 1 ขั้น เพราะยังไม่มีค่าปลอดภัยของ PM0.1 • ข้อมูลสด: <a href="http://air4thai.com" target="_blank" rel="noopener">Air4Thai</a> (กรมควบคุมมลพิษ) • อ้างอิง: <a href="https://doi.org/10.3390/atmos13101676" target="_blank" rel="noopener">Phairuang et al. 2022</a> • <a href="https://doi.org/10.1016/j.envpol.2020.115940" target="_blank" rel="noopener">Boongla et al. 2021</a> • <a href="https://doi.org/10.3390/su141610074" target="_blank" rel="noopener">PM0.1 ในเมืองเอเชียตะวันออกเฉียงใต้ (2022)</a>`;
+}
+window.renderPM01=renderPM01;
+document.addEventListener('userloc',()=>{try{renderPM01()}catch(e){}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.pm01&&d.open)ga('pm01_info_open',{part:d.dataset.pm01})},true);
 
 /* ---------- 4) GA4: นับเมนู/การใช้งาน ---------- */
 const GA_IDS={refreshBtn:'refresh_radar',forecastBtn:'open_forecast',notifyBtn:'push_enable_click',pmAlertEnable:'push_enable_click',installBtn:'install_click',settingsBtn:'open_system',introSkip:'intro_skip',introGo:'intro_go',replayIntro:'intro_replay'};
