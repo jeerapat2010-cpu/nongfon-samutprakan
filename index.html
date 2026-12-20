@@ -911,7 +911,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 <div class="app"><div class="shell">
 <section class="panel">
   <div class="headbar"><h1><img class="mascot-mini" src="character-girl-hd.png" alt="น้องมายด์"><span>น้องมายด์เฝ้าภัย สมุทรปราการ 💗</span></h1>
-    <div class="sub">วิเคราะห์ฝนและฝุ่น PM1.0 / PM2.5 / PM10 / PM0.1 • O₃ NO₂ CO SO₂ UV • แผนที่ 3 มิติ • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
+    <div class="sub">วิเคราะห์ฝนและฝุ่น PM10 / PM2.5 / PM1.0 / PM0.1 • O₃ CO NO₂ SO₂ UV • แผนที่ 3 มิติ • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
   </div>
 
   <nav class="page-tabs" id="pageTabs" role="tablist" aria-label="เลือกหน้าข้อมูล">
@@ -1067,7 +1067,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   <div id="pagePM" class="page" hidden>
   <div class="card pm-card" id="g3Card">
     <div class="province-title" id="pmMapTitle3">🗺️ แผนที่ฝุ่นและมลพิษ 3 มิติ สมุทรปราการ</div>
-    <div class="province-note">แผนที่เดียวเห็นทุกค่า: ป้ายของแต่ละอำเภอแสดง PM1.0 PM2.5 PM10 PM0.1 O₃ NO₂ CO SO₂ และ UV พร้อมกัน (สีตามระดับผลต่อสุขภาพ) • ปุ่มด้านล่างเลือกชนิดที่ใช้ระบายสีและความสูงแท่ง 3 มิติ • แตะแท่งสถานีเพื่อดูค่าทุกชนิดที่วัดได้ ณ จุดนั้น</div>
+    <div class="province-note">แผนที่เดียวเห็นทุกค่า: ป้ายของแต่ละอำเภอแสดง PM10 PM2.5 PM1.0 PM0.1 O₃ CO NO₂ CO SO₂ และ UV พร้อมกัน (สีตามระดับผลต่อสุขภาพ) • ปุ่มด้านล่างเลือกชนิดที่ใช้ระบายสีและความสูงแท่ง 3 มิติ • แตะแท่งสถานีเพื่อดูค่าทุกชนิดที่วัดได้ ณ จุดนั้น</div>
     <div class="g3-pols" id="g3Pols" role="toolbar" aria-label="เลือกชนิดฝุ่นและมลพิษ"></div>
     <div class="g3-wrap" id="g3Wrap"><div id="g3map"><div class="g3-fail">กำลังโหลดแผนที่ 3 มิติ…</div></div><svg class="g3-lines" id="g3Lines" aria-hidden="true"></svg><div class="g3-cards" id="g3Cards"></div><button type="button" class="g3-exit" id="g3Exit">✕ ออกจากเต็มจอ</button></div>
     <div class="g3-tools"><button type="button" id="g3D3" class="on">🧊 3 มิติ</button><button type="button" id="g3Sat">🛰️ ดาวเทียม</button><button type="button" id="g3Fit">🎯 มุมเริ่มต้น</button><button type="button" id="g3Orbit">🔄 หมุนรอบ</button><button type="button" id="g3Zin" aria-label="ซูมเข้า">➕</button><button type="button" id="g3Zout" aria-label="ซูมออก">➖</button><button type="button" id="g3Lab" class="on">🏷️ ป้ายทุกค่า</button><button type="button" id="g3Full">⛶ เต็มจอ</button></div>
@@ -1078,7 +1078,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   <div class="card pm-card pol-card" id="polInfo"><div class="province-note">กำลังเตรียมข้อมูลผลต่อสุขภาพ…</div></div>
   <div class="card pm-card" id="pmMapCardOld" hidden>
     <div class="province-title" id="pmMapTitle">🗺️ แผนที่ฝุ่น PM2.5 สมุทรปราการ</div>
-    <div class="pm-switch" id="pmMapSwitch"><button type="button" data-k="PM25" class="on">PM2.5</button><button type="button" data-k="PM10">PM10</button></div>
+    <div class="pm-switch" id="pmMapSwitch"><button type="button" data-k="PM10">PM10</button><button type="button" data-k="PM25" class="on">PM2.5</button></div>
     <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ (สี่เหลี่ยมเล็ก = สถานีวัด) แตะที่วงกลมเพื่อดูรายละเอียด <span id="pmMapAsOf"></span></div>
     <div id="pmMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div>
     <div id="pmLegend" class="pm-legend"></div>
@@ -1158,7 +1158,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.2</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 12:12 น. (20 DEC 2026) • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.3</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 12:30 น. (20 DEC 2026) • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -2109,7 +2109,7 @@ setTimeout(loadMyPoint,600);
 
 /* ---------- 2) ฝุ่นสด (แบบเดียวกับแอปปั๊ม #air) ---------- */
 const AIRCOL={0:'#9aa7b0',1:'#0ba5ee',2:'#22b965',3:'#f2c200',4:'#ff8a3d',5:'#e5384d'};
-const AIRKEYS=[['PM25','PM2.5','µg/m³'],['PM10','PM10','µg/m³'],['AQI','AQI',''],['O3','O₃','ppb'],['NO2','NO₂','ppb'],['CO','CO','ppm'],['SO2','SO₂','ppb']];
+const AIRKEYS=[['PM10','PM10','µg/m³'],['PM25','PM2.5','µg/m³'],['O3','O₃','ppb'],['CO','CO','ppm'],['NO2','NO₂','ppb'],['SO2','SO₂','ppb'],['AQI','AQI','']];
 const A4T='https://air4thai.com/forweb/getAQI_JSON.php';
 let air={stations:[],t:null,src:'',err:null,fc:null},airKey='PM25',airBusy=false,airOpened=false;
 function pm25Col(v){const l=(typeof pmLevel==='function')?pmLevel(v):null;return l&&l.color||'#9aa7b0'}
@@ -2698,7 +2698,8 @@ const POL={
   prot:['ทาครีมกันแดด SPF 30 ขึ้นไป ทาซ้ำทุก 2 ชั่วโมงเมื่ออยู่กลางแจ้ง','สวมหมวกปีกกว้าง แว่นกันแดด เสื้อแขนยาว และหาที่ร่มช่วงเที่ยงวัน'],
   refs:['om','wuv','wuvi']}
 };
-const POL_KEYS=['PM1','PM25','PM10','PM01','O3','NO2','CO','SO2','UV'];
+/* v12.3 ลำดับมาตรฐาน: ฝุ่นเรียงตามขนาดอนุภาคจากใหญ่ไปเล็ก แล้วก๊าซตามลำดับตารางดัชนี AQI ของ คพ. (O₃ CO NO₂ SO₂) และ UV ท้ายสุด */
+const POL_KEYS=['PM10','PM25','PM1','PM01','O3','CO','NO2','SO2','UV'];
 const GAS_MW={O3:48.00,NO2:46.01,SO2:64.07};
 let g3={key:'PM25',map:null,ready:false,d3:true,sat:false,orbit:false,raf:0,cams:null,camsT:0,camsErr:null,pm1:[],pm1T:0,pm1Src:'',pm1Err:null,pm1Busy:false,sel:null,marks:[],me:null,popup:null,failed:false,fc:null,bounds:null};
 const fmtBKK=ms=>Number.isFinite(ms)?new Date(ms).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'})+' น.':'—';
@@ -2903,7 +2904,7 @@ function g3PopD(di,ll){
 }
 function g3PopSt(k,ll){
  const m=g3.map,s=(g3.stList||[])[k];if(!m||!s)return;
- const lines=Object.keys(s.vals).map(k2=>{const base=k2.replace(/s$/,''),P=POL[base],x=s.vals[k2];let li=lvIdx(base,x.v);if(x.c>=1&&x.c<=5&&['O3','NO2','CO','SO2'].includes(base))li=x.c-1;const L=lvOf(base,li);
+ const lines=Object.keys(s.vals).sort((a,b)=>POL_KEYS.indexOf(a.replace(/s$/,''))-POL_KEYS.indexOf(b.replace(/s$/,''))).map(k2=>{const base=k2.replace(/s$/,''),P=POL[base],x=s.vals[k2];let li=lvIdx(base,x.v);if(x.c>=1&&x.c<=5&&['O3','NO2','CO','SO2'].includes(base))li=x.c-1;const L=lvOf(base,li);
   return`<tr><td>${P.ic} ${esc(P.lab)}${k2!==base?' <small>(เซ็นเซอร์)</small>':''}</td><td style="text-align:right"><b style="color:${L.c}">${esc(fmtV(base,x.v))}</b> <small>${esc(P.unit)}</small></td><td><span class="tag" style="background:${L.c};${L.fg?'color:'+L.fg:''}">${esc(L.t)}</span></td></tr>`}).join('');
  if(g3.popup)g3.popup.remove();
  g3.popup=new maplibregl.Popup({offset:10,maxWidth:'300px'}).setLngLat(ll).setHTML(`<div class="g3-pop"><b class="h">${s.kind==='ag'?'📟 ':'🏢 '}${esc(s.name)}</b>${s.area?`<br><small>${esc(s.area)}</small>`:''}<table class="g3-pt">${lines}</table><small>🕒 วัดเมื่อ ${fmtBKK(s.ms)} • ${esc(s.by)}</small></div>`).addTo(m);
