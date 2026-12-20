@@ -1,0 +1,2374 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#48b9f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="น้องมายด์เฝ้าภัย สมุทรปราการ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>น้องมายด์เฝ้าภัย สมุทรปราการ</title>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT9E54XRZZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DT9E54XRZZ');</script>
+<script>/* show the intro clip only on the first visit (and never for reduced-motion users) */
+try{var _rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var _seen=false;try{_seen=!!localStorage.getItem('nongfon_intro_seen_v4')}catch(e){}if(!_rm&&!_seen)document.documentElement.classList.add('intro-on')}catch(e){}</script>
+<style>
+:root{
+ --blue:#238ff3;--blue2:#51bff8;--pink:#ff5f9e;--yellow:#ffc737;--green:#22b965;
+ --purple:#8b58eb;--teal:#20c5b0;--ink:#123c5b;--muted:#637f94;--card:#fff;--line:#d6edf8;
+ --shadow:0 9px 24px rgba(17,79,117,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;
+ background:linear-gradient(180deg,#c7ecff 0,#effaff 55%,#dff6ff 100%);color:var(--ink)}
+.app{max-width:1220px;margin:auto;padding:10px}
+.shell{display:block;max-width:880px;margin:0 auto}
+@media(max-width:880px){.shell{grid-template-columns:1fr}}
+.illustration{position:relative;overflow:hidden;border-radius:30px;min-height:760px;
+ background:
+ radial-gradient(circle at 15% 18%,#fff7 0 8%,transparent 9%),
+ linear-gradient(180deg,#79c9f2 0 45%,#d8f1f9 46% 62%,#91c9a8 63% 100%);
+ box-shadow:var(--shadow);border:3px solid #fff}
+.city{position:absolute;left:0;right:0;bottom:0;height:42%;opacity:.48;
+ background:
+ linear-gradient(90deg,transparent 0 5%,#8bb8ca 5% 13%,transparent 13% 18%,#6aa2bb 18% 28%,transparent 28% 33%,#9bc5d5 33% 42%,transparent 42% 48%,#74a7bb 48% 61%,transparent 61% 66%,#8fb9cb 66% 76%,transparent 76% 82%,#72a5b9 82% 94%,transparent 94%),
+ linear-gradient(180deg,transparent 0 35%,#afd8e4 36% 100%)}
+.scene-bg{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;
+ filter:saturate(1.04) contrast(1.02)}
+.motion-stage{position:absolute;z-index:3;left:0;right:0;bottom:0;height:73%;overflow:hidden;pointer-events:none}
+.runner{position:absolute;bottom:1.5%;background-repeat:no-repeat;background-position:center bottom;background-size:contain;
+ filter:drop-shadow(0 14px 9px rgba(10,43,62,.28));will-change:transform}
+.runner.girl{left:3%;width:340px;height:440px;background-image:url('character-girl-hd.png');
+ animation:girlHDRun 1.05s cubic-bezier(.45,.02,.55,.98) infinite}
+.runner.dog{left:56%;width:230px;height:255px;background-image:url('character-dog-hd.png');
+ animation:dogHDRun .76s cubic-bezier(.45,.02,.55,.98) infinite}
+.runner.girl:after,.runner.dog:after{content:"";position:absolute;left:17%;right:12%;bottom:0;height:18px;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(232,252,255,.98),rgba(75,191,240,.58) 43%,transparent 73%);
+ animation:splashHD .38s ease-out infinite alternate}
+@keyframes girlHDRun{
+ 0%,100%{transform:translate(-8px,3px) rotate(-1.5deg) scale(1)}
+ 25%{transform:translate(3px,-9px) rotate(1deg) scale(1.015,.985)}
+ 52%{transform:translate(12px,-2px) rotate(-.5deg) scale(.99,1.015)}
+ 76%{transform:translate(4px,-12px) rotate(1.6deg) scale(1.015,.985)}
+}
+@keyframes dogHDRun{
+ 0%,100%{transform:translate(-9px,3px) rotate(1.5deg) scale(1)}
+ 35%{transform:translate(6px,-13px) rotate(-2.3deg) scale(1.025,.975)}
+ 68%{transform:translate(14px,-1px) rotate(1.8deg) scale(.985,1.02)}
+}
+@keyframes splashHD{from{opacity:.3;transform:scaleX(.62) scaleY(.65)}to{opacity:.95;transform:scaleX(1.15) scaleY(1.25)}}
+@media(max-width:880px){.motion-stage{height:70%}.runner.girl{left:6%;width:330px;height:430px}.runner.dog{left:57%;width:220px;height:245px}}
+@media(max-width:520px){.motion-stage{height:66%}.runner.girl{left:0;width:270px;height:350px}.runner.dog{left:54%;width:170px;height:190px}}
+.illustration:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(20,94,154,.14),transparent 30%,rgba(15,88,135,.05));pointer-events:none}
+.hero-copy{position:absolute;z-index:5;left:18px;right:18px;top:18px;text-align:center}
+.logo{display:inline-block;background:rgba(255,255,255,.96);padding:10px 18px 12px;border-radius:26px;border:4px solid #fff;
+ box-shadow:0 7px 0 #70c9ef,0 12px 26px rgba(0,0,0,.14);transform:rotate(-1deg)}
+.logo .t1{font-size:clamp(35px,5vw,62px);font-weight:1000;color:#227ecf;line-height:.95;text-shadow:0 2px #fff}
+.logo .t2{font-size:clamp(30px,4.5vw,54px);font-weight:1000;color:#ff5f9e;line-height:1}
+.location{margin:13px auto 0;display:inline-block;background:#91592f;color:#fff;padding:8px 14px;border-radius:14px;font-size:16px;font-weight:900;box-shadow:0 4px 0 #603715}
+.speech{position:absolute;z-index:6;left:50%;bottom:105px;transform:translateX(-4%);background:#fff;color:#26617e;font-weight:900;padding:10px 14px;border-radius:22px;
+ box-shadow:var(--shadow);animation:pop 1.1s ease-in-out infinite alternate}
+@keyframes pop{from{transform:translateX(-4%) scale(.97) rotate(-1deg)}to{transform:translateX(-4%) scale(1.03) rotate(1deg)}}
+.rain{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.drop{position:absolute;width:5px;height:18px;background:#e7fbff;border-radius:60%;opacity:.82;animation:fall 1.2s linear infinite}
+@keyframes fall{from{transform:translateY(-30px) rotate(15deg);opacity:0}15%{opacity:.85}to{transform:translateY(850px) translateX(-80px) rotate(15deg);opacity:0}}
+.panel{display:flex;flex-direction:column;gap:10px}
+.headbar{background:linear-gradient(90deg,#43b6f4,#45c8f0);border-radius:24px;padding:12px 16px;box-shadow:var(--shadow);border:3px solid #fff}
+.headbar h1{margin:0;color:#fff;font-size:28px;font-weight:1000;text-shadow:0 2px #1b83bc}
+.headbar .sub{color:#07567e;font-weight:900;margin-top:4px}
+.card{background:rgba(255,255,255,.98);border:2px solid #d8eef8;border-radius:23px;padding:13px;box-shadow:var(--shadow)}
+.summary{display:grid;grid-template-columns:1.25fr .75fr;gap:10px}
+@media(max-width:520px){.summary{grid-template-columns:1fr}}
+.nowbox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#edf9fe;border-radius:17px;padding:12px;border:1px solid #d5eef8}
+.metric b{display:block;font-size:28px;margin-top:4px}
+.bigtemp{font-size:44px;font-weight:1000;color:#1b5792}
+.radarbox{padding:10px}
+.radarhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.radarhead h2{margin:0;font-size:19px}
+.live{background:#ef3852;color:#fff;padding:5px 9px;border-radius:999px;font-weight:900;font-size:12px}
+.radar{width:100%;display:block;border-radius:17px;border:1px solid #d5e7ef;background:#eef5f7;min-height:300px;object-fit:contain}
+.tabs{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:14px;padding:10px 12px;font-weight:900;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.blue{background:var(--blue);color:#fff}.pink{background:var(--pink);color:#fff}.yellow{background:var(--yellow);color:#684d00}.greenbtn{background:var(--green);color:#fff}.purple{background:var(--purple);color:#fff}.teal{background:var(--teal);color:#fff}
+.soft{background:#eaf8fe;color:#176686}
+.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media(max-width:520px){.forecast{grid-template-columns:repeat(3,1fr)}}
+.hour{text-align:center;background:#f4fbfe;border-radius:14px;padding:8px 4px;border:1px solid #deeff6}
+.hour .p{font-size:20px;font-weight:1000;color:#1c74b6}
+.alert{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:#ecfff2;border:2px solid #9ce2b5}
+.alert .mascot{font-size:40px}
+.toggle{width:62px;height:32px;border-radius:99px;background:#25ba62;position:relative}.toggle:after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff}
+.districts{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px}.dbtn{white-space:nowrap;background:#eaf8fe;color:#176686;border:1px solid #d2edf8}.dbtn.active{background:#238ff3;color:#fff}
+.riskcard{background:#f4fbfe;border-radius:17px;padding:11px;border:1px solid #dbeff7}
+.riskcard.high{background:#fff0f2;border-color:#ff9aa7}.riskcard.mid{background:#fff9e9;border-color:#ffd46a}.riskcard.severe{background:#ffe6e9;border-color:#ef3852}
+.actions{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}@media(max-width:700px){.actions{grid-template-columns:repeat(3,1fr)}}
+.action{min-height:70px;border-radius:18px;flex-direction:column;font-size:13px}.action span{font-size:24px}
+.footer{text-align:center;color:#4c7187;font-size:12px;padding:5px 0 10px}
+.intel{background:linear-gradient(135deg,#f7fbff,#f4f0ff);border-color:#c9d9ff}
+.intel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.intel-badge{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:1000;background:#e9f4fb;color:#386278}
+.intel-badge.watch{background:#fff5cf;color:#7b5d00}.intel-badge.high{background:#ffe2e7;color:#a32235}.intel-badge.severe{background:#ef3852;color:#fff}
+.intel-summary{font-size:17px;font-weight:1000;margin:9px 0;color:#234f6a}
+.intel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}@media(max-width:560px){.intel-grid{grid-template-columns:repeat(2,1fr)}}
+.intel-metric{background:#fff;border:1px solid #dceafb;border-radius:15px;padding:9px;text-align:center}.intel-metric b{display:block;font-size:18px;margin-top:3px}
+.intel-districts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}@media(max-width:560px){.intel-districts{grid-template-columns:repeat(2,1fr)}}
+.intel-chip{border-radius:13px;padding:7px;background:#fff;border:1px solid #e2eaf7;font-size:12px}.intel-source{font-size:11px;color:#6d8291;margin-top:8px;line-height:1.45}
+.sat-card{background:linear-gradient(135deg,#071d37,#173f67);border-color:#7bb5e1;color:#fff}
+.sat-card .intel-source{color:#c9def0}
+.sat-wrap{
+ position:relative;overflow:hidden;border-radius:17px;background:#071521;
+ width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;
+}
+.sat-grid{
+ position:relative;inset:auto;width:100%;min-width:0;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-rows:auto;
+}
+.sat-grid img{
+ width:100%;min-width:0;height:auto;aspect-ratio:1/1;
+ object-fit:cover;display:block;
+}
+/* Safari/iOS: force true 3x3 square mosaic instead of a square block
+   floating on the left side of a wider card */
+@supports (-webkit-touch-callout:none){
+ .sat-wrap{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+ .sat-grid{position:relative!important;width:100%!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
+ .sat-grid img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}
+}
+
+.sat-marker{position:absolute;z-index:3;width:16px;height:16px;border-radius:50%;background:#ff4678;border:3px solid #fff;box-shadow:0 0 0 6px #ff467844;transform:translate(-50%,-50%)}
+.sat-label{position:absolute;z-index:3;transform:translate(10px,-34px);background:#fff;color:#173f67;border-radius:10px;padding:5px 8px;font-size:12px;font-weight:1000;white-space:nowrap;box-shadow:0 4px 14px #0005}
+.fusionline{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}.fusionline>div{background:#ffffff14;border:1px solid #ffffff33;border-radius:14px;padding:9px;text-align:center}.fusionline b{display:block;font-size:19px;margin-top:3px}
+@media(max-width:560px){.fusionline{grid-template-columns:1fr}}
+
+/* ===== WeatherGlass Command Center ===== */
+.weather-command{
+ position:relative;overflow:hidden;color:#eefaff;
+ background:
+  radial-gradient(circle at 92% 5%,rgba(78,225,255,.25),transparent 25%),
+  radial-gradient(circle at 10% 90%,rgba(74,116,255,.22),transparent 32%),
+  linear-gradient(145deg,#07192e 0%,#0b3455 50%,#0b5268 100%);
+ border:1px solid rgba(160,230,255,.48);
+ box-shadow:0 18px 40px rgba(7,40,68,.28),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.weather-command:before{
+ content:"";position:absolute;inset:-40% -20%;opacity:.38;pointer-events:none;
+ background:repeating-radial-gradient(ellipse at 20% 60%,transparent 0 24px,rgba(149,239,255,.18) 25px 26px,transparent 27px 48px);
+ transform:rotate(-8deg);animation:windFlow 18s linear infinite;
+}
+.weather-command:after{
+ content:"";position:absolute;width:220px;height:220px;right:-70px;top:-95px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.26),rgba(115,220,255,.07) 42%,transparent 70%);
+ pointer-events:none;
+}
+@keyframes windFlow{to{transform:translateX(45px) rotate(-8deg)}}
+.weather-command>*{position:relative;z-index:1}
+.wx-titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.wx-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#89e8ff;font-weight:1000}
+.wx-title{font-size:21px;font-weight:1000;margin-top:2px}.wx-subtitle{font-size:12px;color:#b9d9e9;margin-top:3px}
+.wx-live{display:inline-flex;align-items:center;gap:6px;background:#ffffff12;border:1px solid #ffffff2d;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:900;color:#dff9ff}
+.wx-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#57f6a8;box-shadow:0 0 0 5px #57f6a822;animation:livePulse 1.5s infinite}
+@keyframes livePulse{50%{box-shadow:0 0 0 9px transparent}}
+.wx-hero{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:12px}
+@media(max-width:520px){.wx-hero{grid-template-columns:1fr}.fusion-orb{margin:auto}}
+.fusion-orb{
+ --risk:0;width:138px;height:138px;border-radius:50%;display:grid;place-items:center;position:relative;
+ background:conic-gradient(from 220deg,#49e4a2 0 calc(min(var(--risk),60)*1%),#f7cf43 calc(min(var(--risk),60)*1%) calc(min(var(--risk),70)*1%),#ff8f2f calc(min(var(--risk),70)*1%) calc(min(var(--risk),85)*1%),#ff4d65 calc(min(var(--risk),85)*1%) calc(var(--risk)*1%),#ffffff1e calc(var(--risk)*1%) 100%);
+ box-shadow:0 0 30px #33d5ff33;
+}
+.fusion-orb:before{content:"";position:absolute;inset:10px;border-radius:50%;background:linear-gradient(145deg,#09213a,#0d4560);border:1px solid #ffffff27}
+.fusion-orb-inner{position:relative;text-align:center}.fusion-orb-value{font-size:36px;line-height:.95;font-weight:1000}.fusion-orb-unit{font-size:11px;color:#9fd8eb;margin-top:4px}.fusion-orb-label{font-size:11px;font-weight:1000;color:#78eeff;margin-top:6px}
+.wx-summary{font-size:17px;font-weight:1000;line-height:1.45;color:#fff;margin-bottom:9px}
+.wx-levelrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.weather-command .intel-badge{border:1px solid #ffffff35;background:#ffffff15;color:#e9fbff}
+.weather-command .intel-badge.watch{background:#ffc92822;color:#ffe16e;border-color:#ffe16e66}
+.weather-command .intel-badge.high{background:#ff7a3027;color:#ffba88;border-color:#ff9b596b}
+.weather-command .intel-badge.severe{background:#ff405033;color:#fff;border-color:#ff8190}
+.wind-vector{display:flex;align-items:center;gap:7px;background:#ffffff10;border:1px solid #ffffff20;border-radius:12px;padding:6px 9px;font-size:11px;color:#bfeafa}
+.wind-arrow{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7ff1ff22;color:#8ff6ff;font-size:16px;transition:transform .4s ease}
+.wx-sensors{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+@media(max-width:520px){.wx-sensors{grid-template-columns:1fr}}
+.wx-sensor{background:linear-gradient(145deg,#ffffff15,#ffffff08);border:1px solid #ffffff24;border-radius:14px;padding:9px;min-width:0}
+.wx-sensor-top{display:flex;align-items:center;gap:7px;font-size:11px;color:#b8d8e8}.wx-sensor b{display:block;font-size:18px;color:#fff;margin-top:2px}
+.wx-dot{width:7px;height:7px;border-radius:50%;box-shadow:0 0 10px currentColor}.wx-dot.radar{color:#63f8bd;background:currentColor}.wx-dot.sat{color:#8bc9ff;background:currentColor}.wx-dot.model{color:#ffd76a;background:currentColor}
+.weather-command .intel-grid{margin-top:9px}.weather-command .intel-metric{background:#ffffff0d;border-color:#ffffff20;color:#c8e8f5}.weather-command .intel-metric b{color:#fff}
+.weather-command .intel-districts{margin-top:10px}.weather-command .intel-chip{background:#ffffff0c;border-color:#ffffff1d;color:#d8f1fa}
+.weather-command .intel-source{color:#a9c9d8;border-top:1px solid #ffffff17;padding-top:8px;margin-top:9px}
+
+/* ===== 6-district Weather Board ===== */
+.province-board{
+ position:relative;overflow:hidden;
+ background:
+  radial-gradient(circle at 8% 0%,rgba(91,204,255,.20),transparent 30%),
+  linear-gradient(155deg,#f8fdff 0%,#edf8ff 58%,#f8f5ff 100%);
+ border:1px solid #cde9fa;
+}
+.province-board:before{content:"";position:absolute;right:-40px;top:-55px;width:180px;height:120px;border-radius:50%;background:#fff8;filter:blur(3px);box-shadow:-52px 28px 0 8px #ffffff66,-105px 9px 0 -10px #ffffff55;pointer-events:none}
+.province-board>*{position:relative;z-index:1}
+.province-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.province-title{font-size:20px;font-weight:1000;color:#113f62}.province-note{font-size:11px;color:#608096}
+.province-grid-modern{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:620px){.province-grid-modern{grid-template-columns:repeat(2,1fr)}}
+.district-glass{
+ --risk:0;position:relative;overflow:hidden;border-radius:18px;padding:11px;
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(238,249,255,.86));
+ border:1px solid rgba(181,222,244,.8);box-shadow:0 7px 18px rgba(38,93,126,.08);
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.district-glass:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(38,93,126,.14)}
+.district-glass.top-risk{border-color:#ffc460;box-shadow:0 0 0 2px #ffcf7a44,0 9px 24px #ff9f3422}
+.district-glass.high{border-color:#ffb05e}.district-glass.severe{border-color:#ff7e8a;box-shadow:0 0 0 2px #ff5a6740,0 9px 24px #ff4d5c22}
+.dg-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.dg-name{font-weight:1000;color:#153f5c;font-size:14px}.dg-rank{font-size:9px;font-weight:1000;letter-spacing:.06em;background:#102f49;color:#aef2ff;border-radius:999px;padding:4px 6px}
+.dg-scoreline{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:7px}.dg-score{font-size:27px;line-height:1;font-weight:1000;color:#0d3655}.dg-score small{font-size:11px;color:#6b8da3;font-weight:900}
+.dg-icon{font-size:24px;filter:drop-shadow(0 3px 4px #294d6d22)}
+.dg-bar{height:7px;border-radius:999px;background:#dfeef5;overflow:hidden;margin-top:9px}.dg-fill{height:100%;width:calc(var(--risk)*1%);border-radius:inherit;background:linear-gradient(90deg,#45d79c 0 55%,#ffd152 62%,#ff923e 78%,#ff5267 100%);box-shadow:0 0 10px #5ee8c733}
+.dg-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.dg-meta div{background:#eef8fc;border-radius:9px;padding:5px 4px;text-align:center;font-size:9px;color:#6b8697}.dg-meta b{display:block;font-size:11px;color:#1b506e;margin-top:1px}
+
+
+/* ===== Clear Weather Dashboard ===== */
+.clear-weather{
+ background:linear-gradient(145deg,#0d3150,#145a72);
+ color:#fff;border:1px solid #7ccce7;
+ box-shadow:0 12px 30px rgba(20,78,112,.22);
+}
+.clear-weather .clear-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.clear-weather .clear-title{font-size:21px;font-weight:1000}
+.clear-weather .clear-note{font-size:12px;color:#c7e7f3;margin-top:3px}
+.clear-status{
+ margin-top:12px;background:#ffffff12;border:1px solid #ffffff2e;
+ border-radius:18px;padding:13px;
+}
+.clear-status-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.clear-status-main{display:flex;gap:10px;align-items:center}
+.clear-status-icon{font-size:38px}
+.clear-status-text b{display:block;font-size:18px}.clear-status-text span{font-size:12px;color:#cce5ef}
+.clear-risk{text-align:right}.clear-risk b{font-size:34px;line-height:1}.clear-risk span{display:block;font-size:10px;color:#b9d6e2;margin-top:3px}
+.clear-riskbar{height:10px;border-radius:999px;background:#ffffff20;overflow:hidden;margin-top:10px}
+.clear-riskfill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#4ce29b 0 55%,#ffd24c 62%,#ff963f 78%,#ff5368 100%);transition:width .35s ease}
+.clear-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.clear-metrics{grid-template-columns:repeat(2,1fr)}}
+.clear-metric{background:#ffffff11;border:1px solid #ffffff21;border-radius:14px;padding:10px;text-align:center}
+.clear-metric .lab{font-size:11px;color:#c9e5ef}.clear-metric b{display:block;font-size:18px;margin-top:4px}
+.clear-sources{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.clear-sources{grid-template-columns:1fr}}
+.clear-source{background:#fff;color:#123d58;border-radius:15px;padding:10px;border:1px solid #cde7f3}
+.clear-source .shead{display:flex;align-items:center;gap:7px;font-weight:1000}
+.clear-source .sval{font-size:24px;font-weight:1000;margin-top:4px}
+.clear-source .shelp{font-size:10px;color:#6a8798;margin-top:2px;line-height:1.35}
+.clear-weather .intel-districts,.clear-weather .intel-source{display:none!important}
+
+
+/* ===== Intro clip (first visit) : ประภาคารสมุทรปราการ + ฝน + ฝุ่น ===== */
+#intro{display:none;position:fixed;inset:0;z-index:10000;background:#1d3a5c;opacity:1;transition:opacity .6s ease;overflow:hidden;font-family:inherit}
+html.intro-on #intro{display:block}
+#intro.closing{opacity:0;pointer-events:none}
+#intro .lh-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#intro:not(.play) .lh-scene,#intro:not(.play) .lh-rain,#intro:not(.play) .lh-dust,#intro:not(.play) .lh-haze{opacity:0}
+#intro.play .lh-scene{animation:lhFade 1s ease both}
+@keyframes lhFade{from{opacity:0}to{opacity:1}}
+/* lighthouse beams: left = rain side (cool), right = dust side (warm); they alternate like a rotating lamp */
+#intro .beam{transform-origin:0 0;animation:lhBeam 4s ease-in-out infinite;animation-play-state:paused}
+#intro .beam.l{animation-delay:-2s}
+#intro.play .beam{animation-play-state:running}
+@keyframes lhBeam{0%,100%{transform:scaleX(1);opacity:.95}50%{transform:scaleX(.04);opacity:.1}}
+#intro .lamp-glow{transform-origin:600px 342px;animation:lhPulse 1.6s ease-in-out infinite alternate}
+#intro .aviation{animation:lhBlink 1.4s steps(1) infinite}
+@keyframes lhBlink{0%{opacity:1}50%{opacity:.15}}
+#intro .refl{animation:lhRefl 2.6s ease-in-out infinite alternate}
+@keyframes lhRefl{from{opacity:.45}to{opacity:1}}
+@keyframes lhPulse{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.12)}}
+#intro .cloud{animation:lhCloud 40s linear infinite alternate}
+#intro .cloud.c2{animation-duration:55s}#intro .cloud.c3{animation-duration:47s}#intro .cloud.c4{animation-duration:62s}
+@keyframes lhCloud{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
+#intro .wave{animation:lhWave 9s linear infinite}
+#intro .wave.w2{animation-duration:13s;animation-direction:reverse}
+#intro .wave.w3{animation-duration:7s}
+@keyframes lhWave{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+#intro .foam{transform-origin:600px 650px;animation:lhFoam 3s ease-in-out infinite alternate}
+@keyframes lhFoam{from{opacity:.35;transform:scale(.97)}to{opacity:.75;transform:scale(1.04)}}
+/* weather layers */
+#intro .lh-rain{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 38%,transparent 82%);mask-image:linear-gradient(90deg,#000 38%,transparent 82%)}
+#intro.play .lh-rain{animation:lhFade 1.6s .5s both}
+#intro .lh-rain i{position:absolute;top:-12%;width:2px;height:clamp(18px,3.2vw,30px);border-radius:2px;background:linear-gradient(180deg,rgba(210,235,255,0),rgba(210,235,255,.85));transform:rotate(12deg);animation:lhDrop linear infinite;animation-play-state:paused}
+#intro.play .lh-rain i{animation-play-state:running}
+@keyframes lhDrop{to{transform:translate(-60px,115vh) rotate(12deg)}}
+#intro .lh-haze{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(70% 55% at 88% 58%,rgba(214,160,92,.55),rgba(214,160,92,0) 72%),linear-gradient(90deg,rgba(0,0,0,0) 52%,rgba(190,140,80,.30))}
+#intro.play .lh-haze{animation:lhFade 2.2s 1.1s both}
+#intro .lh-dust{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#intro.play .lh-dust{animation:lhFade 1.6s 1.1s both}
+#intro .lh-dust i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(226,178,112,.9),rgba(190,140,80,0) 70%);opacity:0;animation:lhDust linear infinite;animation-play-state:paused}
+#intro.play .lh-dust i{animation-play-state:running}
+@keyframes lhDust{from{transform:translate(40px,0) scale(.7);opacity:0}20%{opacity:.85}to{transform:translate(-130px,-60px) scale(1.2);opacity:0}}
+/* title */
+#intro .lh-title{position:absolute;z-index:6;left:14px;right:14px;top:max(18px,env(safe-area-inset-top));text-align:center}
+#intro:not(.play) .lh-title{opacity:0}
+#intro.play .lh-title{animation:introDrop 1s .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes introDrop{from{transform:translateY(-190%);opacity:0}to{transform:none;opacity:1}}
+#intro .lh-card{display:inline-block;max-width:100%;background:rgba(255,255,255,.95);padding:9px 18px 11px;border-radius:24px;border:4px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+#intro .lh-card .t1{font-size:clamp(22px,5vw,48px);font-weight:1000;color:#227ecf;line-height:1}
+#intro .lh-card .t2{font-size:clamp(20px,4.3vw,40px);font-weight:1000;color:#ff5f9e;line-height:1.05}
+#intro .lh-sub{margin-top:8px;display:inline-block;background:rgba(10,30,50,.55);color:#fff;font-weight:800;font-size:clamp(12px,2.3vw,16px);padding:5px 13px;border-radius:999px;backdrop-filter:blur(4px)}
+/* weather tags beside the lamp */
+#intro .lh-tag{position:absolute;z-index:6;top:36%;font-weight:1000;font-size:clamp(13px,2.6vw,19px);padding:7px 13px;border-radius:16px;color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.3);opacity:0;white-space:nowrap}
+#intro .lh-tag small{display:block;font-size:.66em;font-weight:800;opacity:.92}
+#intro .lh-tag.t-rain{left:max(10px,calc(50% - 400px));background:#2f86d6}
+#intro .lh-tag.t-dust{right:max(10px,calc(50% - 400px));background:#d98a2b}
+#intro.play .lh-tag.t-rain{animation:lhTag .6s 3.5s cubic-bezier(.3,1.6,.5,1) both}
+#intro.play .lh-tag.t-dust{animation:lhTag .6s 4.0s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lhTag{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+/* mascot on the pier */
+#intro .lh-girl{position:absolute;z-index:5;left:max(0px,calc(50% - 470px));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 58px);width:clamp(180px,52vw,310px);aspect-ratio:400/470;background:url('character-girl-hd.png') center bottom/contain no-repeat;filter:drop-shadow(0 12px 10px rgba(0,0,0,.35))}
+#intro:not(.play) .lh-girl{transform:translateX(-130vw)}
+#intro.play .lh-girl{animation:lhGirlIn 2.2s .9s cubic-bezier(.18,.85,.25,1) both,lhBob .9s 3.1s ease-in-out infinite alternate}
+@keyframes lhGirlIn{from{transform:translateX(-130vw) rotate(-4deg)}to{transform:none}}
+@keyframes lhBob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-9px) rotate(1.2deg)}}
+#intro .lh-speech{position:absolute;z-index:7;left:max(calc(clamp(180px,52vw,310px) - 40px),calc(50% - 470px + clamp(180px,52vw,310px) - 40px));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 58px + clamp(110px,31vw,190px));width:min(52vw,270px);background:#fff;color:#26617e;font-weight:900;font-size:clamp(13px,3.3vw,17px);line-height:1.4;padding:10px 14px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;transform-origin:0 100%}
+#intro .lh-speech:after{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+#intro.play .lh-speech{animation:lhBubble .55s 3.1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lhBubble{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.intro-btn{position:absolute;z-index:20;border:0;font-weight:900;font-family:inherit;cursor:pointer}
+.intro-btn.skip{top:max(12px,env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.9);color:#176686;padding:8px 15px;border-radius:999px;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.intro-btn.go{left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#ff5f9e;color:#fff;padding:13px 28px;border-radius:999px;font-size:18px;box-shadow:0 6px 0 #c63c76,0 12px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none}
+#intro.ready .intro-btn.go{pointer-events:auto;animation:introGoIn .5s both,introGoPulse 1.1s .5s ease-in-out infinite alternate}
+@keyframes introGoIn{from{opacity:0;transform:translateX(-50%) translateY(22px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes introGoPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06)}}
+@media(max-width:600px){#intro .lh-tag{top:34%}}
+@media(max-height:560px){#intro .lh-girl{width:150px}#intro .lh-speech{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 150px);font-size:12px}#intro .lh-tag,#intro .lh-sub{display:none}#intro .lh-card{padding:5px 14px 7px}#intro .lh-card .t1{font-size:20px}#intro .lh-card .t2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#intro .lh-title,#intro .lh-girl,#intro .lh-speech,#intro .lh-tag,#intro .lh-scene{animation:none!important;opacity:1!important;transform:none!important}#intro .beam,#intro .cloud,#intro .wave,#intro .lh-rain i,#intro .lh-dust i{animation:none!important}}
+
+/* ===== Header mascot + page tabs ===== */
+.headbar h1{display:flex;align-items:center;gap:10px}
+.mascot-mini{width:52px;height:60px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,60,100,.3));flex:none}
+@media(max-width:520px){.headbar h1{font-size:21px}.mascot-mini{width:42px;height:48px}}
+.page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:6px;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);padding:7px;border-radius:22px;border:2px solid #d8eef8;box-shadow:var(--shadow)}
+.page-tabs button{border:0;border-radius:16px;padding:11px 8px;font-size:15px;font-weight:900;font-family:inherit;background:#eaf8fe;color:#176686;cursor:pointer}
+.page-tabs button.on{background:#238ff3;color:#fff;box-shadow:0 4px 0 #1668b3}
+.page-tabs button[data-page="pm"].on{background:#ff8a3d;box-shadow:0 4px 0 #c9621c}
+.page{display:flex;flex-direction:column;gap:10px}
+.page[hidden]{display:none!important}
+.linkbtn{border:0;background:none;color:#1d78c8;font-weight:900;font-size:13px;cursor:pointer;text-decoration:underline;font-family:inherit}
+
+/* ===== PM map ===== */
+.pm-map{height:400px;border-radius:18px;overflow:hidden;margin-top:10px;border:2px solid #f1dfc9;background:#eef3f6}
+.pm-switch{display:flex;gap:8px;margin:6px 0 2px}
+.pm-switch button{font-family:inherit;font-weight:900;font-size:13px;border:0;border-radius:999px;padding:7px 16px;background:#f1e6d8;color:#7a5c3c;cursor:pointer}
+.pm-switch button.on{background:#238ff3;color:#fff;box-shadow:0 3px 0 #1668b3}
+.pm-map-fail{padding:30px 16px;text-align:center;color:#7a5c3c;font-weight:800;font-size:14px}
+.pm-pin{min-width:36px;height:36px;padding:0 3px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:14px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pm-pop{font-family:inherit;line-height:1.5;min-width:150px}
+.pm-pop b{font-size:15px}
+.pm-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+.pm-legend div{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;color:#5a3a1a;line-height:1.35}
+.pm-legend i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:2px}
+
+.pm-alert-card{background:linear-gradient(180deg,#fff,#fff7ee);border:1px solid #f4dcc0}
+.pm-alert-state{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f1dfc9;font-size:13px;line-height:1.55;color:#5a3a1a}
+.pm-alert-state b{font-size:14px}
+.pm-alert-rules{margin:10px 0 0;padding-left:18px;font-size:12px;color:#7a5c3c;line-height:1.6}
+.pm-alert-hist{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.pm-alert-hist .row{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#5a3a1a;background:#fff;border:1px solid #f1dfc9;border-radius:12px;padding:8px 10px;line-height:1.45}
+.pm-alert-hist .t{flex:none;font-weight:900;color:#a85a14;min-width:92px}
+.pm-alert-hist .st-failed{color:#c0392b;font-weight:900}
+.pm-alert-empty{font-size:12px;color:#8a6a4a;padding:6px 2px}
+.pm-alert-cta{margin-top:10px}
+.pm-alert-cta button{border:0;border-radius:14px;padding:10px 14px;font-weight:900;font-family:inherit;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #c9621c;cursor:pointer}
+/* ===== PM2.5 card ===== */
+.pm-card{background:linear-gradient(180deg,#fffaf3,#fff3e4);border:1px solid #f4dcc0}
+.pm-card .pm-summary{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f1dfc9;font-weight:1000;font-size:14px;color:#5a3a1a}
+.pm-card .pm-summary small{display:block;font-weight:700;font-size:11px;color:#8a6a4a;margin-top:3px}
+.pm-item{background:#fff;border:1px solid #f1dfc9;border-radius:16px;padding:11px;box-shadow:0 6px 16px rgba(120,80,30,.07)}
+.pm-item .pm-name{font-size:15px;font-weight:1000;color:#5a3a1a}
+.pm-item .pm-val{font-size:30px;font-weight:1000;line-height:1;margin-top:8px}
+.pm-item .pm-val span{font-size:10px;font-weight:700;color:#8a6a4a;margin-left:3px}
+.pm-item .pm-lvl{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:1000;color:#fff}
+.pm-item .pm-bar{height:8px;background:#f3e8da;border-radius:99px;overflow:hidden;margin:9px 0}
+.pm-item .pm-fill{height:100%;border-radius:inherit}
+.pm-item .pm-src{margin-top:7px;font-size:10.5px;line-height:1.35;color:#8a6a4a}
+.pm-item .pm-src.ok{color:#0f7a4a;font-weight:800}
+.pm-station{width:20px;height:20px;border-radius:5px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:1000;transform:rotate(45deg)}
+.pm-station b{transform:rotate(-45deg);display:block}
+.pm-item .pm-meta{font-size:11px;color:#7a5c3c;display:flex;justify-content:space-between;gap:6px}
+.pm-foot{font-size:10.5px;color:#8a6a4a;margin-top:10px;line-height:1.5}
+.pm-foot a{color:#a85a14;font-weight:800}
+
+/* ===== Simple district cards ===== */
+.simple-province{background:linear-gradient(180deg,#f8fdff,#eef8fc);border:1px solid #cfe9f4}
+.simple-province .province-title{font-size:20px;font-weight:1000;color:#153e5b}
+.simple-province .province-note{font-size:11px;color:#668296;margin-top:2px}
+.simple-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+@media(max-width:560px){.simple-grid{grid-template-columns:1fr}}
+.simple-district{
+ background:#fff;border:1px solid #d5eaf3;border-radius:16px;padding:11px;
+ box-shadow:0 6px 16px rgba(32,86,116,.07);
+}
+.simple-district.top{border-color:#ffbd62;box-shadow:0 0 0 2px #ffd18c55,0 8px 18px rgba(255,150,50,.12)}
+.sd-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sd-name{font-size:15px;font-weight:1000;color:#173f5a}
+.sd-badge{font-size:9px;background:#0f3b57;color:#fff;padding:4px 7px;border-radius:999px;font-weight:1000}
+.sd-main{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.sd-risk .n{font-size:30px;font-weight:1000;color:#143d59;line-height:1}.sd-risk .u{font-size:10px;color:#6d8798}
+.sd-weather{font-size:28px}
+.sd-bar{height:8px;background:#e3eff4;border-radius:99px;overflow:hidden;margin:9px 0}
+.sd-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#4ad69b 0 55%,#ffd14a 62%,#ff903d 78%,#ff5368 100%)}
+.sd-details{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sd-detail{background:#eef7fb;border-radius:10px;padding:6px;text-align:center;font-size:9px;color:#698395}
+.sd-detail b{display:block;font-size:11px;color:#1c506d;margin-top:2px}
+
+@media(prefers-reduced-motion:reduce){.speech,.drop,.runner{animation:none!important}}
+
+.sat-state{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:1000;border-radius:999px;padding:5px 8px;margin-top:5px}
+.sat-state.online{background:#e8fff3;color:#14804a;border:1px solid #9be4bc}
+.sat-state.stale{background:#fff8dc;color:#8a6500;border:1px solid #ecd473}
+.sat-state.offline{background:#fff0f2;color:#ad3344;border:1px solid #f4a8b3}
+.sat-state:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+
+/* ===== Alert History ===== */
+.alert-history-card{
+ background:linear-gradient(145deg,#fffafd,#f5fbff);
+ border:1px solid #d8eaf5;
+}
+.alert-history-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.alert-history-title{font-size:20px;font-weight:1000;color:#173f5b}
+.alert-history-sub{font-size:11px;color:#6c8798;margin-top:2px}
+.alert-count{background:#173f5b;color:#fff;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:1000}
+.alert-history-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.alert-history-empty{background:#eef8fc;border:1px dashed #b8dce9;border-radius:14px;padding:16px;text-align:center;color:#55798d;font-weight:800}
+.alert-row{display:grid;grid-template-columns:72px 1fr auto;gap:9px;align-items:center;background:#fff;border:1px solid #d9ebf3;border-radius:14px;padding:9px}
+@media(max-width:520px){.alert-row{grid-template-columns:62px 1fr}.alert-row .alert-status{grid-column:2}}
+.alert-time{font-size:12px;font-weight:1000;color:#335c73}
+.alert-main b{display:block;font-size:14px;color:#173f5b}
+.alert-main span{display:block;font-size:11px;color:#6c8798;margin-top:2px}
+.alert-status{font-size:10px;font-weight:1000;border-radius:999px;padding:5px 8px;white-space:nowrap}
+.alert-status.sent{background:#e9fff2;color:#13824b;border:1px solid #9be3b9}
+.alert-status.failed{background:#fff0f2;color:#b13042;border:1px solid #f1a7b0}
+.alert-tier-early{border-left:5px solid #f6c83f}
+.alert-tier-high{border-left:5px solid #ff8d42}
+.alert-tier-severe{border-left:5px solid #ef465a}
+
+
+/* ===== Thailand Time (UTC+7) ===== */
+.radar-wrap{position:relative;width:100%}
+.source-time-badge{
+ position:absolute;z-index:8;right:10px;top:10px;
+ background:rgba(5,34,58,.88);color:#fff;border:1px solid rgba(255,255,255,.55);
+ border-radius:12px;padding:7px 10px;font-size:12px;font-weight:1000;
+ box-shadow:0 5px 14px rgba(0,0,0,.20);backdrop-filter:blur(5px);
+ -webkit-backdrop-filter:blur(5px);white-space:nowrap
+}
+.source-time-note{
+ position:absolute;z-index:7;right:10px;top:48px;
+ background:rgba(255,255,255,.88);color:#335a70;border-radius:9px;
+ padding:4px 7px;font-size:9px;font-weight:800
+}
+.sat-wrap .source-time-badge{top:10px;right:10px}
+.thai-time-caption{
+ margin-top:6px;font-size:10px;color:#668295;line-height:1.4
+}
+.sat-card .thai-time-caption{color:#c5ddef}
+@media(max-width:520px){
+ .source-time-badge{right:7px;top:7px;font-size:10px;padding:6px 8px}
+ .source-time-note{right:7px;top:40px;font-size:8px}
+}
+
+
+/* ===== v10 Final Accuracy ===== */
+.radar-local-clock{
+ top:9px!important;bottom:auto!important;right:9px!important;
+ max-width:calc(100% - 18px);white-space:normal!important;text-align:right;
+ background:rgba(7,47,81,.94)!important;
+}
+.radar-clock-state{
+ display:inline-block;margin-top:4px;padding:3px 7px;border-radius:999px;
+ font-size:9px;font-weight:1000;background:rgba(255,255,255,.18)
+}
+.radar-clock-state.online{color:#bfffd7}
+.radar-clock-state.stale{color:#ffe89a}
+.radar-clock-state.old,.radar-clock-state.unavailable,.radar-clock-state.unknown{color:#ffb6bf}
+
+
+/* ===== v10 Final Accuracy ===== */
+.multi-radar-box{background:linear-gradient(135deg,#eefaff,#f7fcff);border:1px solid #cfe9f5;border-radius:16px;padding:10px;margin-bottom:9px}
+.multi-radar-current{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#527386;font-size:12px}
+.multi-radar-current b{font-size:16px;color:#126990}
+.multi-radar-reason{margin-left:auto;background:#dff4ff;color:#1879a7;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:1000}
+.radar-health-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.radar-health{background:#fff;border:1px solid #dcecf3;border-radius:12px;padding:7px;text-align:center;min-width:0}
+.radar-health b{display:block;font-size:11px;color:#244e66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radar-health span{display:block;margin-top:3px;font-size:9px;font-weight:1000}
+.radar-health.online span{color:#13824b}.radar-health.stale span{color:#8a6500}.radar-health.old span,.radar-health.unavailable span,.radar-health.unknown span{color:#ad3344}
+.radar-health.active{border:2px solid #238ff3;box-shadow:0 0 0 2px rgba(35,143,243,.08)}
+@media(max-width:520px){.radar-health-row{grid-template-columns:repeat(3,minmax(0,1fr))}.radar-health{padding:6px 3px}.multi-radar-reason{margin-left:0}}
+
+
+/* ===== v9.5.3 HARD FIX: Bangkok Metro crop + reliable animation ===== */
+.radar-wrap{
+ position:relative!important;
+ width:100%!important;
+ height:auto!important;
+ aspect-ratio:1.10/1!important;
+ overflow:hidden!important;
+ border-radius:17px!important;
+ background:#eef5f7!important;
+}
+.radar-wrap .radar{
+ position:absolute!important;
+ max-width:none!important;
+ min-height:0!important;
+ border:0!important;
+ border-radius:0!important;
+ object-fit:fill!important;
+ transform-origin:0 0!important;
+}
+.radar-wrap.radar-station-view .radar{
+ position:absolute!important;
+ left:0!important;top:0!important;
+ width:100%!important;height:100%!important;
+ object-fit:contain!important;
+ transform:none!important;
+}
+.radar-frame-clock{
+ position:absolute;z-index:20;left:9px;top:9px;
+ background:rgba(8,59,94,.94);color:#fff;
+ border:1px solid rgba(255,255,255,.55);
+ border-radius:10px;padding:6px 9px;font-size:10px;font-weight:1000;
+ box-shadow:0 4px 12px rgba(0,0,0,.18)
+}
+.radar-zoom-area{
+ position:absolute;z-index:15;left:9px;bottom:9px;
+ background:rgba(255,255,255,.94);color:#12678e;
+ border:1px solid #cfe7f3;border-radius:10px;
+ padding:5px 8px;font-size:9px;font-weight:1000
+}
+.radar-local-clock{z-index:18!important}
+#loopBtn.is-playing{background:#16a86c!important;color:#fff!important}
+@media(max-width:520px){
+ .radar-wrap{aspect-ratio:1/1!important}
+ .radar-frame-clock{font-size:9px}
+ .radar-zoom-area{font-size:8px}
+}
+
+
+/* ===== v10 Final Accuracy / Trust Center ===== */
+.v10-card{background:linear-gradient(135deg,#f8fdff,#eef9ff);border:2px solid #b9e4f7}
+.v10-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v10-title{font-size:20px;font-weight:1000;color:#125f88}.v10-health{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:1000;background:#e8fff1;color:#167a48}
+.v10-health.warn{background:#fff5d9;color:#896300}.v10-health.bad{background:#fff0f2;color:#ad3344}
+.v10-probs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.v10-prob{background:#fff;border:1px solid #d8edf7;border-radius:16px;padding:10px;text-align:center}.v10-prob span{font-size:11px;color:#668294}.v10-prob b{display:block;font-size:29px;color:#176da1;margin-top:2px}
+.v10-quality{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}.v10-mini{background:#f4fbfe;border-radius:13px;padding:9px;text-align:center}.v10-mini span{font-size:10px;color:#688398}.v10-mini b{display:block;font-size:18px;margin-top:2px}
+.v10-decision{margin-top:9px;border-radius:14px;padding:10px;background:#edf8ff;color:#285d78;font-weight:800;line-height:1.45}.v10-decision.sent{background:#eafff1;color:#176b43}.v10-decision.suppressed{background:#fff7df;color:#7f6500}.v10-decision.failed{background:#fff0f2;color:#a33143}
+.v10-evidence{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.v10-evidence span{background:#fff;border:1px solid #d9eaf2;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:900}.v10-evidence .on{background:#e8fff1;border-color:#a8e3bd;color:#176b43}
+.v10-verify{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}.v10-verify div{background:#fff;border:1px solid #deedf4;border-radius:12px;padding:7px;text-align:center;font-size:9px;color:#667f90}.v10-verify b{display:block;font-size:15px;color:#1d597a;margin-top:2px}
+@media(max-width:520px){.v10-probs{grid-template-columns:repeat(3,1fr)}.v10-prob b{font-size:23px}.v10-verify{grid-template-columns:repeat(2,1fr)}}
+
+.page-tabs{grid-template-columns:repeat(3,1fr)}
+.page-tabs button{font-size:13.5px;padding:10px 4px}
+.page-tabs button[data-page="hazard"].on{background:#e5384d;box-shadow:0 4px 0 #a82234}
+.gps-bar{margin:8px 0;padding:10px 12px;border-radius:18px;background:#fff;border:2px solid #d8eef8;box-shadow:var(--shadow);font-size:13px;color:var(--ink)}
+.gps-bar .gps-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gps-bar button,.gps-bar select{font-family:inherit;font-weight:900;font-size:13px;border-radius:12px;border:0;padding:8px 11px;cursor:pointer}
+.gps-bar #gpsBtn{background:#238ff3;color:#fff;box-shadow:0 3px 0 #1668b3}
+.gps-bar select{background:#eaf8fe;color:#176686}
+.gps-bar #gpsClear{background:#f1f4f7;color:#556}
+.gps-bar .gps-msg{font-weight:800;flex:1 1 180px}
+.gps-bar .gps-msg small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.gps-bar #gpsMap{background:#22b965;color:#fff;box-shadow:0 3px 0 #168a4b}
+#mapPicker{position:fixed;inset:0;z-index:99999;background:rgba(10,30,50,.55);display:flex;align-items:flex-end;justify-content:center}
+#mapPicker[hidden]{display:none}
+#mapPicker .mp-box{background:#fff;width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:12px;box-shadow:0 -8px 30px rgba(0,0,0,.3);font-family:inherit}
+@media(min-width:700px){#mapPicker{align-items:center}#mapPicker .mp-box{border-radius:22px}}
+#mapPicker .mp-h{font-weight:1000;font-size:17px;color:#113f62;margin-bottom:6px}
+#pickMap{height:min(58vh,420px);border-radius:14px;border:2px solid #d8eef8;background:#eaf3f8}
+#mapPicker .mp-msg{font-size:13px;font-weight:800;margin:8px 0;color:#176686;min-height:34px}
+#mapPicker .mp-msg small{display:block;font-weight:600;color:#668296;font-size:11px}
+#mapPicker .mp-act{display:flex;flex-wrap:wrap;gap:8px}
+#mapPicker .mp-act button{font-family:inherit;font-weight:900;font-size:14px;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;background:#eaf8fe;color:#176686}
+#mapPicker .mp-act #pickOk{background:#238ff3;color:#fff;box-shadow:0 3px 0 #1668b3;flex:1 1 140px}
+#mapPicker .mp-act #pickOk:disabled{opacity:.5;box-shadow:none}
+.mypt-card .mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.user-pin{font-size:26px;line-height:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.air-live .air-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+.air-live .air-clock{font-weight:1000;font-size:18px;color:#a85a14;font-variant-numeric:tabular-nums}
+.air-live button.up{border:0;border-radius:12px;padding:9px 13px;font-family:inherit;font-weight:900;background:#ff8a3d;color:#fff;box-shadow:0 3px 0 #c9621c;cursor:pointer}
+.air-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.air-kpi{background:#fff;border:1px solid #f1dfc9;border-radius:14px;padding:9px 10px}
+.air-kpi b{display:block;font-size:22px;line-height:1.1}
+.air-kpi span{font-size:11px;color:#8a6a4a;font-weight:700}
+.air-kpi small{display:block;font-size:10.5px;color:#8a6a4a}
+.air-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.air-chips button{border:0;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:900;font-size:12.5px;background:#fdf0e1;color:#8a4a10;cursor:pointer}
+.air-chips button.on{background:#ff8a3d;color:#fff}
+.air-list{margin-top:8px;display:grid;gap:6px}
+.air-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #f1dfc9;border-radius:12px;padding:7px 9px;font-size:12.5px}
+.air-row i{width:12px;height:12px;border-radius:50%;flex:none}
+.air-row .nm{flex:1;min-width:0}.air-row .nm small{display:block;color:#8a6a4a;font-size:10.5px}
+.air-row b{font-size:15px;white-space:nowrap}
+.hz-head .hz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+.hz-head button,.hz button.hz-b{border:0;border-radius:12px;padding:8px 12px;font-family:inherit;font-weight:900;font-size:12.5px;background:#e5384d;color:#fff;box-shadow:0 3px 0 #a82234;cursor:pointer}
+.hz-grid{display:grid;gap:10px;margin-top:10px}
+.hz{background:#fff;border:2px solid #e3eef5;border-left-width:7px;border-radius:16px;padding:10px 11px}
+.hz.lv0{border-left-color:#22b965}.hz.lv1{border-left-color:#f2c200}.hz.lv2{border-left-color:#ff8a3d}.hz.lv3{border-left-color:#e5384d}.hz.na{border-left-color:#9aa7b0}
+.hz-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hz-h b{font-size:14.5px;flex:1 1 140px}
+.hz-n{width:22px;height:22px;border-radius:50%;background:#123c5b;color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.hz-chip{font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;background:#eef2f5;color:#445}
+.hz-chip.lv0{background:#dff6e8;color:#13693a}.hz-chip.lv1{background:#fff3c4;color:#7a5d00}.hz-chip.lv2{background:#ffe0c9;color:#9a4300}.hz-chip.lv3{background:#ffd8de;color:#a01a2d}
+.hz-t{font-size:13px;margin-top:6px;line-height:1.5}
+.hz-m{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+.hz-m a{color:#1d78c8;font-weight:800}
+.hz details{margin-top:6px;font-size:12.5px}.hz summary{cursor:pointer;font-weight:900;color:#176686}
+.hz details div{margin-top:5px;line-height:1.55}
+.hz .hz-act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hz .hz-act a{font-size:12.5px;font-weight:900;color:#1d78c8}
+.ga-note{font-size:10.5px;color:var(--muted);text-align:center;margin:6px 8px;line-height:1.5}
+.page-tabs{display:flex!important;overflow-x:auto;gap:7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.page-tabs::-webkit-scrollbar{display:none}
+.page-tabs button{flex:none;white-space:nowrap;padding:10px 13px!important}
+.page-tabs button[data-page^="hz-"].on{background:#e5384d;box-shadow:0 4px 0 #a82234}
+.pm-item a,a.pm-item{color:inherit}
+/* ===== PM0.1 ฝุ่นจิ๋ว (v11.3) ===== */
+.pm01-card .pm01-badge{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:#fff4e5;border:1px solid #f3c98b;color:#8a4b00;font-size:11.5px;font-weight:900}
+.pm01-sig{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px;border-radius:16px;background:#fff;border:1px solid #f1dfc9;box-shadow:0 6px 16px rgba(120,80,30,.07)}
+.pm01-sig .dot{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.12)}
+.pm01-sig b{font-size:15px;color:#5a3a1a}.pm01-sig small{display:block;font-size:11.5px;color:#8a6a4a;line-height:1.45;margin-top:3px}
+.pm01-ref{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;background:#fff;border-radius:12px;overflow:hidden}
+.pm01-ref th,.pm01-ref td{padding:6px 8px;border-bottom:1px solid #f3e6d6;text-align:left;vertical-align:top}
+.pm01-ref th{background:#fbf1e4;color:#6b4520;font-weight:900}.pm01-ref tr.now td{background:#fff8e6;font-weight:900}
+.pm01-card details{margin-top:9px;background:#fff;border:1px solid #f1dfc9;border-radius:14px;padding:8px 11px;font-size:12.5px;line-height:1.6;color:#5a3a1a}
+.pm01-card details summary{cursor:pointer;font-weight:1000;color:#7a4a18}
+.pm01-card details ul{margin:6px 0 2px;padding-left:18px}
+.pm01-time{margin-top:9px;padding:9px 11px;border-radius:14px;background:#f3f9ff;border:1px solid #cfe3f5;font-size:12px;line-height:1.65;color:#1f4a6b}
+.pm01-time b{color:#123c5b}
+.pm01-refs{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f1dfc9;font-size:11.8px;line-height:1.6;color:#5a3a1a}
+.pm01-refs ol{margin:6px 0 4px;padding-left:20px}.pm01-refs li{margin-bottom:4px}
+.pm01-refs .t{font-weight:1000;color:#7a4a18;font-size:13px}
+.credit{line-height:1.7;font-size:12px;color:#456b82}.credit b{color:#123c5b}
+
+/* ---- onboarding (หลังอนิเมชัน): ติดตั้ง • แจ้งเตือน • GPS ---- */
+.onb{position:absolute;z-index:8;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 66px);transform:translate(-50%,24px);width:min(92vw,460px);max-height:calc(100% - 170px);overflow:auto;padding:12px 13px 10px;border-radius:22px;background:rgba(8,22,40,.80);border:1px solid rgba(255,255,255,.2);border-top:5px solid #ff5f9e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+#intro.onb-on .onb{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#intro.onb-on .lh-girl,#intro.onb-on .lh-speech,#intro.onb-on .lh-tag{opacity:0!important;transition:opacity .4s;pointer-events:none}
+.onb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.onb-chips span{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#e9f6ff}
+.onb-h{font-size:15.5px;font-weight:900;margin:2px 0 8px}
+.onb-step{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 10px;margin-top:7px;border-radius:15px;background:rgba(255,255,255,.1);opacity:0;transform:translateY(10px)}
+#intro.onb-on .onb-step{animation:onbIn .45s both}
+#intro.onb-on .onb-step:nth-of-type(1){animation-delay:.15s}#intro.onb-on .onb-step:nth-of-type(2){animation-delay:.3s}#intro.onb-on .onb-step:nth-of-type(3){animation-delay:.45s}
+@keyframes onbIn{to{opacity:1;transform:none}}
+.onb-step b{font-size:14.5px}
+.onb-step small{grid-column:1;font-size:11.5px;color:#cfe4f2;line-height:1.4}
+.onb-step button{grid-row:1/3;grid-column:2;border:0;border-radius:999px;padding:9px 14px;font-family:inherit;font-weight:900;font-size:13px;background:#238ff3;color:#fff;box-shadow:0 3px 0 #1668b3;cursor:pointer;white-space:nowrap}
+.onb-step.done button{background:#22b965;box-shadow:0 3px 0 #13693a;pointer-events:none}
+.onb-step.done{background:rgba(34,185,101,.22)}
+.onb-step select{grid-column:1/3;margin-top:5px;font-family:inherit;font-weight:800;font-size:12.5px;border-radius:10px;border:0;padding:7px 9px;background:#eaf8fe;color:#176686}
+.onb-note{display:block;margin-top:8px;font-size:11px;color:#b9d3e4;text-align:center}
+@media(max-height:620px){.onb-step small{display:none}.onb-h{display:none}.onb-step{padding:6px 9px;margin-top:5px}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="แนะนำน้องมายด์ ที่ Samut Prakan City Tower">
+<svg class="lh-svg lh-scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="lhSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232a5a"/><stop offset=".55" stop-color="#6a5a9c"/><stop offset="1" stop-color="#f0a878"/></linearGradient>
+  <linearGradient id="lhSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7e9a"/><stop offset="1" stop-color="#0b3350"/></linearGradient>
+  <linearGradient id="lhBeamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lhBeamL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4f3ff" stop-opacity=".95"/><stop offset="1" stop-color="#bfe0ff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lhGlow"><stop offset="0" stop-color="#fff6c8" stop-opacity="1"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lhSun"><stop offset="0" stop-color="#ffd7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lhPod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08aff"/><stop offset="1" stop-color="#8a35d6"/></linearGradient>
+  <linearGradient id="lhShaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c27dff"/><stop offset=".5" stop-color="#d9b8f7"/><stop offset="1" stop-color="#cfc3e6"/></linearGradient>
+  <radialGradient id="lhGlowP"><stop offset="0" stop-color="#e08aff" stop-opacity=".95"/><stop offset=".5" stop-color="#b45cf0" stop-opacity=".35"/><stop offset="1" stop-color="#b45cf0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lhRefl"><stop offset="0" stop-color="#d27cff" stop-opacity=".6"/><stop offset="1" stop-color="#d27cff" stop-opacity="0"/></radialGradient>
+  <clipPath id="lhTower"><polygon points="548,560 652,560 633,290 567,290"/></clipPath>
+  <pattern id="lhPlank" width="60" height="26" patternUnits="userSpaceOnUse"><rect width="60" height="26" fill="#8d6b49"/><rect width="60" height="3" fill="#5f4630"/><rect x="0" width="2" height="26" fill="#5f4630" opacity=".6"/></pattern>
+ </defs>
+ <rect width="1200" height="560" fill="url(#lhSky)"/>
+ <circle cx="930" cy="470" r="150" fill="url(#lhSun)"/>
+ <g class="cloud c1" fill="#53697e"><ellipse cx="150" cy="120" rx="140" ry="46"/><ellipse cx="250" cy="96" rx="100" ry="46"/><ellipse cx="70" cy="108" rx="80" ry="36"/></g>
+ <g class="cloud c2" fill="#657c91"><ellipse cx="420" cy="190" rx="130" ry="38"/><ellipse cx="500" cy="170" rx="80" ry="36"/></g>
+ <g class="cloud c3" fill="#c9a77f" opacity=".85"><ellipse cx="900" cy="150" rx="130" ry="36"/><ellipse cx="980" cy="132" rx="90" ry="34"/></g>
+ <g class="cloud c4" fill="#b99468" opacity=".8"><ellipse cx="1090" cy="240" rx="110" ry="30"/><ellipse cx="730" cy="260" rx="80" ry="24"/></g>
+ <rect y="540" width="1200" height="26" fill="#0e3a52" opacity=".55"/>
+ <g fill="#16384f"><polygon points="150,540 330,540 320,520 262,520 262,498 246,498 246,520 176,520"/><rect x="214" y="476" width="6" height="44"/><rect x="288" y="500" width="5" height="20"/></g>
+ <g fill="#2b2250" opacity=".9"><rect x="0" y="516" width="60" height="30"/><rect x="66" y="500" width="38" height="46"/><rect x="110" y="522" width="70" height="24"/><rect x="372" y="520" width="44" height="26"/><rect x="800" y="512" width="52" height="34"/><rect x="858" y="494" width="34" height="52"/><rect x="898" y="520" width="80" height="26"/><rect x="984" y="504" width="40" height="42"/><rect x="1030" y="522" width="90" height="24"/><rect x="1126" y="508" width="74" height="38"/></g>
+ <g fill="#ffd98a" opacity=".85"><rect x="76" y="512" width="4" height="5"/><rect x="86" y="522" width="4" height="5"/><rect x="868" y="506" width="4" height="5"/><rect x="876" y="520" width="4" height="5"/><rect x="996" y="516" width="4" height="5"/><rect x="1140" y="520" width="4" height="5"/><rect x="1160" y="530" width="4" height="5"/><rect x="20" y="528" width="4" height="5"/></g>
+ <rect y="545" width="1200" height="260" fill="url(#lhSea)"/>
+ <g stroke="rgba(255,255,255,.28)" stroke-width="2.5" fill="none" stroke-linecap="round">
+  <g class="wave"><path d="M-120 585 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
+  <g class="wave w2"><path d="M-120 625 q40 -11 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="rgba(255,255,255,.2)"/></g>
+  <g class="wave w3"><path d="M-120 668 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="rgba(255,255,255,.18)"/></g>
+ </g>
+ <ellipse class="foam" cx="600" cy="650" rx="190" ry="26" fill="#fff" opacity=".5"/>
+ <path d="M452 612 Q482 560 552 562 L648 562 Q718 560 748 612 Q778 650 700 660 L500 660 Q420 652 452 612Z" fill="#5b5a52"/>
+ <path d="M490 585 Q520 566 560 566 L640 566 Q690 566 712 590 Q650 600 600 598 Q540 600 490 585Z" fill="#6f9457"/>
+ <ellipse class="refl" cx="600" cy="690" rx="70" ry="26" fill="url(#lhRefl)"/>
+ <g transform="translate(600 585) scale(.86) translate(-600 -585)">
+  <rect x="545" y="560" width="110" height="22" rx="8" fill="#e6e0f0"/><rect x="545" y="566" width="110" height="4" fill="#ff8ad8"/>
+  <rect x="500" y="582" width="200" height="30" rx="10" fill="#d5cde4"/><rect x="500" y="590" width="200" height="4" fill="#c46bff"/>
+  <g fill="#fff0b0" opacity=".9"><rect x="520" y="599" width="8" height="6"/><rect x="544" y="599" width="8" height="6"/><rect x="568" y="599" width="8" height="6"/><rect x="624" y="599" width="8" height="6"/><rect x="648" y="599" width="8" height="6"/><rect x="672" y="599" width="8" height="6"/></g>
+  <rect x="455" y="612" width="290" height="26" rx="10" fill="#bfb6d2"/><rect x="455" y="620" width="290" height="4" fill="#ffd27a"/>
+  <polygon points="578,560 622,560 614,382 586,382" fill="url(#lhShaft)"/>
+  <polygon points="600,382 614,382 622,560 600,560" fill="#4a2a78" opacity=".16"/>
+  <ellipse cx="600" cy="470" rx="14" ry="3" fill="none" stroke="#e4b6ff" stroke-width="2" opacity=".8"/><ellipse cx="600" cy="520" rx="15" ry="3" fill="none" stroke="#e4b6ff" stroke-width="2" opacity=".7"/>
+  <rect x="578" y="376" width="44" height="10" fill="#b9a7d6"/>
+  <rect x="566" y="306" width="68" height="72" rx="14" fill="url(#lhPod)"/>
+  <g fill="#fff4c8" opacity=".92"><rect x="574" y="322" width="8" height="8"/><rect x="588" y="322" width="8" height="8"/><rect x="604" y="322" width="8" height="8"/><rect x="618" y="322" width="8" height="8"/><rect x="574" y="358" width="8" height="8"/><rect x="588" y="358" width="8" height="8"/><rect x="604" y="358" width="8" height="8"/><rect x="618" y="358" width="8" height="8"/></g>
+  <g fill="none" stroke="#ffe3f7" stroke-width="3"><ellipse cx="600" cy="306" rx="39" ry="7"/><ellipse cx="600" cy="342" rx="39" ry="7"/><ellipse cx="600" cy="378" rx="39" ry="7"/></g>
+  <path d="M570 306 Q600 280 630 306Z" fill="#eadcf8"/>
+  <rect x="595" y="252" width="10" height="34" fill="#d9d2e6"/><ellipse cx="600" cy="252" rx="20" ry="5" fill="#fff0b8"/>
+  <rect x="598.5" y="150" width="3" height="102" fill="#d9d2e6"/><circle class="aviation" cx="600" cy="150" r="4.5" fill="#ff3b3b"/>
+  <circle class="lamp-glow" cx="600" cy="342" r="95" fill="url(#lhGlowP)"/>
+  <g transform="translate(600 342)"><g class="beam r"><polygon points="0,-12 760,-84 760,84 0,12" fill="url(#lhBeamR)"/></g></g>
+  <g transform="translate(600 342) scale(-1 1)"><g class="beam l"><polygon points="0,-12 760,-84 760,84 0,12" fill="url(#lhBeamL)"/></g></g>
+ </g>
+ <rect y="706" width="1200" height="100" fill="url(#lhPlank)"/>
+ <rect y="698" width="1200" height="10" fill="#5f4630"/>
+ <g fill="#4a3624"><rect x="60" y="640" width="12" height="64" rx="3"/><rect x="330" y="640" width="12" height="64" rx="3"/><rect x="860" y="640" width="12" height="64" rx="3"/><rect x="1130" y="640" width="12" height="64" rx="3"/></g>
+ <path d="M66 652 Q198 676 336 652 M866 652 Q998 676 1136 652" stroke="#d9c9a8" stroke-width="4" fill="none"/>
+</svg>
+<div class="lh-haze"></div>
+<div class="lh-rain" id="lhRain"></div>
+<div class="lh-dust" id="lhDust"></div>
+<div class="lh-title">
+  <div class="lh-card"><div class="t1">น้องมายด์เฝ้าภัย</div><div class="t2">สมุทรปราการ 💗</div></div><br>
+  <div class="lh-sub">📍 เฝ้าครบทั้ง 6 อำเภอ</div>
+</div>
+<div class="lh-tag t-rain">☔ ฝน<small>เรดาร์ + ดาวเทียม</small></div>
+<div class="lh-tag t-dust">😷 ฝุ่น PM2.5<small>ค่าวัดจริงรายอำเภอ</small></div>
+<div class="lh-girl" aria-hidden="true"></div>
+<div class="lh-speech">สวัสดีค่ะ น้องมายด์ส่องไฟเฝ้าภัย ทั้งฝน ฝุ่น และเหตุฉุกเฉิน ให้คนสมุทรปราการนะคะ ☔😷🚨💗</div>
+<div class="onb" id="onb">
+  <div class="onb-chips" id="onbChips"><span>☔ กำลังดูฝน…</span><span>😷 กำลังดูฝุ่น…</span></div>
+  <div class="onb-h">ตั้งค่า 3 อย่าง ให้น้องมายด์เฝ้าได้แม่นขึ้น ✨</div>
+  <div class="onb-step" id="onbInstall"><b>📲 ติดตั้งแอป</b><small id="onbInstallS">เปิดได้เหมือนแอปทั่วไป โหลดเร็ว ใช้ได้แม้เน็ตช้า</small><button type="button" id="onbInstallB">ติดตั้ง</button></div>
+  <div class="onb-step" id="onbPush"><b>🔔 รับการแจ้งเตือน</b><small id="onbPushS">เตือนฝนกำลังจะตกและฝุ่น PM2.5 เกินเกณฑ์ ถึงมือถือทันที</small><button type="button" id="onbPushB">เปิดแจ้งเตือน</button></div>
+  <div class="onb-step" id="onbGps"><b>📍 ระบุพิกัด GPS</b><small id="onbGpsS">เตือนตามพื้นที่ของคุณให้แม่นยำ (เก็บไว้ในเครื่องนี้เท่านั้น)</small><button type="button" id="onbGpsB">ใช้ตำแหน่งฉัน</button><button type="button" id="onbMapB">🗺️ เลือกบนแผนที่</button><select id="onbManual" aria-label="เลือกอำเภอเอง"></select></div>
+  <span class="onb-note">ข้ามไปก่อนได้ — ตั้งภายหลังได้จากปุ่มในหน้าหลัก</span>
+</div>
+<button type="button" id="introSkip" class="intro-btn skip">ข้าม ›</button>
+<button type="button" id="introGo" class="intro-btn go">เริ่มใช้งาน ▶</button>
+</div>
+
+<div class="app"><div class="shell">
+<section class="panel">
+  <div class="headbar"><h1><img class="mascot-mini" src="character-girl-hd.png" alt="น้องมายด์"><span>น้องมายด์เฝ้าภัย สมุทรปราการ 💗</span></h1>
+    <div class="sub">วิเคราะห์ฝนและฝุ่น PM2.5 / ฝุ่นจิ๋ว PM0.1 • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
+  </div>
+
+  <nav class="page-tabs" id="pageTabs" role="tablist" aria-label="เลือกหน้าข้อมูล">
+    <button type="button" role="tab" data-page="hazard" aria-selected="false">🚨 แจ้งภัย</button>
+    <button type="button" role="tab" data-page="rain" class="on" aria-selected="true">🌧️ ข้อมูลฝน</button>
+    <button type="button" role="tab" data-page="pm" aria-selected="false">😷 ฝุ่น PM2.5 / PM0.1</button>
+  </nav>
+  <div class="gps-bar" id="gpsBar">
+    <div class="gps-row"><button type="button" id="gpsBtn">📍 ใช้ตำแหน่งของฉัน</button><button type="button" id="gpsMap">🗺️ เลือกบนแผนที่</button><select id="gpsManual" aria-label="เลือกอำเภอเอง"></select><button type="button" id="gpsClear">ล้าง</button></div>
+    <div class="gps-msg" id="gpsMsg" style="margin-top:6px"></div>
+  </div>
+<div id="mapPicker" hidden role="dialog" aria-modal="true" aria-label="เลือกตำแหน่งบนแผนที่">
+  <div class="mp-box">
+    <div class="mp-h">🗺️ แตะแผนที่เพื่อปักหมุดตำแหน่งของคุณ</div>
+    <div id="pickMap"></div>
+    <div class="mp-msg" id="pickMsg">แตะบนแผนที่ หรือลากหมุดไปยังจุดที่ต้องการ</div>
+    <div class="mp-act"><button type="button" id="pickGps">📍 ตำแหน่งปัจจุบัน</button><button type="button" id="pickOk" disabled>✅ ใช้จุดนี้</button><button type="button" id="pickCancel">ยกเลิก</button></div>
+  </div>
+</div>
+
+  <div id="pageRain" class="page">
+  <div class="card"><div class="districts" id="districtTabs"></div></div>
+  <div class="card summary mypt-card" id="myPtCard" hidden>
+    <div class="province-title">📍 ฝนที่จุดของคุณ</div>
+    <div class="province-note" id="myPtNote">—</div>
+    <div class="mp-grid">
+      <div class="metric"><div>⏰ ตอนนี้</div><div id="myPtTemp" class="bigtemp">—</div><div id="myPtRain">—</div></div>
+      <div class="metric"><div>☔ โอกาสฝน (1 ชม.)</div><b id="myPtProb">—</b><div>ฝนสะสม 2 ชม. <span id="myPtSum">—</span></div></div>
+    </div>
+    <div id="myPtRows" class="forecast"></div>
+    <div class="province-note" id="myPtFoot" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card summary">
+    <div class="nowbox">
+      <div class="metric"><div>⏰ สภาพตอนนี้</div><div id="currentText" class="bigtemp">—</div><div id="currentRain">กำลังโหลด…</div></div>
+      <div class="metric"><div>☔ พยากรณ์โมเดล (1 ชม.)</div><b id="prob1">—</b><div>ฝนสะสม 2 ชม. <span id="sum2">—</span></div></div>
+    </div>
+    <div class="riskcard" id="riskCard"><div>🧠 ความเสี่ยงฝนรวม พื้นที่</div><div id="riskTitle" style="font-size:22px;font-weight:1000;margin:6px 0">กำลังตรวจ…</div><div id="riskDesc" style="font-size:13px;color:#617d91">—</div></div>
+  </div>
+
+  <div class="card radarbox">
+    <div class="radarhead"><h2>📡 เรดาร์กรุงเทพฯ — เลือกแหล่งอัตโนมัติ</h2><span class="live">▶ LIVE</span></div>
+    <div class="multi-radar-box">
+      <div class="multi-radar-current">
+        <span>📡 กำลังใช้</span>
+        <b id="activeRadarName">กำลังเลือกเรดาร์…</b>
+        <span id="activeRadarReason" class="multi-radar-reason">AUTO</span>
+      </div>
+      <div id="radarHealthRow" class="radar-health-row"></div>
+    </div>
+    <div class="radar-wrap">
+      <img id="radarImg" class="radar" alt="ภาพเรดาร์ฝน TMD">
+      <div id="radarFrameClock" class="radar-frame-clock" style="display:none">🎞️ —</div><div id="radarThaiTime" class="source-time-badge radar-local-clock">🇹🇭 เวลาไทย —</div><div id="radarZoomAreaLabel" class="radar-zoom-area">🔍 กทม. • สมุทรปราการ • ปริมณฑล</div>
+      <div class="source-time-note">หนองจอก/หนองแขมใช้เวลา TST (เวลาไทย) • สุวรรณภูมิใช้ UTC → แอปแปลง +7</div>
+    </div>
+    <div class="thai-time-caption">AUTO FAILOVER แบบยืนยันจริง • Composite ซูมเฉพาะ กทม.–สมุทรปราการ–ปริมณฑล • ภาพเคลื่อนไหวสร้างจากภาพย้อนหลังจริง</div>
+    <div class="tabs"><button id="latestBtn" class="blue">เรดาร์ล่าสุด</button><button id="loopBtn" class="soft">ภาพเคลื่อนไหว</button>
+      <a class="btn soft" target="_blank" rel="noopener" href="https://weather.tmd.go.th/bma_nck.php">หนองจอก</a>
+      <a class="btn soft" target="_blank" rel="noopener" href="https://weather.tmd.go.th/bma_nkm.php">หนองแขม</a>
+      <a class="btn soft" target="_blank" rel="noopener" href="https://radargis.tmd.go.th/">แผนที่ TMD</a></div>
+  </div>
+
+  <div class="card sat-card">
+    <div class="intel-top"><div style="font-size:20px;font-weight:1000">🛰️ ภาพเมฆดาวเทียม — เมฆยอดสูงและการก่อตัว</div><span id="satBadge" class="intel-badge">กำลังโหลด…</span></div>
+    <div class="sat-wrap"><div id="satGrid" class="sat-grid"></div><div id="satMarker" class="sat-marker"></div><div id="satLabel" class="sat-label">สมุทรปราการ</div><div id="satThaiTimeOverlay" class="source-time-badge">🇹🇭 เวลาไทย —</div></div>
+    <div class="tabs"><button id="satIRBtn" class="blue">IR เมฆเย็น</button><button id="satCloudBtn" class="soft">Cloud Top</button>
+      <a class="btn soft" target="_blank" rel="noopener" href="https://www.jma.go.jp/bosai/map.html#5/13.6/100.6/&elem=ir&contents=himawari">เปิด JMA Himawari</a>
+      <a class="btn soft" target="_blank" rel="noopener" href="https://satda.tmd.go.th/tmd_satellite.php">TMD ดาวเทียม</a></div>
+    <div class="fusionline">
+      <div>☁️ คะแนนเมฆฝน<b id="satScore">—</b></div><div>📈 แนวโน้มเมฆ<b id="satTrend">—</b></div><div>🕒 เวลา Himawari<b id="satTime">—</b></div>
+    </div>
+    <div class="intel-source">ภาพ: JMA Himawari-8/9 full-disk tiles • เวลา JMA ต้นทางเป็น UTC แต่แอปแปลงเป็นเวลาไทย UTC+7 ให้แล้ว • วิเคราะห์ภาพ IR เป็นข้อมูลประกอบ ไม่ใช้ดาวเทียมเพียงแหล่งเดียวในการสั่งเตือน</div>
+  </div>
+
+  <div class="card intel clear-weather" id="intelCard">
+    <div class="clear-head">
+      <div>
+        <div class="clear-title">🌦️ สรุปสถานการณ์ฝน</div>
+        <div class="clear-note">รวมข้อมูลจากเรดาร์ฝน + ภาพเมฆดาวเทียม + พยากรณ์อากาศ</div>
+      </div>
+      <span id="intelBadge" class="intel-badge">กำลังตรวจ…</span>
+    </div>
+
+    <div class="clear-status">
+      <div class="clear-status-top">
+        <div class="clear-status-main">
+          <div id="clearStatusIcon" class="clear-status-icon">☁️</div>
+          <div class="clear-status-text">
+            <b id="clearTopDistrict">กำลังตรวจพื้นที่…</b>
+            <span id="intelSummary">กำลังอ่านข้อมูลหลายแหล่ง…</span>
+          </div>
+        </div>
+        <div class="clear-risk">
+          <b id="fusionGaugeValue">—</b>
+          <span>ความเสี่ยงฝน /100</span>
+        </div>
+      </div>
+      <div class="clear-riskbar"><div id="clearRiskFill" class="clear-riskfill"></div></div>
+    </div>
+
+    <div class="clear-metrics">
+      <div class="clear-metric"><div class="lab">⏱️ ฝนอาจถึง</div><b id="intelEta">—</b></div>
+      <div class="clear-metric"><div class="lab">🧭 ทิศทาง</div><b id="intelDir">—</b></div>
+      <div class="clear-metric"><div class="lab">🌧️ ความแรง</div><b id="intelSeverity">—</b></div>
+      <div class="clear-metric"><div class="lab">🎯 ความมั่นใจ</div><b id="intelConfidence">—</b></div>
+    </div>
+
+    <div class="clear-sources">
+      <div class="clear-source"><div class="shead">📡 เรดาร์ฝน</div><div id="sensorRadar" class="sval">—</div><div class="shelp">ดูตำแหน่งฝนจริงและการเคลื่อนตัว</div></div>
+      <div class="clear-source"><div class="shead">🛰️ ภาพเมฆดาวเทียม</div><div id="sensorSat" class="sval">—</div><div class="shelp">ดูการก่อตัวและความหนาแน่นของเมฆฝน</div></div>
+      <div class="clear-source"><div class="shead">☁️ พยากรณ์อากาศ</div><div id="sensorForecast" class="sval">—</div><div class="shelp">โอกาสฝนจากแบบจำลองอากาศ</div></div>
+    </div>
+    <div id="selectedSatMini" style="display:none"></div>
+    <div id="intelDistricts" class="intel-districts"></div>
+    <div id="intelSource" class="intel-source"></div>
+  </div>
+
+  <div class="card v10-card" id="v10TrustCard">
+    <div class="v10-head"><div><div class="v10-title">🎯 ศูนย์ความแม่นยำและการเตือน v10</div><div style="font-size:11px;color:#688398">แสดงโอกาสฝนตามช่วงเวลา + คุณภาพข้อมูล + เหตุผล Push</div></div><div id="v10Health" class="v10-health">กำลังตรวจ…</div></div>
+    <div class="v10-probs"><div class="v10-prob"><span>ฝนภายใน 15 นาที</span><b id="v10P15">—</b></div><div class="v10-prob"><span>ฝนภายใน 30 นาที</span><b id="v10P30">—</b></div><div class="v10-prob"><span>ฝนภายใน 60 นาที</span><b id="v10P60">—</b></div></div>
+    <div class="v10-quality"><div class="v10-mini"><span>คุณภาพข้อมูล</span><b id="v10Quality">—</b></div><div class="v10-mini"><span>ความเชื่อมั่นโมเดล</span><b id="v10Confidence">—</b></div></div>
+    <div id="v10Evidence" class="v10-evidence"></div><div id="v10Decision" class="v10-decision">กำลังประเมินการแจ้งเตือน…</div>
+    <div id="v10Verify" class="v10-verify"></div>
+  </div>
+
+  <div class="card"><div style="font-size:19px;font-weight:1000;margin-bottom:8px">🔔 แนวโน้ม 2 ชั่วโมงข้างหน้า</div><div id="forecast" class="forecast"></div></div>
+
+  <div class="card alert"><div class="mascot">☁️</div><div><div id="provinceText" style="font-weight:1000">กำลังสรุปภาพรวมจังหวัด…</div>
+    <div id="provinceSub" style="font-size:13px;color:#477765">ระบบอัตโนมัติตรวจทุกประมาณ 10 นาที</div><div id="notifyStatus" style="font-size:12px;margin-top:5px;color:#315f4d">🔔 สถานะแจ้งเตือน: กำลังตรวจสอบ…</div></div><div id="notifyLamp" class="toggle"></div></div>
+
+  <div class="card simple-province">
+    <div class="province-title">🗺️ ความเสี่ยงฝนรายอำเภอ</div>
+    <div class="province-note">ดูง่าย ๆ ว่าอำเภอไหนต้องจับตา ฝนอาจมาถึงเมื่อไร และระบบมั่นใจแค่ไหน</div>
+    <div id="provinceGrid" class="simple-grid"></div>
+  </div>
+
+  <div class="card alert-history-card">
+    <div class="alert-history-head">
+      <div>
+        <div class="alert-history-title">🔔 ประวัติการแจ้งเตือนวันนี้</div>
+        <div class="alert-history-sub">แสดงเฉพาะการส่ง Push จริงของวันนี้ • เวลาไทย</div>
+      </div>
+      <div id="alertTodayCount" class="alert-count">0 ครั้ง</div>
+    </div>
+    <div id="alertHistoryList" class="alert-history-list">
+      <div class="alert-history-empty">กำลังอ่านประวัติการแจ้งเตือน…</div>
+    </div>
+  </div>
+
+  </div>
+
+  <div id="pagePM" class="page" hidden>
+  <div class="card pm-card">
+    <div class="province-title" id="pmMapTitle">🗺️ แผนที่ฝุ่น PM2.5 สมุทรปราการ</div>
+    <div class="pm-switch" id="pmMapSwitch"><button type="button" data-k="PM25" class="on">PM2.5</button><button type="button" data-k="PM10">PM10</button></div>
+    <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ (สี่เหลี่ยมเล็ก = สถานีวัด) แตะที่วงกลมเพื่อดูรายละเอียด <span id="pmMapAsOf"></span></div>
+    <div id="pmMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div>
+    <div id="pmLegend" class="pm-legend"></div>
+  </div>
+  <div class="card pm-card air-live" id="airLive">
+    <div class="province-title">📡 เฝ้าระวังฝุ่นสด สมุทรปราการ</div>
+    <div class="air-top"><span class="air-clock" id="airClock">--:--:--</span><button type="button" class="up" id="airUpdate">⟳ ดึงค่าล่าสุด</button></div>
+    <div class="province-note">รีเฟรชอัตโนมัติทุก 15 นาทีขณะเปิดหน้านี้</div>
+    <div class="air-kpis" id="airKpis"></div>
+    <div class="air-chips" id="airChips"></div>
+    <div class="air-list" id="airList"></div>
+    <div class="pm-foot" id="airMeta"></div>
+  </div>
+  <div class="card pm-card" id="pmCard">
+    <div class="province-title">😷 ฝุ่น PM2.5 รายอำเภอ</div>
+    <div class="province-note" id="pmNote">กำลังโหลดข้อมูลฝุ่น…</div>
+    <div id="pmSummary" class="pm-summary" hidden></div>
+    <div id="pmGrid" class="simple-grid"></div>
+    <div class="pm-foot">ค่าวัดจริงจากสถานีตรวจวัดของกรมควบคุมมลพิษ (<a href="http://air4thai.pcd.go.th" target="_blank" rel="noopener">Air4Thai</a>) ใช้แทนอำเภอที่มีสถานีใกล้ ส่วนอำเภอที่ไม่มีสถานีใกล้พอใช้ค่าประมาณจากแบบจำลอง CAMS (Open-Meteo) • สี่เหลี่ยมเล็กบนแผนที่คือตำแหน่งสถานีวัดจริง • เกณฑ์ระดับตามกรมควบคุมมลพิษ (ค่ามาตรฐาน 24 ชม. = 37.5 µg/m³)</div>
+  </div>
+  
+  <div class="card pm-card pm01-card" id="pm01Card">
+    <div class="province-title">🔬 เฝ้าฝุ่นจิ๋ว PM0.1 (ฝุ่นนาโน)</div>
+    <span class="pm01-badge">⚠️ ยังไม่มีสถานีวัด PM0.1 แบบเรียลไทม์ในไทย — หน้านี้เป็นค่าประมาณการ ไม่ใช่ค่าวัด</span>
+    <div id="pm01Time" class="pm01-time">🕒 กำลังอ่านเวลาอัปเดต…</div>
+    <div id="pm01Sig" class="pm01-sig"><div class="dot" style="background:#e9edf0">⏳</div><div><b>กำลังประเมิน…</b><small>รอค่าฝุ่น PM2.5 และ NO₂ จากสถานีใกล้คุณ</small></div></div>
+    <div id="pm01Grid" class="simple-grid"></div>
+    <div class="province-title" style="margin-top:12px;font-size:14px">📚 ค่าที่วัดจริงจากงานวิจัย (ใกล้สมุทรปราการที่สุด)</div>
+    <div id="pm01Ref"></div>
+    <details data-pm01="what"><summary>PM0.1 คืออะไร อันตรายอย่างไร</summary>
+      <ul>
+        <li>ฝุ่นที่เล็กไม่เกิน 0.1 ไมครอน (100 นาโนเมตร) เล็กกว่า PM2.5 ราว 25 เท่า</li>
+        <li>มาจากไอเสียรถยนต์ โดยเฉพาะเครื่องยนต์ดีเซล การเผาไหม้ การเผาชีวมวล โรงงาน และควันจากการทอด/ปิ้งย่าง</li>
+        <li>เข้าลึกถึงถุงลมปอดและผ่านเข้ากระแสเลือดได้ งานวิจัยเชื่อมโยงกับโรคหัวใจ หลอดเลือด และปอด (หลักฐานยังอยู่ระหว่างการศึกษา)</li>
+        <li>ไทยและ WHO ยังไม่มีค่ามาตรฐานแบบน้ำหนัก (µg/m³) สำหรับ PM0.1 — WHO แนะนำให้วัดเป็นจำนวนอนุภาค และถือว่าสูงเมื่อเกิน 10,000 อนุภาค/ลบ.ซม. (เฉลี่ย 24 ชม.)</li>
+      </ul></details>
+    <details data-pm01="care"><summary>ควรระวังอย่างไร</summary>
+      <ul>
+        <li>สวมหน้ากาก N95/KN95 ให้แนบหน้า กรองฝุ่นจิ๋วได้ดี ส่วนหน้ากากผ้าและหน้ากากอนามัยกรองได้น้อย</li>
+        <li>เลี่ยงเดิน วิ่ง หรือปั่นจักรยานริมถนนใหญ่ช่วงรถติดเช้า–เย็น การอยู่ห่างถนนแม้ไม่กี่สิบเมตรช่วยลดได้มาก</li>
+        <li>ในบ้าน: ปิดหน้าต่างช่วงฝุ่นสูง ใช้เครื่องฟอกอากาศ HEPA และเปิดเครื่องดูดควันขณะทำอาหาร</li>
+        <li>กลุ่มเสี่ยงควรระวังเป็นพิเศษ: เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหัวใจ ปอด และหอบหืด</li>
+      </ul></details>
+    <div class="pm01-refs" id="pm01Foot"></div>
+  </div>
+
+  <div class="card pm-alert-card" id="pmAlertCard">
+    <div class="province-title">🔔 แจ้งเตือนฝุ่นอัตโนมัติ</div>
+    <div class="province-note">ระบบตรวจฝุ่นทุกชั่วโมงและส่ง Push ให้ผู้ที่เปิดแจ้งเตือนไว้</div>
+    <div class="pm-alert-state" id="pmAlertState">กำลังอ่านสถานะ…</div>
+    <ul class="pm-alert-rules" id="pmAlertRules"></ul>
+    <div class="pm-alert-hist" id="pmAlertHist"></div>
+    <div class="pm-alert-cta"><button type="button" id="pmAlertEnable">🔔 เปิดแจ้งเตือน</button></div>
+  </div>
+
+    </div>
+
+  <div id="pageHz" class="page" hidden></div>
+
+  <div id="pageHazard" class="page" hidden>
+    <div class="card hz-head">
+      <div class="province-title">🚨 ศูนย์แจ้งภัย 11 หมวด</div>
+      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด</div>
+      <div class="pm-summary" id="hzSummary" style="margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f3d4d8;font-size:13px;font-weight:800;color:#5a1a24">กำลังโหลด…</div>
+      <div class="hz-bar"><button type="button" id="hzAll">⟳ อัปเดตทั้งหมด</button></div>
+    </div>
+    <div class="hz-grid" id="hzGrid"></div>
+  </div>
+
+  <div class="actions">
+    <button class="action blue" id="refreshBtn"><span>📡</span>ตรวจใหม่</button>
+    <button class="action pink" id="forecastBtn"><span>☁️</span>พยากรณ์</button>
+    <button class="action yellow" id="notifyBtn"><span>🔔</span>เปิดแจ้งเตือน</button>
+    <button class="action greenbtn" id="installBtn"><span>📲</span>ติดตั้งแอป</button>
+    <a class="action purple btn" target="_blank" rel="noopener" href="https://satda.tmd.go.th/tmd_satellite.php"><span>🛰️</span>ดาวเทียม</a>
+    <button class="action teal" id="settingsBtn"><span>⚙️</span>ระบบ</button>
+  </div>
+  <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
+  <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.3.1</b> • ปรับปรุงล่าสุด 19 ธันวาคม 2569 เวลา 09:40 น. (19 DEC 2026) • เพิ่มเฝ้าฝุ่นจิ๋ว PM0.1 พร้อมแหล่งอ้างอิงและเวลาอัปเดต<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
+</section>
+</div></div>
+
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:9999;background:#123c5b;color:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center;font-weight:800"></div>
+<div id="installModal" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(10,45,68,.45);padding:18px;align-items:center;justify-content:center">
+ <div style="position:relative;width:min(92vw,440px);background:#fff;border-radius:24px;padding:20px;box-shadow:0 18px 48px rgba(0,0,0,.25)">
+  <button id="installModalX" style="position:absolute;right:12px;top:10px;width:42px;height:42px;border:0;border-radius:50%;background:#eef7fb;font-size:22px">×</button>
+  <div style="font-size:24px;font-weight:1000;color:#176686;padding-right:46px">📲 ติดตั้ง “น้องมายด์เฝ้าภัย”</div><div id="installHelpText" style="margin-top:10px;line-height:1.65;color:#3f6074"></div>
+  <button id="closeInstallModal" style="margin-top:14px;width:100%;background:#238ff3;color:#fff">เข้าใจแล้วค่ะ</button>
+ </div>
+</div>
+
+<script src="push-config.js"></script>
+<script>
+const DISTRICTS=[
+ {name:"เมืองสมุทรปราการ",short:"เมืองฯ",lat:13.60056,lon:100.59667},
+ {name:"บางพลี",short:"บางพลี",lat:13.60711,lon:100.70795},
+ {name:"บางบ่อ",short:"บางบ่อ",lat:13.58513,lon:100.86470},
+ {name:"พระประแดง",short:"พระประแดง",lat:13.65833,lon:100.53389},
+ {name:"พระสมุทรเจดีย์",short:"พระสมุทรเจดีย์",lat:13.56861,lon:100.56167},
+ {name:"บางเสาธง",short:"บางเสาธง",lat:13.59472,lon:100.83000}
+];
+let selected=0,radarMode='latest',cache=[],radarIntel=null,oneSignalReady=null,swReg=null,deferredInstallPrompt=null,satMode='ir',satLatest=null;
+let radarAnimTimer=null,radarAnimIndex=0,radarAnimFrames=[];
+function appVersionText(){
+ const raw=radarIntel?.version||'10.0 FinalAccuracy';
+ return 'v'+String(raw).replace(/^v/i,'').replace('RadarClockSync','Radar Clock Sync').replace('TimeCorrect','Time Correct').replace('SatelliteFix','Satellite Fix').replace('AlertHistory','Alert History');
+}
+function syncAppVersion(){
+ const v=appVersionText();
+ document.querySelectorAll('.app-version-slot').forEach(el=>el.textContent=v);
+ return v;
+}
+
+const api=d=>`https://api.open-meteo.com/v1/forecast?latitude=${d.lat}&longitude=${d.lon}&current=temperature_2m,precipitation,rain,showers,weather_code&hourly=precipitation_probability,precipitation&forecast_days=2&timezone=Asia%2FBangkok`;
+const THAI_TZ='Asia/Bangkok';
+function formatThaiDateTime(value){
+  if(!value)return '—';
+  const d=value instanceof Date?value:new Date(value);
+  if(Number.isNaN(d.getTime()))return '—';
+  return new Intl.DateTimeFormat('th-TH-u-nu-latn',{
+    timeZone:THAI_TZ,day:'numeric',month:'short',year:'2-digit',
+    hour:'2-digit',minute:'2-digit',hour12:false
+  }).format(d)+' น.';
+}
+function formatThaiTime(value){
+  if(!value)return '—';
+  const d=value instanceof Date?value:new Date(value);
+  if(Number.isNaN(d.getTime()))return '—';
+  return new Intl.DateTimeFormat('th-TH-u-nu-latn',{
+    timeZone:THAI_TZ,hour:'2-digit',minute:'2-digit',hour12:false
+  }).format(d)+' น.';
+}
+function jmaUtcDate(validtime){
+  if(!validtime||validtime.length<12)return null;
+  return new Date(validtime.slice(0,4)+'-'+validtime.slice(4,6)+'-'+validtime.slice(6,8)+'T'+validtime.slice(8,10)+':'+validtime.slice(10,12)+':00Z');
+}
+function activeRadar(){
+ const m=radarIntel?.multi_radar;
+ return m?.selected||radarIntel?.station_radar||{
+   id:'nongchok',name:'หนองจอก',
+   latest_url:'https://weather.tmd.go.th/pic_bmanck.jpg',
+   loop_url:'https://weather.tmd.go.th/pic_bmancLoop.gif',
+   status:'unknown'
+ };
+}
+function cacheBustRadar(url){
+ if(!url)return'';
+ return `${url}${url.includes('?')?'&':'?'}cb=${Date.now()}`;
+}
+function radarUrl(){
+ const r=activeRadar();
+ const base=r.latest_url||radarIntel?.sources?.tmd_radar_frame||'https://weather.tmd.go.th/pic_bmanck.jpg';
+ return cacheBustRadar(base);
+}
+function parseCompositeStampFromUrl(url){
+ const m=String(url||'').match(/(\d{12})\.png/);
+ if(!m)return null;
+ const s=m[1];
+ // Composite filename clock = Thailand local time.
+ return new Date(`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}T${s.slice(8,10)}:${s.slice(10,12)}:00+07:00`);
+}
+function compositeFrameUrl(d){
+ const y=d.toLocaleString('en-CA',{timeZone:'Asia/Bangkok',year:'numeric'});
+ const mo=d.toLocaleString('en-CA',{timeZone:'Asia/Bangkok',month:'2-digit'});
+ const da=d.toLocaleString('en-CA',{timeZone:'Asia/Bangkok',day:'2-digit'});
+ const hh=d.toLocaleString('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false});
+ const mm=String(Math.floor(Number(d.toLocaleString('en-GB',{timeZone:'Asia/Bangkok',minute:'2-digit'}))/15)*15).padStart(2,'0');
+ return `https://satda.tmd.go.th/wp-content/uploads/data/radar_composite/max/${y}${mo}${da}${hh}${mm}.png`;
+}
+function makeCompositeCandidates(){
+ const latest=activeRadar()?.id==='composite'
+   ? parseCompositeStampFromUrl(activeRadar().latest_url)
+   : parseCompositeStampFromUrl(radarIntel?.sources?.tmd_radar_frame);
+ if(!latest)return[];
+ const arr=[];
+ for(let i=7;i>=0;i--){
+   const d=new Date(latest.getTime()-i*15*60*1000);
+   arr.push({url:compositeFrameUrl(d),time:d});
+ }
+ return arr;
+}
+async function verifyRadarFrame(frame){
+ return new Promise(resolve=>{
+   const im=new Image();
+   const t=setTimeout(()=>resolve(null),5000);
+   im.onload=()=>{clearTimeout(t);resolve(frame)};
+   im.onerror=()=>{clearTimeout(t);resolve(null)};
+   im.src=cacheBustRadar(frame.url);
+ });
+}
+async function buildRadarAnimationFrames(){
+ const r=activeRadar();
+ if(r.id!=='composite' && r.loop_url)return {gif:r.loop_url,frames:[]};
+ const cand=makeCompositeCandidates();
+ const verified=(await Promise.all(cand.map(verifyRadarFrame))).filter(Boolean);
+ return {gif:null,frames:verified};
+}
+function stopRadarAnimation(){
+ if(radarAnimTimer){clearInterval(radarAnimTimer);radarAnimTimer=null}
+ radarAnimFrames=[];radarAnimIndex=0;
+ const c=document.getElementById('radarFrameClock');if(c)c.style.display='none';
+ loopBtn?.classList.remove('is-playing');
+}
+function displayAnimationFrame(frame){
+ if(!frame)return;
+ radarImg.src=cacheBustRadar(frame.url);
+ const c=document.getElementById('radarFrameClock');
+ if(c){c.style.display='block';c.textContent=`🎞️ ${formatThaiTime(frame.time)}`}
+}
+async function startRadarAnimation(){
+ stopRadarAnimation();
+ radarMode='loop';
+ loopBtn.disabled=true;
+ loopBtn.textContent='กำลังเตรียมภาพ…';
+ const built=await buildRadarAnimationFrames();
+ loopBtn.disabled=false;
+ loopBtn.textContent='ภาพเคลื่อนไหว';
+ loopBtn.classList.add('is-playing');
+ if(built.gif){
+   radarImg.src=cacheBustRadar(built.gif);
+   const c=document.getElementById('radarFrameClock');
+   if(c){c.style.display='block';c.textContent=`🎞️ ${activeRadar().name} • LIVE LOOP`}
+   return;
+ }
+ radarAnimFrames=built.frames;
+ if(radarAnimFrames.length<2){
+   stopRadarAnimation();
+   radarMode='latest';
+   radarImg.src=radarUrl();
+   showToast('ยังโหลดภาพย้อนหลังไม่พอ ลองกดใหม่อีกครั้ง');
+   return;
+ }
+ radarAnimIndex=0;
+ displayAnimationFrame(radarAnimFrames[0]);
+ radarAnimTimer=setInterval(()=>{
+   radarAnimIndex=(radarAnimIndex+1)%radarAnimFrames.length;
+   displayAnimationFrame(radarAnimFrames[radarAnimIndex]);
+ },800);
+}
+function showLatestRadar(){
+ radarMode='latest';
+ stopRadarAnimation();
+ radarImg.src=radarUrl();
+ latestBtn.className='blue';
+ loopBtn.className='soft';
+}
+function applyMetroZoom(){
+ const wrap=radarImg.closest('.radar-wrap');if(!wrap)return;
+ const r=activeRadar();
+ if(r.id!=='composite'){
+   wrap.classList.add('radar-station-view');
+   radarImg.style.cssText='';
+   return;
+ }
+ wrap.classList.remove('radar-station-view');
+ if(!radarImg.naturalWidth||!radarImg.naturalHeight)return;
+
+ // Exact calibrated crop from TMD Composite:
+ // approx lon 98.8–102.0 E, lat 12.2–15.2 N
+ // source image 816x1000 => crop about x=275..414, y=391..525
+ const sx=0.337, sy=0.391, sw=0.171, sh=0.134;
+ const W=wrap.clientWidth,H=wrap.clientHeight;
+ const fullW=W/sw;
+ const fullH=H/sh;
+ // preserve the source image aspect while ensuring crop fills viewport
+ const scale=Math.max(fullW/radarImg.naturalWidth,fullH/radarImg.naturalHeight);
+ const dw=radarImg.naturalWidth*scale, dh=radarImg.naturalHeight*scale;
+ radarImg.style.width=dw+'px';
+ radarImg.style.height=dh+'px';
+ radarImg.style.left=(-sx*dw)+'px';
+ radarImg.style.top=(-sy*dh)+'px';
+}
+function refreshRadarImage(){radarImg.src=radarUrl()}
+function fx(){const w=document.getElementById('rainFx');if(!w)return;for(let i=0;i<28;i++){const d=document.createElement('span');d.className='drop';d.style.left=Math.random()*110+'%';d.style.top=(-40-Math.random()*600)+'px';d.style.animationDelay=Math.random()*1.3+'s';d.style.animationDuration=(.8+Math.random()*.8)+'s';w.appendChild(d)}}
+function tabs(){districtTabs.innerHTML=DISTRICTS.map((d,i)=>`<button class="dbtn ${i===selected?'active':''}" data-i="${i}">${d.short}</button>`).join('');districtTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;tabs();renderSelected();renderIntelSelected();renderV10Trust();placeSatMarker()})}
+async function load(d){const r=await fetch(api(d),{cache:'no-store'});if(!r.ok)throw 0;const x=await r.json(),now=new Date();const rows=x.hourly.time.map((t,i)=>({t,date:new Date(t),p:x.hourly.precipitation_probability[i]??0,mm:x.hourly.precipitation[i]??0})).filter(v=>v.date>=new Date(now-20*60000)).slice(0,5);const two=rows.slice(0,2);return {...d,temp:x.current.temperature_2m??0,current:x.current.precipitation??0,maxP:Math.max(0,...two.map(v=>v.p)),sum:two.reduce((a,v)=>a+v.mm,0),rows}}
+function levelThai(l){return l==='severe'?'เตือนสูง':l==='high'?'เสี่ยงสูง':l==='watch'?'เฝ้าระวัง':'ปกติ'}
+function severityThai(s){return s==='very_heavy'?'หนักมาก':s==='heavy'?'หนัก':s==='moderate'?'ปานกลาง':s==='light'?'เบา':'ยังไม่พบ'}
+function etaThai(v){return v===0?'มีฝนแล้ว':(v==null?'>120 นาที':`~${v} นาที`)}
+function selectedIntel(){return radarIntel?.districts?.find(x=>x.name===DISTRICTS[selected].name)}
+function renderSelected(){const r=cache[selected];if(!r)return;currentText.textContent=Math.round(r.temp)+'°C';currentRain.textContent=r.current>=.1?`🌧️ มีฝนวัดได้ ${r.current.toFixed(1)} มม.`:'☁️ ยังไม่มีฝนวัดได้ตอนนี้';prob1.textContent=(r.rows[0]?.p??r.maxP)+'%';sum2.textContent=r.sum.toFixed(1)+' มม.';forecast.innerHTML=r.rows.map(x=>`<div class="hour"><div>${String(x.t).slice(11,16)} น.</div><div style="font-size:26px">🌧️</div><div class="p">${x.p}%</div><div style="font-size:11px">${x.mm.toFixed(1)} มม.</div></div>`).join('');const d=selectedIntel();if(d){riskCard.className='riskcard '+(d.level==='normal'?'':d.level==='watch'?'mid':d.level);riskTitle.textContent=d.p30!=null?`โอกาสฝน 30 นาที ${d.p30}%`:`${levelThai(d.level)} • ${d.risk}/100`;riskDesc.textContent=`${d.name} • P15 ${d.p15??'—'}% • P60 ${d.p60??'—'}% • ${etaThai(d.eta_min)} • เชื่อมั่น ${d.model_confidence??d.confidence}%`}else{riskCard.className='riskcard';riskTitle.textContent='กำลังรอ ระบบวิเคราะห์ฝน';riskDesc.textContent='โอกาสฝนจากโมเดลด้านซ้ายเป็นข้อมูลเสริม ไม่ใช่คะแนนเตือนหลัก'}}
+function riskIcon(d){return d.level==='severe'?'⛈️':d.level==='high'?'🌩️':d.level==='watch'?'🌦️':d.severity==='light'?'🌧️':'☁️'}
+function renderProvince(){
+ if(radarIntel?.districts){
+   const rows=radarIntel.districts;
+   const backendTopName=radarIntel?.province?.top_district;
+   const top=(backendTopName&&rows.find(d=>d.name===backendTopName))||[...rows].sort((a,b)=>b.risk-a.risk)[0];
+   provinceText.textContent=top.risk>=85?`🚨 ${top.name} ต้องระวังฝนมาก`:top.risk>=70?`⚠️ ${top.name} มีความเสี่ยงฝนสูง`:top.risk>=60?`🌦️ เริ่มจับตา ${top.name}`:'✅ ตอนนี้ภาพรวมยังไม่น่ากังวล';
+   provinceSub.textContent=`พื้นที่ที่ต้องจับตามากที่สุด: ${top.name} • ความเสี่ยง ${top.risk}/100`;
+   provinceGrid.innerHTML=rows.map(d=>{
+     const topClass=d.name===top.name?'top':'';
+     return `<div class="simple-district ${topClass}">
+       <div class="sd-head"><div class="sd-name">${d.short||d.name}</div>${d.name===top.name?'<span class="sd-badge">จับตามากสุด</span>':''}</div>
+       <div class="sd-main"><div class="sd-risk"><div class="n">${d.risk}<span class="u">/100</span></div><div class="u">ความเสี่ยงฝน</div></div><div class="sd-weather">${riskIcon(d)}</div></div>
+       <div class="sd-bar"><div class="sd-fill" style="width:${Math.max(0,Math.min(100,d.risk))}%"></div></div>
+       <div class="sd-details">
+         <div class="sd-detail">⏱️ ฝนอาจถึง<b>${etaThai(d.eta_min)}</b></div>
+         <div class="sd-detail">🌧️ P30<b>${d.p30??'—'}%</b></div>
+         <div class="sd-detail">🎯 เชื่อมั่น<b>${d.model_confidence??d.confidence}%</b></div>
+       </div>
+     </div>`;
+   }).join('');
+ }else if(cache.length){
+   const top=[...cache].sort((a,b)=>b.maxP-a.maxP)[0];
+   provinceText.textContent=`กำลังรอผลวิเคราะห์ • พยากรณ์ฝนสูงสุด ${top.maxP}%`;
+   provinceSub.textContent='กำลังรอข้อมูลเรดาร์และดาวเทียม';
+ }
+}
+function renderIntelSelected(){const d=selectedIntel();if(!d)return;intelEta.textContent=etaThai(d.eta_min);intelSeverity.textContent=severityThai(d.severity);intelConfidence.textContent=`${d.confidence}%`;satScore.textContent=d.satellite_status==='online'?`${d.satellite_score==null?'—':d.satellite_score+'/100'} • ออนไลน์`:d.satellite_status==='stale'?'ข้อมูลเก่า':'อ่านไม่ได้';satTrend.textContent=(d.satellite_trend==='growing'?'ก่อตัวเพิ่ม ↑':d.satellite_trend==='weakening'?'ลดลง ↓':'ทรงตัว →');const sm=document.getElementById('selectedSatMini');if(sm)sm.textContent=`${d.satellite_score==null?'—':d.satellite_score+'/100'}`}
+function satelliteState(){
+ const s=radarIntel?.satellite||{};
+ if(s.status==='online') return {cls:'online',label:'🟢 ออนไลน์',detail:'ข้อมูลดาวเทียมล่าสุดพร้อมใช้งาน'};
+ if(s.status==='stale') return {cls:'stale',label:'🟡 ข้อมูลเก่า',detail:`ข้อมูลเก่าประมาณ ${Math.round(s.age_min||0)} นาที`};
+ return {cls:'offline',label:'🔴 อ่านไม่ได้',detail:'ขณะนี้ยังอ่านภาพดาวเทียมไม่ได้'};
+}
+function satValueText(top){
+ const st=satelliteState(),v=top?.satellite_score;
+ if(st.cls==='online') return v==null?'ออนไลน์':`ออนไลน์ • ${v}/100`;
+ return st.cls==='stale'?'ข้อมูลเก่า':'อ่านไม่ได้';
+}
+function stationRadarState(){
+ const s=activeRadar()||{};
+ const status=s.status||'unavailable';
+ const time=s.time?formatThaiDateTime(s.time):null;
+ const age=Number.isFinite(Number(s.age_min))?Math.round(Number(s.age_min)):null;
+ return {status,time,age,id:s.id||'—',name:s.name||s.short||'เรดาร์',embedded_clock:s.embedded_clock||'—'};
+}
+function radarStatusThai(s){
+ return s==='online'?'สดและยืนยันแล้ว':s==='warming'?'กำลังยืนยัน':s==='stale'?'ล่าช้า':s==='old'?'เก่า':s==='unknown'?'ไม่ทราบเวลา':'ใช้ไม่ได้';
+}
+function renderMultiRadar(){
+ const m=radarIntel?.multi_radar;if(!m)return;
+ const sel=m.selected||{};
+ const n=document.getElementById('activeRadarName');
+ const reason=document.getElementById('activeRadarReason');
+ const row=document.getElementById('radarHealthRow');
+ if(n)n.textContent=`${sel.name||'—'} ${sel.status==='online'?'🟢':sel.status==='stale'?'🟡':'🔴'}`;
+ if(reason)reason.textContent=m.selection_reason==='verified_priority_online'?'AUTO • ยืนยันภาพเปลี่ยนแล้ว':'AUTO • Composite จนกว่าสถานีจะยืนยันสด';
+ if(row){
+   row.innerHTML=(m.stations||[]).map(s=>`<div class="radar-health ${s.status||'unavailable'} ${s.id===sel.id?'active':''}">
+     <b>${s.name}</b><span>${s.status==='online'?'🟢':s.status==='warming'?'🔵':s.status==='stale'?'🟡':'🔴'} ${radarStatusThai(s.status)}${s.age_min!=null?' • '+Math.round(s.age_min)+'น.':''}</span>
+   </div>`).join('');
+ }
+ if(radarMode!=='loop')radarImg.src=radarUrl();
+}
+function syncRadarLiveBadge(){
+ const live=document.querySelector('.radarhead .live');if(!live)return;
+ const s=stationRadarState();
+ if(s.status==='online'){live.textContent='● LIVE';live.style.background='#e9fff1';live.style.color='#13824b'}
+ else if(s.status==='stale'){live.textContent='● ล่าช้า';live.style.background='#fff7d9';live.style.color='#8a6500'}
+ else{live.textContent='● ข้อมูลเก่า';live.style.background='#fff0f2';live.style.color='#ad3344'}
+}
+function renderStationRadarClock(){
+ const el=document.getElementById('radarThaiTime');if(!el)return;
+ const s=stationRadarState(), raw=activeRadar();
+ if(s.time){
+   el.innerHTML=`🇹🇭 <b>${s.name} • ${s.time}</b><br><span class="radar-clock-state ${s.status}">${radarStatusThai(s.status)}${s.age!=null?' • '+s.age+' นาที':''}</span>`;
+ }else{
+   const clock=raw.embedded_clock==='TST'?'เวลาในภาพ = เวลาไทย (TST)':raw.embedded_clock==='UTC'?'เวลาในภาพ UTC → ไทย +7':'ตรวจเวลาในภาพ';
+   el.innerHTML=`📡 <b>${s.name}</b><br><span class="radar-clock-state ${s.status}">${clock} • ${radarStatusThai(s.status)}</span>`;
+ }
+}
+function alertTierThaiV10(t){return t==='severe'?'🚨 ฝนหนัก/รุนแรง':t==='imminent'?'🌧️ ฝนใกล้ถึง':t==='prepare'?'☔ เตรียมรับฝน':t==='early'?'🌦️ เฝ้าระวัง':'✅ ยังไม่ถึงเกณฑ์ Push'}
+function renderV10Trust(){
+ const d=selectedIntel();if(!d)return;
+ const h=radarIntel?.system_health||{},gen=radarIntel?.generated_at?new Date(radarIntel.generated_at):null;
+ const backendAge=gen?Math.max(0,(Date.now()-gen.getTime())/60000):9999;
+ const stale=backendAge>25||h.state==='stale',warn=!stale&&(backendAge>15||h.state==='degraded');
+ v10Health.className='v10-health '+(stale?'bad':warn?'warn':'');v10Health.textContent=stale?`🔴 ข้อมูลล่าช้า ${Math.round(backendAge)} นาที`:warn?'🟡 ข้อมูลเริ่มล่าช้า':'🟢 ข้อมูลพร้อมใช้งาน';
+ v10P15.textContent=(d.p15??'—')+'%';v10P30.textContent=(d.p30??'—')+'%';v10P60.textContent=(d.p60??'—')+'%';v10Quality.textContent=(d.data_quality??'—')+'/100';v10Confidence.textContent=(d.model_confidence??d.confidence??'—')+'%';
+ const ev=d.evidence||{};v10Evidence.innerHTML=[['📡 Radar',ev.radar],['☁️ Forecast',ev.forecast],['🛰️ Satellite',ev.satellite],['🔁 ต่อเนื่อง',ev.persistence]].map(x=>`<span class="${x[1]?'on':''}">${x[1]?'✓':'○'} ${x[0]}</span>`).join('');
+ const dec=radarIntel?.push_engine?.decision||{};let msg;
+ if(stale)msg='⛔ งด Push จากข้อมูลเก่าโดยอัตโนมัติ เพื่อป้องกันการเตือนผิด';
+ else if(dec.district===d.name)msg=`${alertTierThaiV10(dec.tier)} • ${dec.reason||'กำลังประเมิน'}${dec.action==='sent'?' • ส่งแล้ว ✅':dec.action==='suppressed'?' • ยังไม่ส่ง':''}`;
+ else msg=`${alertTierThaiV10(d.alert_candidate)} • ${d.alert_reason||'กำลังประเมิน'}`;
+ v10Decision.className='v10-decision '+(dec.action||'');v10Decision.textContent=msg;
+ const m=radarIntel?.verification?.['30']||{};const csi=m.csi==null?'รอข้อมูล':Math.round(m.csi*100)+'%';const pod=m.pod==null?'รอข้อมูล':Math.round(m.pod*100)+'%';const far=m.far==null?'รอข้อมูล':Math.round(m.far*100)+'%';const b=m.brier==null?'รอข้อมูล':m.brier.toFixed(3);
+ v10Verify.innerHTML=`<div>ตัวอย่างวัดผล P30<b>${m.n||0}</b></div><div>จับฝนได้ POD<b>${pod}</b></div><div>เตือนเกิน FAR<b>${far}</b></div><div>CSI / Brier<b>${csi} / ${b}</b></div>`;
+}
+function renderRadarIntel(){
+ if(!radarIntel)return;
+ if(typeof syncAppVersion==='function')syncAppVersion();
+ renderMultiRadar();
+ renderStationRadarClock();
+ syncRadarLiveBadge();
+ const p=radarIntel.province||{}, rows=radarIntel.districts||[];
+ const top=(p.top_district&&rows.find(d=>d.name===p.top_district))||[...rows].sort((a,b)=>(b.risk||0)-(a.risk||0))[0];
+ intelBadge.className='intel-badge '+(p.level||'normal');
+ intelBadge.textContent=p.level==='severe'?'ต้องระวังมาก':p.level==='high'?'เสี่ยงสูง':p.level==='watch'?'เริ่มเฝ้าระวัง':'สถานการณ์ปกติ';
+ intelSummary.textContent=p.summary||'ยังไม่พบแนวฝนเด่น';
+ const gv=document.getElementById('fusionGaugeValue');if(gv)gv.textContent=Math.round(p.risk||0);
+ const rf=document.getElementById('clearRiskFill');if(rf)rf.style.width=`${Math.max(0,Math.min(100,Math.round(p.risk||0)))}%`;
+ const td=document.getElementById('clearTopDistrict');if(td)td.textContent=top?`พื้นที่ที่ต้องจับตา: ${top.name}`:'กำลังตรวจพื้นที่…';
+ const si=document.getElementById('clearStatusIcon');if(si)si.textContent=(p.risk||0)>=85?'⛈️':(p.risk||0)>=70?'🌩️':(p.risk||0)>=60?'🌦️':(top?.severity==='light'?'🌧️':'☁️');
+ intelDir.textContent=radarIntel.motion?.available?`${radarIntel.motion.direction} ${Math.round(radarIntel.motion.speed_kmh||0)} กม./ชม.`:'ยังบอกทิศทางไม่ได้';
+ if(top){
+   const sr=document.getElementById('sensorRadar');if(sr){const ar=activeRadar();sr.textContent=`${top.raw_radar_risk??top.risk??0}/100 • ${ar.name||'Radar'}`;}
+   const ss=document.getElementById('sensorSat');if(ss){ss.textContent=satValueText(top);let old=ss.parentElement.querySelector('.sat-state');if(old)old.remove();const st=satelliteState(),el=document.createElement('div');el.className='sat-state '+st.cls;el.textContent=st.label;el.title=st.detail;ss.parentElement.appendChild(el);}
+   const sf=document.getElementById('sensorForecast');if(sf)sf.textContent=`${top.forecast_probability??0}%`;
+ }
+ intelDistricts.innerHTML='';
+ const rt=radarIntel.radar_time?formatThaiDateTime(radarIntel.radar_time):'—';
+ const st=radarIntel.satellite?.time?formatThaiDateTime(radarIntel.satellite.time):'—';
+ intelSource.textContent=`เวลาไทย • เรดาร์ ${rt} • ดาวเทียม ${st}`;
+ const stb=document.getElementById('satThaiTimeOverlay');if(stb&&radarIntel.satellite?.time)stb.textContent=`🇹🇭 ดาวเทียม ${st}`;
+ if(radarIntel.satellite){
+   const sst=satelliteState();satBadge.textContent=sst.label;
+   satBadge.className='intel-badge '+(sst.cls==='online'?'watch':sst.cls==='stale'?'watch':'severe');
+   satTime.textContent=st;
+ }
+ renderIntelSelected();renderSelected();renderProvince();renderV10Trust();
+}
+async function loadRadarIntelligence(){try{const r=await fetch(`./data/radar_status.json?t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;radarIntel=await r.json();renderRadarIntel();maybeLocalRadarAlert()}catch(e){intelBadge.className='intel-badge watch';intelBadge.textContent='รอเครื่องวิเคราะห์';intelSummary.textContent='ยังอ่านผล ระบบวิเคราะห์ฝน ไม่ได้'}}
+function maybeLocalRadarAlert(){/* v10: server-side OneSignal is the single source of Push to prevent duplicate notifications */}
+function tileXY(lat,lon,z=5){const n=2**z,x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n;return{x,y}}
+async function loadSatellite(){try{const r=await fetch('https://www.jma.go.jp/bosai/himawari/data/satimg/targetTimes_fd.json',{cache:'no-store'});const times=await r.json();satLatest=times[times.length-1];renderSatTiles();const jmaDate=jmaUtcDate(satLatest.validtime);const thaiSat=formatThaiDateTime(jmaDate);satTime.textContent=thaiSat;const satOv=document.getElementById('satThaiTimeOverlay');if(satOv)satOv.textContent=`🇹🇭 ดาวเทียม ${thaiSat}`;satBadge.textContent='LIVE • JMA';satBadge.className='intel-badge watch'}catch(e){satBadge.textContent='เปิดภาพไม่ได้';satGrid.innerHTML='<div style="grid-column:1/4;grid-row:1/4;display:grid;place-items:center;padding:30px;text-align:center;color:#d7e8f5">ภาพดาวเทียมโหลดตรงไม่ได้ แต่ ระบบวิเคราะห์ฝน จาก GitHub Actions ยังทำงานได้ถ้าฝั่งเซิร์ฟเวอร์เข้าถึง JMA</div>'}}
+function satUrl(x,y){if(!satLatest)return'';const bp=satMode==='cloud'?['SND','ETC']:['B13','TBB'];return`https://www.jma.go.jp/bosai/himawari/data/satimg/${satLatest.basetime}/fd/${satLatest.validtime}/${bp[0]}/${bp[1]}/5/${x}/${y}.jpg`}
+function renderSatTiles(){if(!satLatest)return;let h='';for(let y=13;y<=15;y++)for(let x=23;x<=25;x++)h+=`<img alt="Himawari tile" src="${satUrl(x,y)}">`;satGrid.innerHTML=h;placeSatMarker()}
+function placeSatMarker(){const d=DISTRICTS[selected],q=tileXY(d.lat,d.lon,5);const left=((q.x-23)/3)*100,top=((q.y-13)/3)*100;satMarker.style.left=left+'%';satMarker.style.top=top+'%';satLabel.style.left=left+'%';satLabel.style.top=top+'%';satLabel.textContent=d.short}
+satIRBtn.onclick=()=>{satMode='ir';satIRBtn.className='blue';satCloudBtn.className='soft';renderSatTiles()}
+satCloudBtn.onclick=()=>{satMode='cloud';satCloudBtn.className='blue';satIRBtn.className='soft';renderSatTiles()}
+/* ===== PM2.5 (Open-Meteo Air Quality / CAMS) ===== */
+const PM_LEVELS=[
+ {max:15,label:'ดีมาก',color:'#2fb7e8',range:'0–15',tip:'อากาศดีมาก ทำกิจกรรมกลางแจ้งได้ตามปกติ'},
+ {max:25,label:'ดี',color:'#3cc47c',range:'15.1–25',tip:'อากาศดี ทำกิจกรรมกลางแจ้งได้ตามปกติ'},
+ {max:37.5,label:'ปานกลาง',color:'#e0a800',fg:'#3a2a00',range:'25.1–37.5',tip:'กลุ่มเสี่ยงควรสังเกตอาการผิดปกติ'},
+ {max:75,label:'เริ่มมีผลกระทบ',color:'#ff8a3d',range:'37.6–75',tip:'กลุ่มเสี่ยงควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก N95'},
+ {max:Infinity,label:'มีผลกระทบต่อสุขภาพ',color:'#e5484d',range:'มากกว่า 75',tip:'ทุกคนควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก N95'}
+];
+const pmLevel=v=>PM_LEVELS.find(l=>v<=l.max);
+const pmApi=()=>`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${DISTRICTS.map(d=>d.lat).join(',')}&longitude=${DISTRICTS.map(d=>d.lon).join(',')}&current=pm2_5,pm10&hourly=pm2_5&past_days=1&forecast_days=2&timezone=Asia%2FBangkok`;
+let pmCache=null,pmStations=[];
+const OBS_MAX_AGE_MS=3.5*3600e3;
+async function loadPM(){
+ const [m,o]=await Promise.allSettled([
+  fetch(pmApi(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pm http '+r.status);return r.json()}),
+  fetch(`./data/air4thai.json?t=${Math.floor(Date.now()/60000)}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('obs http '+r.status);return r.json()})
+ ]);
+ const now=Date.now(), H=3600e3;
+ // 1) แบบจำลอง CAMS (ค่าสำรอง + แนวโน้ม + เฉลี่ย 24 ชม.)
+ if(m.status==='fulfilled'){
+  const j=m.value, arr=Array.isArray(j)?j:[j];
+  pmCache=DISTRICTS.map((d,i)=>{
+   const x=arr[i]||{};
+   const t=x.hourly?.time||[], v=x.hourly?.pm2_5||[];
+   const past=[], next=[];
+   t.forEach((ts,k)=>{
+    const val=v[k]; if(val==null||Number.isNaN(val))return;
+    const ms=new Date(ts+'+07:00').getTime();
+    if(ms>now-24*H&&ms<=now)past.push(val);
+    else if(ms>now&&ms<=now+6*H)next.push(val);
+   });
+   const cur=x.current?.pm2_5;
+   const avg24=past.length?past.reduce((a,b)=>a+b,0)/past.length:null;
+   const max6=next.length?Math.max(...next):null;
+   const c10=x.current&&Number.isFinite(x.current.pm10)?x.current.pm10:null;
+   return {name:d.name,short:d.short,now:cur==null?(past.length?past[past.length-1]:null):cur,avg24,max6,src:'model',now10:c10,model10:c10,src10:'model'};
+  });
+ }else{
+  pmCache=DISTRICTS.map(d=>({name:d.name,short:d.short,now:null,avg24:null,max6:null,src:'model',now10:null,model10:null,src10:'model'}));
+ }
+ // 2) ค่าวัดจริง Air4Thai (ไฟล์ที่ GitHub Actions ดึงให้ทุกชั่วโมง) ทับค่าโมเดลเมื่อสถานีใกล้และข้อมูลยังสด
+ pmStations=[];
+ if(o.status==='fulfilled'&&o.value){
+  const j=o.value, fresh=t=>{const ms=Date.parse(t);return !Number.isNaN(ms)&&now-ms<=OBS_MAX_AGE_MS&&ms-now<H};
+  (j.districts||[]).forEach((x,i)=>{
+   if(!x||!pmCache[i]||typeof x.pm25!=='number'||!fresh(x.time))return;
+   const row=pmCache[i];
+   row.modelNow=row.now; row.now=x.pm25; row.src='measured'; row.station={name:x.name,km:x.km,time:x.time};
+  });
+  pmStations=(j.stations||[]).filter(x=>typeof x.pm25==='number'&&fresh(x.time));
+ }
+ try{if(window.nfApplyLive)window.nfApplyLive()}catch(e){}
+ renderPM();
+}
+function renderPM(){
+ const grid=document.getElementById('pmGrid'), note=document.getElementById('pmNote'), sum=document.getElementById('pmSummary');
+ if(!grid)return;
+ const rows=(pmCache||[]).filter(d=>d.now!=null);
+ const nMeas=rows.filter(d=>d.src==='measured').length;
+ if(!rows.length){
+  grid.innerHTML='';sum.hidden=true;
+  note.textContent='ดึงข้อมูลฝุ่นไม่สำเร็จ ลองกด "ตรวจใหม่" อีกครั้งภายหลัง';
+  if(typeof renderPMMap==='function')renderPMMap();
+  return;
+ }
+ const top=[...rows].sort((a,b)=>b.now-a.now)[0], lv=pmLevel(top.now);
+ note.textContent=(nMeas?`📍 ค่าวัดจริงจากสถานีตรวจวัด คพ. (Air4Thai) ${nMeas}/${rows.length} อำเภอ ส่วนที่เหลือใช้ค่าแบบจำลอง`:'🧪 ตอนนี้ใช้ค่าแบบจำลอง (ยังไม่มีค่าวัดจริงจากสถานีใกล้เคียง)')+' • เฉลี่ย 24 ชม./แนวโน้มมาจากแบบจำลอง • อัปเดต '+formatThaiTime(new Date());
+ {const ts=rows.filter(d=>d.src==='measured'&&d.station&&d.station.time).map(d=>Date.parse(d.station.time)).filter(Number.isFinite);
+  const t=ts.length?new Date(Math.max(...ts)).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}):null;
+  if(t)note.textContent+=` • ค่าวัดจริงล่าสุด ${t} น.`;
+  const mn=document.getElementById('pmMapAsOf');if(mn)mn.textContent=(t?`• ค่าวัดจริง ณ ${t} น. `:'')+'• ค่าอำเภอ = สถานีวัดที่ใกล้ที่สุดภายใน 15 กม. (ถ้าไม่มีใช้ค่าแบบจำลอง)'}
+ sum.hidden=false;
+ sum.innerHTML=`${top.now>37.5?'⚠️':'😷'} สูงสุดตอนนี้: ${top.name} ${top.now.toFixed(1)} µg/m³ (${lv.label})<small>${lv.tip}</small>`;
+ grid.innerHTML=rows.map(d=>{
+  const l=pmLevel(d.now), w=Math.max(3,Math.min(100,d.now/75*100));
+  let trend='—';
+  if(d.max6!=null){const base=d.modelNow!=null?d.modelNow:d.now,diff=d.max6-base;trend=diff>=5?`↑ อาจสูงขึ้นถึง ${d.max6.toFixed(0)}`:diff<=-5?'↓ มีแนวโน้มลดลง':'→ ใกล้เคียงเดิม'}
+  const srcLine=d.src==='measured'?`<div class="pm-src ok">📍 วัดจริง: ${d.station.name.trim()}${d.station.km!=null?` (${d.station.km} กม.)`:''} • ${new Date(d.station.time).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})} น.</div>`:`<div class="pm-src">🧪 แบบจำลอง (ไม่มีสถานีใกล้)</div>`;
+  return `<div class="pm-item">
+   <div class="pm-name">${d.short||d.name}</div>
+   <div class="pm-val" style="color:${l.color}">${d.now.toFixed(1)}<span>µg/m³</span></div>
+   <span class="pm-lvl" style="background:${l.color};color:${l.fg||'#fff'}">${l.label}</span>
+   <div class="pm-bar"><div class="pm-fill" style="width:${w}%;background:${l.color}"></div></div>
+   <div class="pm-meta"><span>เฉลี่ย 24 ชม. <b>${d.avg24==null?'—':d.avg24.toFixed(1)}</b></span><span>${trend}</span></div>
+   ${srcLine}
+  </div>`}).join('');
+ if(typeof renderPMMap==='function')renderPMMap();
+ try{if(window.renderPM01)window.renderPM01()}catch(e){}
+}
+async function refresh(){loadPM().finally(()=>{try{if(window.nfAirFetch)window.nfAirFetch(false)}catch(e){}});if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
+function tierThai(t){return t==='severe'?'ฝนหนัก/รุนแรง':t==='imminent'?'ฝนใกล้ถึง':t==='prepare'?'เตรียมรับฝน':t==='early'?'เฝ้าระวัง':'แจ้งเตือน'}
+function pushStatusThai(s){return s==='sent'?'ส่งสำเร็จ ✅':'ส่งไม่สำเร็จ ⚠️'}
+function severityHistoryThai(s){return s==='very_heavy'?'หนักมาก':s==='heavy'?'หนัก':s==='moderate'?'ปานกลาง':s==='light'?'เบา':'ยังไม่ชัด'}
+function isTodayBangkok(iso){
+  if(!iso)return false;
+  const d=new Date(iso), now=new Date();
+  const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
+  return fmt.format(d)===fmt.format(now);
+}
+async function loadAlertHistory(){
+  const box=document.getElementById('alertHistoryList'),cnt=document.getElementById('alertTodayCount');
+  if(!box||!cnt)return;
+  try{
+    const r=await fetch(`./data/alert_history.json?t=${Date.now()}`,{cache:'no-store'});
+    if(!r.ok)throw new Error('history');
+    const all=await r.json();
+    const rows=(Array.isArray(all)?all:[]).filter(x=>isTodayBangkok(x.time)).sort((a,b)=>new Date(b.time)-new Date(a.time));
+    cnt.textContent=`${rows.length} ครั้ง`;
+    if(!rows.length){
+      box.innerHTML='<div class="alert-history-empty">✅ วันนี้ยังไม่มีการส่ง Push แจ้งเตือนอัตโนมัติ</div>';
+      return;
+    }
+    box.innerHTML=rows.map(x=>{
+      const tm=new Date(x.time).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'});
+      const eta=x.eta_min===0?'มีฝนแล้ว':x.eta_min==null?'>120 นาที':`~${x.eta_min} นาที`;
+      const sat=x.satellite_score==null?'—':x.satellite_score;
+      return `<div class="alert-row alert-tier-${x.tier||'early'}">
+        <div class="alert-time">${tm} น.</div>
+        <div class="alert-main">
+          <b>${tierThai(x.tier)} • ${x.district||'—'}</b>
+          <span>P15 ${x.p15??'—'}% • P30 ${x.p30??'—'}% • P60 ${x.p60??'—'}% • ${eta} • เชื่อมั่น ${x.confidence??'—'}%</span>
+        </div>
+        <div class="alert-status ${x.push_status==='sent'?'sent':'failed'}">${pushStatusThai(x.push_status)}</div>
+      </div>`;
+    }).join('');
+  }catch(e){
+    cnt.textContent='—';
+    box.innerHTML='<div class="alert-history-empty">ยังอ่านประวัติการแจ้งเตือนไม่ได้</div>';
+  }
+}
+
+function showToast(msg){toast.textContent=msg;toast.style.opacity='1';toast.style.transform='translateX(-50%) translateY(0)';clearTimeout(window.__tt);window.__tt=setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateX(-50%) translateY(20px)'},3200)}
+function updateNotifyUI(){if(!('Notification'in window)){notifyStatus.textContent='🔕 ไม่รองรับ Notification';notifyLamp.style.background='#aab8c0';return}const p=Notification.permission;notifyStatus.textContent=p==='granted'?'🔔 สถานะแจ้งเตือน: เปิดแล้ว ✅':p==='denied'?'🔕 ถูกบล็อก ต้องเปิดใน Settings':'🔔 ยังไม่ได้อนุญาต';notifyLamp.style.background=p==='granted'?'#25ba62':p==='denied'?'#ef5b64':'#f2b934'}
+async function initOneSignal(){const appId=(window.NONGFON_PUSH_CONFIG||{}).onesignalAppId||'';if(!appId)return false;if(oneSignalReady)return oneSignalReady;oneSignalReady=new Promise(resolve=>{const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onload=()=>{window.OneSignalDeferred=window.OneSignalDeferred||[];window.OneSignalDeferred.push(async OneSignal=>{try{const appBase=new URL('./',location.href).pathname;const swPath=appBase.replace(/^\//,'')+'sw.js';await OneSignal.init({appId,serviceWorkerPath:swPath,serviceWorkerParam:{scope:appBase},autoResubscribe:true});window.NongFonOneSignal=OneSignal;resolve(true)}catch(e){resolve(false)}})};s.onerror=()=>resolve(false);document.head.appendChild(s)});return oneSignalReady}
+async function enableNotification(){try{const ok=await initOneSignal();if(ok&&window.NongFonOneSignal){await window.NongFonOneSignal.Notifications.requestPermission();updateNotifyUI();showToast(Notification.permission==='granted'?'เปิด Push แจ้งเตือนแล้วค่ะ ✅':'ยังไม่ได้อนุญาต Push ค่ะ');return}const p=await Notification.requestPermission();updateNotifyUI();showToast(p==='granted'?'เปิด Notification แล้วค่ะ ✅':'ยังไม่ได้อนุญาตค่ะ')}catch(e){showToast('เปิดแจ้งเตือนไม่สำเร็จ ลองใหม่ค่ะ')}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e})
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+async function installApp(){if(isStandalone()){showToast('ติดตั้งอยู่แล้วค่ะ ✅');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return}installHelpText.innerHTML=isIOS()?'บน iPhone/iPad เปิดด้วย <b>Safari</b> → แชร์ → <b>เพิ่มไปยังหน้าจอโฮม</b>':'เปิดเว็บด้วย Chrome/Edge → เมนูเบราว์เซอร์ → <b>Install app / Add to Home screen</b>';installModal.style.display='flex'}
+function closeModal(){installModal.style.display='none'}
+radarImg.addEventListener('load',()=>setTimeout(applyMetroZoom,20));
+window.addEventListener('resize',()=>setTimeout(applyMetroZoom,80));
+latestBtn.onclick=showLatestRadar;
+loopBtn.onclick=async()=>{latestBtn.className='soft';loopBtn.className='blue';await startRadarAnimation()};
+refreshBtn.onclick=refresh;forecastBtn.onclick=()=>forecast.scrollIntoView({behavior:'smooth',block:'center'});notifyBtn.onclick=enableNotification;installBtn.onclick=installApp;closeInstallModal.onclick=closeModal;installModalX.onclick=closeModal;installModal.onclick=e=>{if(e.target===installModal)closeModal()};settingsBtn.onclick=()=>showToast('v10: P15/P30/P60 + Multi-Radar + Himawari + Forecast + Data Quality + Verification + Push Hysteresis')
+;(async()=>{if('serviceWorker'in navigator){try{swReg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;try{await swReg.update()}catch(e){}}catch(e){}}updateNotifyUI()})();
+
+/* ===== PM2.5 alert status (data/pm25_status.json written hourly by GitHub Actions) ===== */
+async function loadPMAlertStatus(){
+ const stEl=document.getElementById('pmAlertState');if(!stEl)return;
+ try{
+  const r=await fetch('data/pm25_status.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('http '+r.status);
+  renderPMAlertStatus(await r.json());
+ }catch(e){renderPMAlertStatus(null)}
+}
+function renderPMAlertStatus(s){
+ const stEl=document.getElementById('pmAlertState'),rules=document.getElementById('pmAlertRules'),hist=document.getElementById('pmAlertHist');
+ if(!stEl)return;
+ const th=s?.thresholds||{alert_above_ugm3:37.5,critical_above_ugm3:75,smoothing_hours:3,remind_hours:12,quiet_hours:'22:00-06:00',max_push_per_day:4};
+ rules.innerHTML=`<li>เตือนเมื่อค่าเฉลี่ย ${th.smoothing_hours} ชม. ล่าสุดของอำเภอใดเกิน <b>${th.alert_above_ugm3}</b> µg/ลบ.ม. (เริ่มมีผลกระทบ) และเตือนอีกครั้งเมื่อเกิน <b>${th.critical_above_ugm3}</b> (มีผลกระทบต่อสุขภาพ)</li>
+  <li>ไม่ส่งช่วง ${th.quiet_hours} น. • ถ้ายังสูงค้างจะเตือนซ้ำทุก ${th.remind_hours} ชม. • ไม่เกิน ${th.max_push_per_day} ครั้ง/วัน</li>
+  <li>ใช้ค่าวัดจริงจากสถานี คพ. (Air4Thai) ที่ใกล้อำเภอที่สุด ถ้าไม่มีสถานีใกล้หรือข้อมูลค้างเก่าจะใช้ค่าแบบจำลอง CAMS แทน</li>`;
+ if(!s){
+  stEl.innerHTML='ยังไม่มีข้อมูลสถานะการแจ้งเตือนฝุ่น <small style="color:#8a6a4a">(ระบบจะสร้างหลังรอบตรวจแรก)</small>';
+  hist.innerHTML='';return;
+ }
+ const p=s.province, d=s.push?.last_decision||{};
+ const lvlTxt=p?`${p.level>=3?'⚠️':'✅'} ตอนนี้ระดับจังหวัด: <b>${p.label}</b> (สูงสุด ${p.max_district} ${Number(p.max_value).toFixed(1)} µg/ลบ.ม.)`:'ยังไม่มีค่าฝุ่นล่าสุด';
+ const actionTxt={sent:'ส่งแจ้งเตือนแล้ว',skipped:'ไม่ต้องส่ง (เคยแจ้งระดับนี้แล้ว)',none:'ยังไม่เข้าเกณฑ์แจ้งเตือน',suppressed:'รอส่ง (ช่วงพัก/ครบโควตา)',failed:'ส่งไม่สำเร็จ จะลองใหม่รอบถัดไป',fetch_failed:'ดึงข้อมูลฝุ่นไม่สำเร็จ',no_data:'ไม่มีข้อมูล',test_sent:'ส่งข้อความทดสอบแล้ว',dry_run:'ซ้อมคำนวณ'}[d.action]||d.action||'—';
+ const last=s.push?.last_sent_at;
+ stEl.innerHTML=`${lvlTxt}<br>สถานะรอบล่าสุด: ${actionTxt}${d.time?` • ตรวจเมื่อ ${formatThaiDateTime(d.time)}`:''}<br>แจ้งเตือนล่าสุด: ${last?formatThaiDateTime(last):'ยังไม่เคยส่ง'}`;
+ const rows=(s.push?.history||[]).slice(-6).reverse();
+ hist.innerHTML=rows.length?rows.map(h=>`<div class="row"><span class="t">${formatThaiDateTime(h.time)}</span><span>${h.status==='failed'?'<span class="st-failed">ส่งไม่สำเร็จ</span> ':''}${String(h.title||'').replace(/[<>&]/g,'')}<br><span style="color:#8a6a4a">${String(h.body||'').replace(/[<>&]/g,'')}</span></span></div>`).join(''):'<div class="pm-alert-empty">ยังไม่มีประวัติการส่งแจ้งเตือนฝุ่น</div>';
+}
+
+/* ===== GA4 helper ===== */
+function gaEvent(name,params){try{if(window.gtag)gtag('event',name,params||{})}catch(e){}}
+
+/* ===== Page tabs (rain / PM2.5) ===== */
+const PAGE_IDS={rain:'pageRain',pm:'pagePM',hazard:'pageHazard',__hz:'pageHz'};
+function pageFromHash(){const h=(location.hash||'').slice(1);return h==='air'?'pm':((h!=='__hz'&&PAGE_IDS[h])||/^hz-[a-z]+$/.test(h))?h:'rain'}
+function showPage(name,updateHash){
+ const hzp=/^hz-/.test(name)&&(window.hzIds||[]).includes(name.slice(3));
+ if(!hzp&&(!PAGE_IDS[name]||name==='__hz'))name='rain';
+ const key=hzp?'__hz':name;
+ Object.keys(PAGE_IDS).forEach(k=>{const e=document.getElementById(PAGE_IDS[k]);if(e)e.hidden=k!==key});
+ const nav=document.getElementById('pageTabs');
+ nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.page===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');if(on)try{nav.scrollLeft=b.offsetLeft-nav.clientWidth/2+b.clientWidth/2}catch(e){}});
+ if(updateHash!==false){try{history.replaceState(null,'','#'+name)}catch(e){}}
+ if(name==='pm'){initPMMap();loadPMAlertStatus();gaEvent('view_pm_page');if(window.airOpen)airOpen()}
+ if(name==='hazard'&&window.hazOpen)hazOpen();
+ if(hzp&&window.hzPageOpen)hzPageOpen(name.slice(3));
+ if(updateHash!==false&&window.trackTab)trackTab(name);
+ if(updateHash!==false)window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== PM2.5 map (Leaflet loaded lazily the first time the PM page opens) ===== */
+let pmMap=null,pmLayer=null,_leafP=null;
+function loadLeaflet(){
+ if(window.L)return Promise.resolve();
+ if(_leafP)return _leafP;
+ _leafP=new Promise((res,rej)=>{
+  const css=document.createElement('link');css.rel='stylesheet';
+  css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+  css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='';
+  document.head.appendChild(css);
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+  s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='';
+  s.onload=()=>res();s.onerror=()=>{_leafP=null;rej(new Error('leaflet load failed'))};
+  document.head.appendChild(s);
+ });
+ return _leafP;
+}
+const PM10_LEVELS=[
+ {max:50,label:'ดีมาก',color:'#2fb7e8',range:'0–50',tip:'อากาศดีมาก'},
+ {max:80,label:'ดี',color:'#3cc47c',range:'51–80',tip:'อากาศดี'},
+ {max:120,label:'ปานกลาง',color:'#e0a800',fg:'#3a2a00',range:'81–120',tip:'กลุ่มเสี่ยงควรสังเกตอาการผิดปกติ'},
+ {max:180,label:'เริ่มมีผลกระทบ',color:'#ff8a3d',range:'121–180',tip:'กลุ่มเสี่ยงควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก'},
+ {max:Infinity,label:'มีผลกระทบต่อสุขภาพ',color:'#e5484d',range:'มากกว่า 180',tip:'ทุกคนควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก'}
+];
+const pmLevel10=v=>PM10_LEVELS.find(l=>v<=l.max);
+let pmMapKey='PM25';
+function renderPMLegend(){
+ const el=document.getElementById('pmLegend');if(!el)return;
+ const is10=pmMapKey==='PM10',lv=is10?PM10_LEVELS:PM_LEVELS;
+ el.innerHTML=lv.map(l=>`<div><i style="background:${l.color}"></i><span><b>${l.label}</b> (${l.range} µg/m³)<br>${l.tip}</span></div>`).join('');
+ const t=document.getElementById('pmMapTitle');if(t)t.textContent=`🗺️ แผนที่ฝุ่น ${is10?'PM10':'PM2.5'} สมุทรปราการ`;
+ document.querySelectorAll('#pmMapSwitch button').forEach(b=>b.classList.toggle('on',b.dataset.k===pmMapKey));
+}
+function setPMMapKey(k){pmMapKey=k;renderPMLegend();renderPMMap();try{gaEvent('pm_map_'+k.toLowerCase())}catch(e){}}
+function initPMMap(){
+ document.querySelectorAll('#pmMapSwitch button').forEach(b=>{b.onclick=()=>setPMMapKey(b.dataset.k)});
+ renderPMLegend();
+ const el=document.getElementById('pmMap');if(!el)return;
+ if(pmMap){setTimeout(()=>{pmMap.invalidateSize();fitPMMap()},60);renderPMMap();return}
+ loadLeaflet().then(()=>{
+  if(pmMap)return;
+  el.innerHTML='';
+  pmMap=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5,tap:false}).setView([13.62,100.68],10);
+  /* พื้นหลังแผนที่: OpenStreetMap (ไม่ต้องใช้ API key) - ถ้าโหลดกระเบื้องไม่ได้หลายแผ่นจะสลับไปใช้ Esri อัตโนมัติ */
+  const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
+  let tileErr=0,swapped=false;
+  osm.on('tileerror',()=>{
+   if(swapped||++tileErr<4)return;
+   swapped=true;pmMap.removeLayer(osm);
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(pmMap);
+  });
+  osm.addTo(pmMap);
+  pmLayer=L.layerGroup().addTo(pmMap);
+  setTimeout(()=>{pmMap.invalidateSize();fitPMMap()},60);
+  renderPMMap();
+ }).catch(()=>{el.innerHTML='<div class="pm-map-fail">โหลดแผนที่ไม่สำเร็จ (ต้องเชื่อมต่ออินเทอร์เน็ต)<br>ดูค่าฝุ่นรายอำเภอจากการ์ดด้านล่างได้ตามปกติค่ะ</div>'});
+}
+function fitPMMap(){
+ if(!pmMap)return;
+ try{pmMap.fitBounds(L.latLngBounds(DISTRICTS.map(d=>[d.lat,d.lon])).pad(.12),{maxZoom:12})}catch(e){}
+}
+function renderPMMap(){
+ if(!pmMap||!pmLayer)return;
+ pmLayer.clearLayers();
+ const is10=pmMapKey==='PM10',lvf=is10?pmLevel10:pmLevel;
+ const tm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
+ (pmCache||[]).forEach((d,i)=>{
+  const val=is10?d.now10:d.now,src=is10?d.src10:d.src,st=is10?d.st10:d.station;
+  const D=DISTRICTS[i];
+  const l=val==null?null:lvf(val),fg=(l&&l.fg)||'#fff';
+  const lab=val==null?'—':Math.round(val);
+  const col=l?l.color:'#9aa7b0';
+  L.circle([D.lat,D.lon],{radius:4800,color:col,weight:1.5,fillColor:col,fillOpacity:val==null?.12:.28}).addTo(pmLayer);
+  const icon=L.divIcon({className:'',html:`<div class="pm-pin" style="background:${col};color:${fg}">${lab}</div>`,iconSize:[36,36],iconAnchor:[18,18]});
+  let trend='';
+  if(!is10&&d.max6!=null){const base=d.modelNow!=null?d.modelNow:d.now,diff=d.max6-base;trend=diff>=5?`↑ 6 ชม. ข้างหน้าอาจสูงถึง ${d.max6.toFixed(0)}`:diff<=-5?'↓ มีแนวโน้มลดลง':'→ ใกล้เคียงเดิม'}
+  const srcTxt=src==='measured'&&st?`<br>📍 วัดจริง: ${String(st.name).trim()}${st.km!=null?` (${st.km} กม.)`:''}${st.time?' • '+tm(st.time)+' น.':''}`:(val==null?'<br>ไม่มีข้อมูล':'<br>🧪 ค่าแบบจำลอง');
+  const other=is10?(d.now!=null?`<br>PM2.5: ${d.now.toFixed(1)} µg/m³`:''):(d.now10!=null?`<br>PM10: ${d.now10.toFixed(1)} µg/m³`:'');
+  L.marker([D.lat,D.lon],{icon,title:D.name}).addTo(pmLayer).bindPopup(
+   `<div class="pm-pop"><b>${D.name}</b><br>${is10?'PM10':'PM2.5'} ตอนนี้ <b style="color:${col}">${val==null?'—':val.toFixed(1)}</b> µg/m³<br>ระดับ: ${l?l.label:'—'}${is10?'':`<br>เฉลี่ย 24 ชม.: ${d.avg24==null?'—':d.avg24.toFixed(1)}<br>${trend}`}${srcTxt}${other}</div>`);
+ });
+ (pmStations||[]).forEach(st=>{
+  const v=is10?st.pm10:st.pm25;
+  if(typeof v!=='number'||!Number.isFinite(v))return;
+  const l=lvf(v),fg=l.fg||'#fff';
+  const icon=L.divIcon({className:'',html:`<div class="pm-station" style="background:${l.color};color:${fg}"><b>${Math.round(v)}</b></div>`,iconSize:[20,20],iconAnchor:[10,10]});
+  L.marker([st.lat,st.lon],{icon,title:st.name,zIndexOffset:-500}).addTo(pmLayer).bindPopup(`<div class="pm-pop"><b>สถานี ${String(st.name).trim()}</b><br>${String(st.area||'').trim()}<br>${is10?'PM10':'PM2.5'} วัดจริง <b style="color:${l.color}">${v.toFixed(1)}</b> µg/m³<br>${tm(st.time)} น. • กรมควบคุมมลพิษ</div>`);
+ });
+}
+
+/* ===== Intro clip (first visit only) ===== */
+const INTRO_KEY='nongfon_intro_seen_v4';
+let introTimers=[];
+function buildDust(){
+ const R=document.getElementById('lhRain'),D=document.getElementById('lhDust');
+ if(R&&!R.childElementCount){
+  for(let i=0;i<70;i++){
+   const d=document.createElement('i');
+   d.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(0.7+Math.random()*0.6).toFixed(2)}s;animation-delay:${(-Math.random()*1.4).toFixed(2)}s;opacity:${(0.45+Math.random()*0.5).toFixed(2)}`;
+   R.appendChild(d);
+  }
+ }
+ if(D&&!D.childElementCount){
+  for(let i=0;i<26;i++){
+   const d=document.createElement('i'),s=7+Math.random()*16;
+   d.style.cssText=`left:${(45+Math.random()*58).toFixed(1)}%;top:${(25+Math.random()*60).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:${(-Math.random()*6).toFixed(2)}s;animation-duration:${(5+Math.random()*4).toFixed(1)}s`;
+   D.appendChild(d);
+  }
+ }
+}
+function closeIntro(){
+ introTimers.forEach(clearTimeout);introTimers=[];
+ const el=document.getElementById('intro');
+ if(!el||el.classList.contains('closing'))return;
+ el.classList.add('closing');
+ setTimeout(()=>{document.documentElement.classList.remove('intro-on');el.classList.remove('play','ready','closing','onb-on');document.body.style.overflow=''},650);
+}
+function startIntro(manual){
+ const el=document.getElementById('intro');if(!el)return;
+ buildDust();
+ introTimers.forEach(clearTimeout);introTimers=[];
+ el.classList.remove('play','ready','closing','onb-on');
+ document.documentElement.classList.add('intro-on');
+ document.body.style.overflow='hidden';
+ void el.offsetWidth;
+ try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}
+ let started=false;
+ const go=()=>{
+  if(started)return;started=true;
+  el.classList.add('play');
+  introTimers.push(setTimeout(()=>el.classList.add('ready'),4400),setTimeout(()=>{el.classList.add('onb-on');onbStart()},5200));
+  gaEvent('intro_play',{replay:!!manual});
+ };
+ Promise.all(['character-girl-hd.png'].map(src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src}))).then(go);
+ introTimers.push(setTimeout(go,3000));
+}
+/* ===== Onboarding หลังอนิเมชัน ===== */
+let onbPoll=null,onbWired=false;
+function onbIsIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
+function onbRefresh(){
+ const $=id=>document.getElementById(id),mark=(id,done,txt)=>{const st=$(id);if(!st)return;st.classList.toggle('done',!!done);const b=st.querySelector('button');if(done&&b)b.textContent=txt};
+ let inst=false;try{inst=isStandalone()}catch(e){}
+ mark('onbInstall',inst,'✅ ติดตั้งแล้ว');
+ const perm=('Notification' in window)?Notification.permission:'unsupported';
+ mark('onbPush',perm==='granted','✅ เปิดแล้ว');
+ if(perm==='denied')$('onbPushS').textContent='เบราว์เซอร์บล็อกการแจ้งเตือนไว้ — ไปที่ตั้งค่าเว็บไซต์แล้วอนุญาต';
+ else if(perm==='unsupported')$('onbPushS').textContent='เครื่อง/เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน'+(onbIsIOS()?' — iPhone ต้องติดตั้งแอปลงหน้าจอโฮมก่อน':'');
+ const L=window.nfLoc&&nfLoc();
+ mark('onbGps',!!L,'✅ ได้ตำแหน่งแล้ว');
+ if(L)$('onbGpsS').textContent=`พื้นที่ของคุณ: อ.${DISTRICTS[L.di].name} (${({gps:'GPS',network:'Wi-Fi/เครือข่าย',map:'ปักหมุดเอง',manual:'เลือกเอง'})[L.mode]||'GPS'})`;
+ else{const g=document.getElementById('gpsMsg'),t=g&&g.textContent||'';if(/^(⏳|❌)/.test(t))$('onbGpsS').textContent=t.split('\n')[0].slice(0,120)}
+}
+function onbChips(){
+ const c=document.getElementById('onbChips');if(!c)return;
+ const ref=window.nfRef?nfRef():{di:0};const d=DISTRICTS[ref.di]||DISTRICTS[0];
+ const it=(radarIntel&&radarIntel.districts||[]).find(x=>x.name===d.name);
+ const pm=pmCache&&pmCache[ref.di]&&pmCache[ref.di].now;
+ const r=it&&it.p30!=null?`☔ โอกาสฝนใน 30 นาที อ.${d.short} ${it.p30}%`:'☔ ติดตามเรดาร์ฝนสดทุก 10 นาที';
+ const p=pm!=null?`😷 PM2.5 อ.${d.short} ${pm.toFixed(0)} µg/ลบ.ม.`:'😷 ติดตามฝุ่นรายอำเภอ';
+ c.innerHTML=`<span>${r}</span><span>${p}</span>`;
+}
+function onbStart(){
+ onbRefresh();onbChips();
+ const sel=document.getElementById('onbManual');
+ if(sel&&!sel.childElementCount)sel.innerHTML='<option value="">หรือเลือกอำเภอที่อยู่เอง…</option>'+DISTRICTS.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('');
+ if(!onbWired){
+  onbWired=true;
+  document.getElementById('onbInstallB').onclick=async()=>{
+   gaEvent('onb_install_click');
+   let inst=false;try{inst=isStandalone()}catch(e){}
+   if(inst){onbRefresh();return}
+   if(deferredInstallPrompt){try{await installApp()}catch(e){}onbRefresh()}
+   else document.getElementById('onbInstallS').textContent=onbIsIOS()?'iPhone: กดปุ่มแชร์ ⬆️ แล้วเลือก “เพิ่มลงหน้าจอโฮม”':'Android/Chrome: เมนู ⋮ แล้วเลือก “ติดตั้งแอป / เพิ่มลงหน้าจอหลัก”';
+  };
+  document.getElementById('onbPushB').onclick=async()=>{gaEvent('onb_push_click');try{await enableNotification()}catch(e){}setTimeout(onbRefresh,800);setTimeout(onbRefresh,3000)};
+  document.getElementById('onbGpsB').onclick=()=>{gaEvent('onb_gps_click');if(window.nfAskGPS)nfAskGPS();setTimeout(onbRefresh,300)};
+  document.getElementById('onbMapB').onclick=()=>{gaEvent('onb_map_click');if(window.nfOpenPicker)nfOpenPicker()};
+  if(sel)sel.onchange=()=>{if(sel.value==='')return;const d=DISTRICTS[+sel.value];if(window.nfSetLoc)nfSetLoc(d.lat,d.lon,'manual');gaEvent('onb_gps_manual');sel.value='';onbRefresh()};
+  document.addEventListener('userloc',onbRefresh);
+  window.addEventListener('appinstalled',onbRefresh);
+ }
+ clearInterval(onbPoll);let n=0;onbPoll=setInterval(()=>{onbChips();onbRefresh();if(++n>40||!document.documentElement.classList.contains('intro-on'))clearInterval(onbPoll)},1000);
+}
+(function wireUI(){
+ document.querySelectorAll('#pageTabs button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+ const sk=document.getElementById('introSkip'),gb=document.getElementById('introGo'),rp=document.getElementById('replayIntro');
+ const en=document.getElementById('pmAlertEnable');if(en)en.addEventListener('click',()=>{const b=document.getElementById('notifyBtn');if(b)b.click()});
+ if(sk)sk.addEventListener('click',closeIntro);
+ if(gb)gb.addEventListener('click',()=>{gaEvent('onb_enter');closeIntro()});
+ if(rp)rp.addEventListener('click',()=>startIntro(true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeIntro()});
+ window.addEventListener('hashchange',()=>showPage(pageFromHash(),false));
+ showPage(pageFromHash(),false);
+ if(document.documentElement.classList.contains('intro-on'))startIntro(false);
+})();
+
+fx();tabs();radarMode='latest';radarImg.src=radarUrl();refresh();loadAlertHistory();setInterval(refresh,10*60*1000);setInterval(loadRadarIntelligence,2*60*1000);setInterval(loadAlertHistory,5*60*1000);initOneSignal();
+</script>
+<script>
+/* ===== น้องมายด์ extra: GPS ผู้ใช้ • ฝุ่นสด Air4Thai • ศูนย์แจ้งภัย 11 หมวด • GA4 events ===== */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hhmm=d=>d?`${pad(d.getHours())}:${pad(d.getMinutes())}`:'—';
+const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r*Math.cos((a+c)/2*r);return R*Math.sqrt(x*x+y*y)};
+function ga(n,p){try{if(typeof gaEvent==='function')gaEvent(n,p)}catch(e){}}
+async function jget(url,ms){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);
+ try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}
+ finally{clearTimeout(t)}
+}
+
+/* ---------- 1) GPS ผู้ใช้ ---------- */
+const LOC_KEY='nongfon_user_loc_v1';
+let userLoc=null,_pin=null;
+function nearest(lat,lon){let b=0,bd=1e9;DISTRICTS.forEach((x,i)=>{const k=km(lat,lon,x.lat,x.lon);if(k<bd){bd=k;b=i}});return{i:b,km:bd}}
+const MODE_TXT={gps:'GPS',network:'Wi-Fi/เครือข่าย',map:'ปักหมุดเอง',manual:'เลือกอำเภอเอง'};
+function modeTxt(m){return MODE_TXT[m]||'GPS'}
+function accTxt(u){if(u.acc==null||u.mode==='manual'||u.mode==='map')return'';return u.acc>=1000?` ±${(u.acc/1000).toFixed(1)} กม.`:` ±${Math.round(u.acc)} ม.`}
+function refPoint(){
+ if(userLoc)return{lat:userLoc.lat,lon:userLoc.lon,di:userLoc.di,label:userLoc.mode==='manual'?`อ.${DISTRICTS[userLoc.di].name} (เลือกเอง)`:`ตำแหน่งของคุณ (${modeTxt(userLoc.mode)} • ใกล้ อ.${DISTRICTS[userLoc.di].name})`,user:true};
+ const d=DISTRICTS[selected]||DISTRICTS[0];return{lat:d.lat,lon:d.lon,di:selected,label:`อ.${d.name} (ยังไม่ได้ระบุตำแหน่ง)`,user:false};
+}
+function gpsRender(msg){
+ const m=$('gpsMsg');if(!m)return;
+ if(msg){m.innerHTML=msg;return}
+ if(!userLoc){m.innerHTML='ยังไม่ได้ระบุตำแหน่ง<small>กด “ใช้ตำแหน่งของฉัน” (GPS/Wi-Fi) หรือ “เลือกบนแผนที่” เพื่อให้ข้อมูลตามพื้นที่คุณ (เก็บไว้ในเครื่องนี้เท่านั้น)</small>';return}
+ const d=DISTRICTS[userLoc.di];
+ const out=userLoc.km>25?` • <b style="color:#c2410c">อยู่นอกพื้นที่ครอบคลุม</b> ใช้ข้อมูลอำเภอใกล้สุดเป็นค่าอ้างอิง`:'';
+ const poor=(userLoc.mode==='gps'||userLoc.mode==='network')&&userLoc.acc>2000?` • <b style="color:#c2410c">ความแม่นยำต่ำ</b> ลอง “เลือกบนแผนที่”`:'';
+ m.innerHTML=`📍 พื้นที่ของคุณ: <b>อ.${esc(d.name)}</b> • ${esc(modeTxt(userLoc.mode))}${esc(accTxt(userLoc))}${userLoc.mode==='manual'?'':` • ห่างศูนย์กลางอำเภอ ~${userLoc.km.toFixed(1)} กม.`}${out}${poor}<small>พิกัด ${userLoc.lat.toFixed(3)}, ${userLoc.lon.toFixed(3)} • บันทึกเมื่อ ${hhmm(new Date(userLoc.ts))} น. • ทุกเมนูอ้างอิงจุดนี้</small>`;
+}
+function drawPin(n){
+ n=n||0;
+ if(!userLoc)return;
+ if(window.L&&typeof pmMap!=='undefined'&&pmMap){
+  try{
+   if(_pin)pmMap.removeLayer(_pin);
+   _pin=L.marker([userLoc.lat,userLoc.lon],{icon:L.divIcon({className:'',html:'<div class="user-pin">📍</div>',iconSize:[28,28],iconAnchor:[14,26]}),zIndexOffset:1000}).addTo(pmMap).bindPopup('ตำแหน่งของคุณ');
+  }catch(e){}
+  return;
+ }
+ if(n<10)setTimeout(()=>drawPin(n+1),800);
+}
+function applyLoc(user){
+ gpsRender();
+ try{if(userLoc&&typeof selected!=='undefined'){selected=userLoc.di;tabs();renderSelected();renderIntelSelected();renderV10Trust();placeSatMarker()}}catch(e){}
+ drawPin();
+ if(userLoc&&'Notification' in window&&Notification.permission==='granted'){
+  try{window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async O=>{try{await O.User.addTag('district',DISTRICTS[userLoc.di].name)}catch(e){}})}catch(e){}
+ }
+ document.dispatchEvent(new CustomEvent('userloc'));
+}
+function setLoc(lat,lon,mode,acc){
+ const r=v=>Math.round(v*1000)/1000;
+ const n=nearest(lat,lon);
+ userLoc={lat:r(lat),lon:r(lon),mode,acc:acc||null,ts:Date.now(),di:n.i,km:n.km};
+ try{localStorage.setItem(LOC_KEY,JSON.stringify(userLoc))}catch(e){}
+ applyLoc(true);
+}
+function clearLoc(){userLoc=null;try{localStorage.removeItem(LOC_KEY)}catch(e){}if(_pin&&typeof pmMap!=='undefined'&&pmMap){try{pmMap.removeLayer(_pin)}catch(e){}_pin=null}gpsRender();document.dispatchEvent(new CustomEvent('userloc'))}
+let _watch=null;
+function stopWatch(){if(_watch!=null){try{navigator.geolocation.clearWatch(_watch)}catch(e){}_watch=null}}
+function geoErr(e){return e&&e.code===1?'❌ ไม่ได้รับอนุญาตใช้ตำแหน่ง — เปิดสิทธิ์ตำแหน่งของเว็บไซต์ในเบราว์เซอร์ หรือกด “เลือกบนแผนที่” / เลือกอำเภอเองได้ค่ะ':'❌ หาตำแหน่งไม่สำเร็จ (สัญญาณ GPS/Wi-Fi อ่อน) ลองใหม่ หรือกด “เลือกบนแผนที่” ได้ค่ะ'}
+/* ขอพิกัดแบบแม่นยำสูง (GPS ดาวเทียม + Wi-Fi) ภายใน ~15 วินาที เก็บค่าที่แม่นที่สุด ถ้าไม่ได้จึงถอยไปใช้ Wi-Fi/เครือข่าย */
+function getFix(cb,onProg){
+ if(!navigator.geolocation){cb(null,{code:0});return}
+ stopWatch();
+ let best=null,done=false,fell=false,timer=null;
+ const end=err=>{if(done)return;done=true;clearTimeout(timer);stopWatch();cb(best,err)};
+ const fallback=()=>{if(done||fell)return;fell=true;clearTimeout(timer);stopWatch();
+  navigator.geolocation.getCurrentPosition(p=>{best=p;end()},e=>end(e),{enableHighAccuracy:false,timeout:12000,maximumAge:60000})};
+ try{
+  _watch=navigator.geolocation.watchPosition(p=>{
+   if(fell)return;
+   if(!best||p.coords.accuracy<best.coords.accuracy){best=p;if(onProg)onProg(p)}
+   if(p.coords.accuracy<=30)end();
+  },e=>{
+   if(e&&e.code===1){end(e);return}
+   if(best)end();else fallback();
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+ }catch(e){fallback()}
+ timer=setTimeout(()=>{if(best)end();else fallback()},15000);
+}
+function askGPS(){
+ if(!navigator.geolocation){gpsRender('เครื่องนี้ไม่รองรับ GPS — กด “เลือกบนแผนที่” หรือเลือกอำเภอเองแทนได้ค่ะ');return}
+ gpsRender('⏳ กำลังหาตำแหน่ง… (กด “อนุญาต” ในเบราว์เซอร์)<small>เปิด GPS และ Wi-Fi ไว้จะแม่นขึ้น • ใช้เวลาไม่เกิน ~15 วินาที</small>');
+ ga('gps_request',{});
+ getFix((p,err)=>{
+  if(!p){ga('gps_denied',{code:err&&err.code});gpsRender(geoErr(err));return}
+  const acc=p.coords.accuracy,mode=acc<=150?'gps':'network';
+  setLoc(p.coords.latitude,p.coords.longitude,mode,acc);
+  ga('gps_enable',{mode,district:DISTRICTS[userLoc.di].short,in_province:userLoc.km<=25,acc_bucket:acc<=50?'<=50':acc<=300?'<=300':acc<=2000?'<=2000':'>2000'});
+ },p=>gpsRender(`⏳ ได้ตำแหน่งแล้ว ±${Math.round(p.coords.accuracy)} ม. กำลังปรับให้แม่นขึ้น…`));
+}
+/* ---------- เลือกตำแหน่งบนแผนที่ ---------- */
+let pkMap=null,pkMk=null,pkSel=null;
+function pkInfo(lat,lon){
+ const n=nearest(lat,lon),d=DISTRICTS[n.i];
+ pkSel={lat,lon};
+ $('pickOk').disabled=false;
+ $('pickMsg').innerHTML=`📌 ${lat.toFixed(4)}, ${lon.toFixed(4)} • ใกล้ <b>อ.${esc(d.name)}</b> ~${n.km.toFixed(1)} กม.${n.km>25?' <b style="color:#c2410c">(นอกพื้นที่ครอบคลุม)</b>':''}<small>แตะแผนที่หรือลากหมุดเพื่อปรับ แล้วกด “ใช้จุดนี้”</small>`;
+}
+function pkPlace(lat,lon,pan){
+ if(!pkMap)return;
+ if(!pkMk){pkMk=L.marker([lat,lon],{draggable:true,icon:L.divIcon({className:'',html:'<div class="user-pin">📍</div>',iconSize:[28,28],iconAnchor:[14,26]})}).addTo(pkMap);pkMk.on('dragend',()=>{const q=pkMk.getLatLng();pkInfo(q.lat,q.lng)})}
+ else pkMk.setLatLng([lat,lon]);
+ if(pan)pkMap.setView([lat,lon],Math.max(pkMap.getZoom(),15));
+ pkInfo(lat,lon);
+}
+function closePicker(){$('mapPicker').hidden=true;document.body.style.overflow=''}
+function openPicker(){
+ const m=$('mapPicker');m.hidden=false;document.body.style.overflow='hidden';
+ pkSel=null;$('pickOk').disabled=true;$('pickMsg').textContent='กำลังโหลดแผนที่…';
+ ga('map_pick_open',{});
+ loadLeaflet().then(()=>{
+  const c=userLoc?[userLoc.lat,userLoc.lon]:[13.62,100.68],z=userLoc?15:11;
+  if(!pkMap){
+   pkMap=L.map('pickMap',{zoomSnap:.5,tap:true}).setView(c,z);
+   const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
+   let te=0,sw=false;osm.on('tileerror',()=>{if(sw||++te<4)return;sw=true;pkMap.removeLayer(osm);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(pkMap)});
+   osm.addTo(pkMap);
+   pkMap.on('click',e=>pkPlace(e.latlng.lat,e.latlng.lng,false));
+  }else{pkMap.setView(c,z)}
+  setTimeout(()=>pkMap.invalidateSize(),80);
+  if(pkMk){pkMap.removeLayer(pkMk);pkMk=null}
+  if(userLoc)pkPlace(userLoc.lat,userLoc.lon,false);
+  else $('pickMsg').innerHTML='แตะบนแผนที่ หรือลากหมุดไปยังจุดที่ต้องการ<small>หรือกด “ตำแหน่งปัจจุบัน” เพื่อให้ GPS ช่วยกำหนดจุดเริ่มต้น</small>';
+ }).catch(()=>{$('pickMsg').innerHTML='❌ โหลดแผนที่ไม่สำเร็จ (ต้องเชื่อมต่ออินเทอร์เน็ต) — เลือกอำเภอเองแทนได้ค่ะ'});
+}
+function wirePicker(){
+ $('pickCancel').onclick=closePicker;
+ $('mapPicker').addEventListener('click',e=>{if(e.target===$('mapPicker'))closePicker()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mapPicker').hidden)closePicker()});
+ $('pickOk').onclick=()=>{if(!pkSel)return;setLoc(pkSel.lat,pkSel.lon,'map');ga('gps_enable',{mode:'map',district:DISTRICTS[userLoc.di].short,in_province:userLoc.km<=25});closePicker()};
+ $('pickGps').onclick=()=>{
+  $('pickMsg').textContent='⏳ กำลังหาตำแหน่งปัจจุบัน…';
+  getFix((p,err)=>{if(!p){$('pickMsg').innerHTML=esc(geoErr(err));return}pkPlace(p.coords.latitude,p.coords.longitude,true)});
+ };
+}
+(function gpsInit(){
+ const sel=$('gpsManual');
+ if(sel)sel.innerHTML='<option value="">เลือกอำเภอเอง…</option>'+DISTRICTS.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join('');
+ if($('gpsBtn'))$('gpsBtn').onclick=askGPS;
+ wirePicker();
+ if($('gpsMap'))$('gpsMap').onclick=openPicker;
+ if($('gpsClear'))$('gpsClear').onclick=()=>{clearLoc();ga('gps_clear',{})};
+ if(sel)sel.onchange=()=>{if(sel.value==='')return;const d=DISTRICTS[+sel.value];setLoc(d.lat,d.lon,'manual');ga('gps_enable',{mode:'manual',district:d.short});sel.value=''};
+ try{const s=JSON.parse(localStorage.getItem(LOC_KEY)||'null');if(s&&typeof s.lat==='number'&&typeof s.lon==='number'){const n=nearest(s.lat,s.lon);userLoc={...s,di:n.i,km:n.km};}}catch(e){}
+ gpsRender();
+ if(userLoc){try{selected=userLoc.di;tabs();renderSelected();renderIntelSelected();renderV10Trust();placeSatMarker()}catch(e){}}
+})();
+
+/* ---------- 1b) ฝน ณ จุดของผู้ใช้ + หมุดดาวเทียม ---------- */
+let myPtBusy=false;
+async function loadMyPoint(){
+ const card=$('myPtCard');if(!card)return;
+ if(!userLoc){card.hidden=true;return}
+ if(myPtBusy)return;myPtBusy=true;
+ try{
+  const r=await load({lat:userLoc.lat,lon:userLoc.lon});
+  card.hidden=false;
+  const d=DISTRICTS[userLoc.di];
+  $('myPtNote').textContent=`พิกัด ${userLoc.lat.toFixed(3)}, ${userLoc.lon.toFixed(3)} (${modeTxt(userLoc.mode)}) • พยากรณ์ Open-Meteo ณ จุดนี้`;
+  $('myPtTemp').textContent=Math.round(r.temp)+'°C';
+  $('myPtRain').textContent=r.current>=.1?`🌧️ มีฝนวัดได้ ${r.current.toFixed(1)} มม.`:'☁️ ยังไม่มีฝนวัดได้ตอนนี้';
+  $('myPtProb').textContent=(r.rows[0]?r.rows[0].p:r.maxP)+'%';
+  $('myPtSum').textContent=r.sum.toFixed(1)+' มม.';
+  $('myPtRows').innerHTML=r.rows.map(x=>`<div class="hour"><div>${String(x.t).slice(11,16)} น.</div><div style="font-size:26px">🌧️</div><div class="p">${x.p}%</div><div style="font-size:11px">${x.mm.toFixed(1)} มม.</div></div>`).join('');
+  $('myPtFoot').textContent=`คะแนนเสี่ยงจากเรดาร์/โมเดลด้านล่างคำนวณรายอำเภอ — ใช้ อ.${d.name} (ใกล้จุดคุณที่สุด) เป็นตัวแทน`;
+ }catch(e){const c=$('myPtCard');if(c){c.hidden=false;$('myPtNote').textContent='ดึงพยากรณ์ ณ จุดนี้ไม่สำเร็จ ลองกด “ตรวจใหม่” อีกครั้ง'}}
+ finally{myPtBusy=false}
+}
+document.addEventListener('userloc',loadMyPoint);
+setInterval(()=>{if(!document.hidden)loadMyPoint()},10*60*1000);
+setTimeout(loadMyPoint,600);
+(function(){
+ const orig=window.placeSatMarker;if(typeof orig!=='function')return;
+ window.placeSatMarker=function(){
+  try{
+   if(userLoc&&selected===userLoc.di&&typeof tileXY==='function'){
+    const q=tileXY(userLoc.lat,userLoc.lon,5),l=((q.x-23)/3)*100,t=((q.y-13)/3)*100;
+    const m=$('satMarker'),lb=$('satLabel');
+    if(m&&lb){m.style.left=l+'%';m.style.top=t+'%';lb.style.left=l+'%';lb.style.top=t+'%';lb.textContent='📍 คุณ';return}
+   }
+  }catch(e){}
+  return orig.apply(this,arguments);
+ };
+})();
+
+/* ---------- 2) ฝุ่นสด (แบบเดียวกับแอปปั๊ม #air) ---------- */
+const AIRCOL={0:'#9aa7b0',1:'#0ba5ee',2:'#22b965',3:'#f2c200',4:'#ff8a3d',5:'#e5384d'};
+const AIRKEYS=[['PM25','PM2.5','µg/m³'],['PM10','PM10','µg/m³'],['AQI','AQI',''],['O3','O₃','ppb'],['NO2','NO₂','ppb'],['CO','CO','ppm'],['SO2','SO₂','ppb']];
+const A4T='https://air4thai.com/forweb/getAQI_JSON.php';
+let air={stations:[],t:null,src:'',err:null,fc:null},airKey='PM25',airBusy=false,airOpened=false;
+function pm25Col(v){const l=(typeof pmLevel==='function')?pmLevel(v):null;return l&&l.color||'#9aa7b0'}
+function parseObs(s){
+ const o=s.AQILast||{};let ms=NaN;
+ if(o.date&&o.time){ms=Date.parse(`${String(o.date).trim()}T${String(o.time).trim().slice(0,5)}:00+07:00`);if(Number.isNaN(ms))ms=Date.parse(`${o.date} ${o.time}`)}
+ const val=k=>{const x=o[k];if(!x)return null;const v=k==='AQI'?x.aqi:x.value;const n=parseFloat(v);return Number.isFinite(n)&&n>=0?{v:n,c:+x.color_id||0}:null};
+ const m={};AIRKEYS.forEach(([k])=>{m[k]=val(k)});
+ return{id:s.stationID,name:(s.nameTH||s.nameEN||s.stationID||'').trim(),area:(s.areaTH||'').trim(),lat:+s.lat,lon:+s.long,ms,m};
+}
+/* ===== ค่าฝุ่นรายอำเภอ = จากสถานีสดชุดเดียวกับการ์ดด้านบน (สถานีที่ใกล้ที่สุดภายใน 15 กม.) ===== */
+const PM_RADIUS=15,PM_FRESH_MS=3*3600e3;
+function applyLivePM(){
+ if(typeof pmCache==='undefined'||!pmCache||!air.stations.length)return false;
+ const now=Date.now();
+ const fresh=air.stations.filter(s=>Number.isFinite(s.ms)&&now-s.ms<=PM_FRESH_MS&&s.ms-now<3600e3&&s.m.PM25&&Number.isFinite(s.lat)&&Number.isFinite(s.lon));
+ if(!fresh.length)return false;
+ pmCache.forEach((row,i)=>{
+  const D=DISTRICTS[i];if(!D)return;
+  let b=null;fresh.forEach(s=>{const d=km(D.lat,D.lon,s.lat,s.lon);if(d<=PM_RADIUS&&(!b||d<b.d))b={s,d}});
+  if(b){
+   if(row.src!=='measured')row.modelNow=row.now;
+   row.now=b.s.m.PM25.v;row.src='measured';
+   row.station={name:String(b.s.name||'').trim(),km:+b.d.toFixed(1),time:new Date(b.s.ms).toISOString()};
+  }else if(row.src==='measured'){
+   row.now=row.modelNow;row.src='model';delete row.station;
+  }
+ });
+ const f10=fresh.filter(s=>s.m.PM10&&Number.isFinite(s.m.PM10.v));
+ pmCache.forEach((row,i)=>{
+  const D=DISTRICTS[i];if(!D)return;
+  let b=null;f10.forEach(s=>{const d=km(D.lat,D.lon,s.lat,s.lon);if(d<=PM_RADIUS&&(!b||d<b.d))b={s,d}});
+  if(b){row.now10=b.s.m.PM10.v;row.src10='measured';row.st10={name:String(b.s.name||'').trim(),km:+b.d.toFixed(1),time:new Date(b.s.ms).toISOString()}}
+  else{row.now10=row.model10!=null?row.model10:null;row.src10='model';delete row.st10}
+ });
+ pmStations=fresh.map(s=>({name:s.name,area:s.area,lat:s.lat,lon:s.lon,pm25:s.m.PM25.v,pm10:s.m.PM10&&Number.isFinite(s.m.PM10.v)?s.m.PM10.v:null,time:new Date(s.ms).toISOString()}));
+ return true;
+}
+window.nfApplyLive=applyLivePM;
+async function airFetch(manual){
+ if(airBusy)return;airBusy=true;
+ const btn=$('airUpdate');if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึง…'}
+ ga(manual?'air_refresh_click':'air_autorefresh',{});
+ let ok=false;
+ try{
+  const j=await jget(A4T,15000);
+  const all=(j.stations||[]).map(parseObs).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon));
+  const st=all.filter(s=>/สมุทรปราการ/.test(s.area)||DISTRICTS.some(d=>km(s.lat,s.lon,d.lat,d.lon)<=10));
+  if(!st.length)throw new Error('ไม่พบสถานีในจังหวัด');
+  air.stations=st;air.src='Air4Thai (กรมควบคุมมลพิษ) — ดึงตรงจากเบราว์เซอร์';air.err=null;ok=true;
+ }catch(e){
+  try{
+   const j=await jget(`./data/air4thai.json?t=${Math.floor(Date.now()/60000)}`,10000);
+   air.stations=(j.stations||[]).filter(x=>typeof x.pm25==='number').map(x=>({id:x.id||x.name,name:String(x.name||'').trim(),area:String(x.area||'').trim(),lat:x.lat,lon:x.lon,ms:Date.parse(x.time),m:{PM25:{v:x.pm25,c:0},PM10:null,AQI:null,O3:null,NO2:null,CO:null,SO2:null}}));
+   air.src='ไฟล์สำรองที่ระบบอัตโนมัติดึงจาก Air4Thai ทุกชั่วโมง (ดึงตรงไม่ได้)';air.err=String(e&&e.message||e);ok=true;
+  }catch(e2){air.err=String(e2&&e2.message||e2)}
+ }
+ air.t=new Date();
+ try{if(applyLivePM()&&typeof renderPM==='function')renderPM()}catch(e){}
+ try{
+  const j=await jget('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+DISTRICTS.map(d=>d.lat).join(',')+'&longitude='+DISTRICTS.map(d=>d.lon).join(',')+'&hourly=pm2_5&forecast_days=2&timezone=Asia%2FBangkok',15000);
+  const arr=Array.isArray(j)?j:[j],now=Date.now();let best=null;
+  arr.forEach((x,i)=>{(x.hourly&&x.hourly.time||[]).forEach((t,k)=>{const ms=Date.parse(t+'+07:00'),v=x.hourly.pm2_5[k];if(v==null||ms<now||ms>now+24*3600e3)return;if(!best||v>best.v)best={v,i,ms}})});
+  air.fc=best;
+ }catch(e){air.fc=null}
+ airBusy=false;if(btn){btn.disabled=false;btn.textContent='⟳ ดึงค่าล่าสุด'}
+ airRender();
+}
+function airRender(){
+ const root=$('airLive');if(!root)return;
+ const now=Date.now(),fresh=air.stations.filter(s=>Number.isFinite(s.ms)&&now-s.ms<=3*3600e3&&s.m.PM25);
+ const top=[...fresh].sort((a,b)=>b.m.PM25.v-a.m.PM25.v)[0];
+ const rowsD=((typeof pmCache!=='undefined'&&pmCache)||[]).filter(d=>d.now!=null),topD=[...rowsD].sort((a,b)=>b.now-a.now)[0];
+ const rp=refPoint();
+ let near=null;fresh.forEach(s=>{const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
+ const model=(typeof pmCache!=='undefined'&&pmCache||[]).map(d=>d.modelNow!=null?d.modelNow:(d.src==='model'?d.now:null)).filter(v=>v!=null);
+ const mmax=model.length?Math.max(...model):null;
+ const k=[];
+ k.push(topD?`<div class="air-kpi"><span>PM2.5 สูงสุดใน 6 อำเภอ</span><b style="color:${pm25Col(topD.now)}">${topD.now.toFixed(1)}</b><small>อ.${esc(topD.short||topD.name)} • ${topD.src==='measured'&&topD.station?esc(topD.station.name):'ค่าแบบจำลอง'}</small></div>`:`<div class="air-kpi"><span>PM2.5 สูงสุดใน 6 อำเภอ</span><b>—</b><small>ยังไม่มีข้อมูลรายอำเภอ</small></div>`);
+ k.push(`<div class="air-kpi"><span>สถานีที่มีข้อมูล (≤3 ชม.)</span><b>${fresh.length}<small style="display:inline;font-size:13px"> / ${air.stations.length}</small></b><small>${air.err&&!air.stations.length?'ดึงไม่สำเร็จ':'สถานีในสมุทรปราการ'}</small></div>`);
+ if(near&&near.d<=PM_RADIUS)k.push(`<div class="air-kpi"><span>${rp.user?'ที่คุณอยู่':'อำเภอที่เลือก'} (สถานีใกล้สุด)</span><b style="color:${pm25Col(near.s.m.PM25.v)}">${near.s.m.PM25.v.toFixed(1)}</b><small>${esc(near.s.name)} • ${near.d.toFixed(1)} กม.</small></div>`);
+ else k.push(`<div class="air-kpi"><span>${rp.user?'ที่คุณอยู่':'อำเภอที่เลือก'}</span><b>—</b><small>ไม่มีสถานีวัดจริงใน 15 กม.</small></div>`);
+ k.push(`<div class="air-kpi"><span>โมเดลสูงสุด (CAMS)</span><b style="color:${mmax!=null?pm25Col(mmax):'#789'}">${mmax!=null?mmax.toFixed(0):'—'}</b><small>ค่าพยากรณ์รายอำเภอ</small></div>`);
+ k.push(`<div class="air-kpi" style="grid-column:1/-1"><span>พยากรณ์สูงสุดใน 24 ชม. ข้างหน้า</span><b style="color:${air.fc?pm25Col(air.fc.v):'#789'}">${air.fc?air.fc.v.toFixed(0):'—'}<small style="display:inline;font-size:12px"> µg/m³</small></b><small>${air.fc?`อ.${esc(DISTRICTS[air.fc.i].name)} เวลา ~${hhmm(new Date(air.fc.ms))} น. (Open-Meteo CAMS)`:'ดึงพยากรณ์ไม่สำเร็จ'}</small></div>`);
+ $('airKpis').innerHTML=k.join('');
+ try{renderPM01()}catch(e){}
+ $('airChips').innerHTML=AIRKEYS.map(([key,lab])=>`<button type="button" data-k="${key}" class="${key===airKey?'on':''}">${lab}</button>`).join('');
+ $('airChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{airKey=b.dataset.k;ga('air_pollutant',{pollutant:airKey});airRender()});
+ const unit=(AIRKEYS.find(x=>x[0]===airKey)||[])[2]||'';
+ const rows=air.stations.filter(s=>s.m[airKey]).sort((a,b)=>b.m[airKey].v-a.m[airKey].v);
+ $('airList').innerHTML=rows.length?rows.map(s=>{
+  const x=s.m[airKey],col=airKey==='PM25'&&!x.c?pm25Col(x.v):(AIRCOL[x.c]||'#9aa7b0'),old=!(Number.isFinite(s.ms)&&now-s.ms<=3*3600e3);
+  return `<div class="air-row" style="${old?'opacity:.55':''}"><i style="background:${col}"></i><div class="nm">${esc(s.name)}<small>${esc(s.area)} • ${Number.isFinite(s.ms)?hhmm(new Date(s.ms))+' น.':'—'}${old?' (เก่ากว่า 3 ชม.)':''}</small></div><b>${airKey==='CO'||airKey==='AQI'?x.v:x.v.toFixed(airKey==='PM25'||airKey==='PM10'?0:1)}<small style="font-size:10px;font-weight:700"> ${unit}</small></b></div>`}).join(''):'<div class="province-note">ไม่มีสถานีที่รายงานค่านี้ในตอนนี้</div>';
+ $('airMeta').innerHTML=`ดึงข้อมูลเมื่อ ${air.t?hhmm(air.t)+' น.':'—'} (แผนที่และรายอำเภอใช้ข้อมูลชุดเดียวกันนี้) • แหล่งที่มา: ${esc(air.src||'—')}${air.err&&air.stations.length?` <i>(${esc(air.err)})</i>`:''}<br>เทียบแหล่งอื่น: <a href="https://www.iqair.com/thailand/samut-prakan" target="_blank" rel="noopener">IQAir สมุทรปราการ</a> • <a href="http://air4thai.com" target="_blank" rel="noopener">Air4Thai</a> • <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo CAMS</a>`;
+}
+function airTick(){const c=$('airClock');if(c){const d=new Date();c.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}}
+setInterval(()=>{const pg=$('pagePM');if(pg&&!pg.hidden)airTick()},1000);
+setInterval(()=>{const pg=$('pagePM');if(pg&&!pg.hidden&&!document.hidden)airFetch(false)},15*60*1000);
+if($('airUpdate'))$('airUpdate').onclick=()=>airFetch(true);
+document.addEventListener('userloc',()=>{if(airOpened)airRender()});
+window.nfAskGPS=askGPS;window.nfOpenPicker=openPicker;window.nfSetLoc=setLoc;window.nfLoc=()=>userLoc;window.nfRef=refPoint;
+window.nfAirFetch=airFetch;
+window.airOpen=function(){airTick();drawPin();if(!airOpened||!air.t||Date.now()-air.t.getTime()>10*60*1000){airOpened=true;airFetch(false)}else airRender()};
+
+/* ---------- 3) ศูนย์แจ้งภัย 11 หมวด ---------- */
+const AREA_READY='https://jeerapat2010-cpu.github.io/my-html-app/DiasterPlan.html';
+const L_=['🟢 ปกติ','🟡 เฝ้าระวัง','🟠 เตือน','🔴 อันตราย'];
+const S={
+ tmd:['กรมอุตุนิยมวิทยา (TMD)','https://www.tmd.go.th'],om:['Open-Meteo','https://open-meteo.com/en/docs'],ddpm:['ปภ. (1784)','https://www.disaster.go.th'],
+ eonet:['NASA EONET','https://eonet.gsfc.nasa.gov/'],usgs:['USGS Earthquakes','https://earthquake.usgs.gov/earthquakes/map/'],tmdq:['TMD แผ่นดินไหว','https://earthquake.tmd.go.th'],
+ mea:['กฟน. (1130)','https://www.mea.or.th'],pea:['กฟภ. (1129)','https://www.pea.co.th'],oap:['สำนักงานปรมาณูเพื่อสันติ','https://www.oap.go.th'],
+ ddc:['กรมควบคุมโรค (1422)','https://ddc.moph.go.th'],pcd:['กรมควบคุมมลพิษ (1650)','https://www.pcd.go.th'],a4t:['Air4Thai','http://air4thai.com'],
+ diw:['กรมโรงงานฯ (1564)','https://www.diw.go.th'],doeb:['กรมธุรกิจพลังงาน','https://www.doeb.go.th'],hydro:['กรมอุทกศาสตร์ (ตารางน้ำ)','https://www.hydro.navy.mi.th'],
+ thaiwater:['ThaiWater (สสน.)','https://www.thaiwater.net'],marine:['Open-Meteo Marine','https://open-meteo.com/en/docs/marine-weather-api']
+};
+const HZ=[
+ {id:'flood',n:1,i:'🌊',t:'น้ำท่วมและต้องอพยพ',live:['wx'],src:['tmd','om','thaiwater','ddpm'],tip:'ย้ายของมีค่าขึ้นที่สูง ถอดปลั๊กไฟชั้นล่าง เตรียมถุงยังชีพ/ยา/เอกสารสำคัญ ติดตามประกาศอพยพจากเทศบาล/ปภ. โทร 1784 หรือ 191/1669 กรณีฉุกเฉิน'},
+ {id:'power',n:2,i:'🔌',t:'ไฟดับหลายวัน',live:[],src:['mea','pea'],tip:'ชาร์จมือถือ/พาวเวอร์แบงก์ เตรียมไฟฉาย น้ำดื่ม อาหารแห้ง แจ้งไฟดับ กฟน. 1130 / กฟภ. 1129 ห้ามแตะสายไฟที่ล้มหรือตกน้ำ',nolive:'ยังไม่มีข้อมูลไฟดับแบบสดที่เปิดให้เรียกอัตโนมัติ — ตรวจประกาศดับไฟ/แจ้งเหตุที่เว็บ กฟน. กฟภ.'},
+ {id:'storm',n:3,i:'🌪️',t:'พายุและลมแรง',live:['wx'],src:['tmd','om'],tip:'เก็บของที่ปลิวง่าย อยู่ห่างต้นไม้ใหญ่ ป้ายโฆษณา และสายไฟ ไม่ขับขี่/เดินเรือเมื่อลมแรง ติดตามประกาศ TMD โทร 1182'},
+ {id:'fire',n:4,i:'🔥',t:'ไฟไหม้และควัน',live:['fire','air'],src:['eonet','a4t','ddpm'],tip:'โทร 199 ทันที อพยพตามเส้นทางหนีไฟ ปิดจมูกด้วยผ้าเปียกและก้มต่ำเมื่อมีควัน ห้ามใช้ลิฟต์',nolive:'ไฟไหม้อาคาร/โรงงานทั่วไปไม่มีฟีดสดสาธารณะ — การ์ดนี้ตรวจจุดไฟขนาดใหญ่ (NASA EONET) และฝุ่นควันเท่านั้น'},
+ {id:'dust',n:5,i:'😷',t:'ฝุ่นละออง สารเคมีรั่ว กลิ่นผิดปกติ',live:['air'],src:['a4t','pcd','diw'],tip:'สวมหน้ากาก N95 ปิดหน้าต่าง เลี่ยงกิจกรรมกลางแจ้ง หากได้กลิ่นเคมี/ควันผิดปกติแจ้ง กรมควบคุมมลพิษ 1650 หรือกรมโรงงานฯ 1564 และอพยพออกจากต้นลม',nolive:'สารเคมีรั่ว/กลิ่นผิดปกติไม่มีฟีดสด — การ์ดนี้แสดงเฉพาะค่าฝุ่นวัดจริง'},
+ {id:'nuke',n:6,i:'☢️',t:'ภัยนิวเคลียร์และรังสีรั่วไหล',live:[],src:['oap','ddpm'],tip:'อยู่ในอาคาร ปิดประตูหน้าต่าง ปิดเครื่องปรับอากาศ/พัดลมระบายอากาศ ฟังประกาศทางการ ห้ามเชื่อข่าวลือ',nolive:'ไม่มีข้อมูลรังสีสดแบบเปิดสำหรับพื้นที่นี้ — ตรวจประกาศจาก สำนักงานปรมาณูเพื่อสันติ/ปภ. เท่านั้น'},
+ {id:'quake',n:7,i:'🏚️',t:'แผ่นดินไหวและอาคารเสียหาย',live:['quake'],src:['usgs','tmdq','ddpm'],tip:'ขณะสั่น: ก้มตัว หาที่กำบัง ป้องกันศีรษะ ห่างกระจก หลังสงบ: ตรวจรอยร้าว กลิ่นแก๊ส ออกจากอาคารที่เสียหาย ระวังอาฟเตอร์ช็อก'},
+ {id:'heat',n:8,i:'🥵',t:'คลื่นความร้อนและโรคลมแดด',live:['wx'],src:['tmd','om','ddc'],tip:'ดื่มน้ำบ่อยๆ เลี่ยงกลางแจ้งช่วง 11:00–15:00 ระวังเด็ก/ผู้สูงอายุ/ผู้ป่วย อาการเวียนหัว ตัวร้อนจัด ไม่เหงื่อออก โทร 1669'},
+ {id:'surge',n:9,i:'🌊',t:'น้ำทะเลหนุน คลื่นพายุซัดฝั่ง และสึนามิ',live:['marine','quake'],src:['hydro','marine','tmd','ddpm'],tip:'พื้นที่ชายฝั่ง (บางบ่อ/พระสมุทรเจดีย์/เมืองฯ) ระวังน้ำล้นตลิ่งช่วงน้ำขึ้นสูง งดลงเรือเมื่อคลื่นสูง หากมีประกาศสึนามิให้ขึ้นที่สูงทันที'},
+ {id:'gas',n:10,i:'🧯',t:'ก๊าซรั่วและไฟไหม้จากถังแก๊ส',live:[],src:['doeb','ddpm'],tip:'ปิดวาล์วถัง เปิดประตูหน้าต่าง ห้ามเปิด/ปิดไฟหรือสูบบุหรี่ ออกจากพื้นที่ แล้วโทร 191/199 หรือสายด่วนผู้จำหน่ายแก๊ส',nolive:'ก๊าซรั่วเป็นเหตุเฉพาะจุด ไม่มีฟีดสดสาธารณะ — เน้นความปลอดภัยและเบอร์ฉุกเฉิน'},
+ {id:'disease',n:11,i:'🦠',t:'โรคระบาดและโรคติดต่อ',live:[],src:['ddc','tmd'],tip:'ล้างมือ สวมหน้ากากเมื่อป่วย ฉีดวัคซีนตามกำหนด ไข้ขึ้นสูง/หายใจลำบากให้พบแพทย์ สอบถามกรมควบคุมโรค 1422',nolive:'ยังไม่มีฟีดสถานการณ์โรครายพื้นที่แบบสดที่เรียกอัตโนมัติได้ — ตรวจประกาศล่าสุดที่กรมควบคุมโรค'}
+];
+const D={wx:null,marine:null,quake:null,fire:null};
+const WX=()=>D.wx[D.wx.length-1];
+const T={};
+function hzPoint(){return refPoint()}
+async function fWx(){const p=hzPoint(),la=[...DISTRICTS.map(d=>d.lat),p.lat].join(','),lo=[...DISTRICTS.map(d=>d.lon),p.lon].join(',');const j0=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,precipitation,wind_gusts_10m&hourly=precipitation,wind_gusts_10m,apparent_temperature&forecast_days=2&timezone=Asia%2FBangkok`);D.wx=Array.isArray(j0)?j0:[j0];T.wx=new Date()}
+async function fMarine(){const j=await jget('https://marine-api.open-meteo.com/v1/marine?latitude=13.40&longitude=100.60&hourly=wave_height,sea_level_height_msl&forecast_days=2&timezone=Asia%2FBangkok');D.marine=j;T.marine=new Date()}
+async function fQuake(){const j=await jget('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',15000);D.quake=j;T.quake=new Date()}
+async function fFire(){const p=hzPoint(),dd=1.0;const j=await jget(`https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=open&bbox=${(p.lon-dd).toFixed(2)},${(p.lat+dd).toFixed(2)},${(p.lon+dd).toFixed(2)},${(p.lat-dd).toFixed(2)}`,15000);D.fire=j;T.fire=new Date()}
+const F={wx:fWx,marine:fMarine,quake:fQuake,fire:fFire,air:async()=>{await airFetch(false);T.air=air.t}};
+const errs={};
+async function runKeys(keys){
+ await Promise.all([...new Set(keys)].map(async k=>{try{await F[k]();errs[k]=null}catch(e){errs[k]=String(e&&e.message||e)}}));
+ hzRender();if(window._hzRenderPage)_hzRenderPage();
+}
+function nextHours(h,hours){const out=[],now=Date.now();(h.time||[]).forEach((t,i)=>{const ms=Date.parse(t+'+07:00');if(ms>=now-3600e3&&ms<=now+hours*3600e3)out.push(i)});return out}
+function evalH(c){
+ const keys=c.live,none={na:true,text:c.nolive||'ไม่มีข้อมูลสดอัตโนมัติ',t:null};
+ if(!keys.length)return none;
+ for(const k of keys){if(k==='air')continue;if(!D[k]&&errs[k])return{lv:null,text:`ดึงข้อมูลไม่สำเร็จ (${esc(errs[k])}) — กด “อัปเดต” เพื่อลองใหม่`,t:T[k]||null,err:true};if(!D[k])return{lv:null,text:'กำลังโหลด…',t:null,loading:true}}
+ const p=hzPoint();
+ if(c.id==='flood'){
+  const h=WX().hourly,ix=nextHours(h,24),r=ix.map(i=>h.precipitation[i]||0),s=r.reduce((a,b)=>a+b,0),mx=Math.max(0,...r);
+  const dn=DISTRICTS[p.di],it=(typeof radarIntel!=='undefined'&&radarIntel&&radarIntel.districts||[]).find(x=>x.name===dn.name),p30=it&&it.p30!=null?it.p30:null;
+  const lv=(s>=90||mx>=30)?3:(s>=35||mx>=15)?2:(s>=10||mx>=7||(p30!=null&&p30>=60))?1:0;
+  return{lv,t:T.wx,text:`ฝนคาดการณ์ 24 ชม. ~${s.toFixed(0)} มม. (สูงสุด ${mx.toFixed(1)} มม./ชม.)${p30!=null?` • โอกาสฝนใน 30 นาที อ.${esc(dn.short)} ${p30}%`:''}<br><small>เป็นปริมาณฝนซึ่งเป็นปัจจัยน้ำท่วม ไม่ใช่ระดับน้ำจริงในคลอง/แม่น้ำ — ระดับน้ำดูที่ ThaiWater/เทศบาล</small>`};
+ }
+ if(c.id==='storm'){
+  const h=WX().hourly,ix=nextHours(h,24),g=Math.max(0,...ix.map(i=>h.wind_gusts_10m[i]||0)),cur=WX().current&&WX().current.wind_gusts_10m;
+  const lv=g>=89?3:g>=62?2:g>=40?1:0;
+  return{lv,t:T.wx,text:`กระโชกลมตอนนี้ ${cur!=null?cur.toFixed(0):'—'} กม./ชม. • สูงสุดใน 24 ชม. ${g.toFixed(0)} กม./ชม.<br><small>เกณฑ์ประมาณ: ≥40 เฝ้าระวัง, ≥62 เตือน, ≥89 อันตราย (ลมพายุ) — ประกาศพายุอย่างเป็นทางการดูที่ TMD</small>`};
+ }
+ if(c.id==='heat'){
+  const h=WX().hourly,ix=nextHours(h,24),a=Math.max(0,...ix.map(i=>h.apparent_temperature[i]||0)),cur=WX().current&&WX().current.apparent_temperature;
+  const lv=a>=51?3:a>=39?2:a>=35?1:0;
+  return{lv,t:T.wx,text:`อุณหภูมิที่รู้สึกได้ตอนนี้ ${cur!=null?cur.toFixed(0):'—'}°C • สูงสุดใน 24 ชม. ${a.toFixed(0)}°C<br><small>เกณฑ์ประมาณจากดัชนีความร้อน (≥35 เฝ้าระวัง, ≥39 เตือน, ≥51 อันตราย) — เกณฑ์ทางการของ TMD/กรมอนามัยอาจต่างกัน</small>`};
+ }
+ if(c.id==='fire'){
+  const ev=(D.fire&&D.fire.events||[]).map(e=>{const g=(e.geometry||[]).slice(-1)[0];if(!g||g.type!=='Point')return null;const d=km(p.lat,p.lon,g.coordinates[1],g.coordinates[0]);return{t:e.title,d}}).filter(Boolean).sort((a,b)=>a.d-b.d);
+  const near=ev[0];
+  let lv=!near?0:near.d<=50?2:near.d<=100?1:0;
+  const pm=dustVal();
+  return{lv,t:T.fire,text:near?`พบจุดไฟขนาดใหญ่ที่ติดตามโดย NASA ${ev.length} จุด ใกล้สุด ~${near.d.toFixed(0)} กม. (${esc(near.t)})`:'ไม่พบเหตุไฟป่า/ไฟขนาดใหญ่ในรัศมี ~100 กม. จาก NASA EONET',extra:`${pm!=null?`ฝุ่น PM2.5 บริเวณนี้ ${pm.toFixed(0)} µg/m³ • `:''}<small>${esc(c.nolive)}</small>`};
+ }
+ if(c.id==='dust'){
+  const pm=dustVal();if(pm==null)return{lv:null,text:'ยังไม่มีค่าฝุ่นของพื้นที่นี้',t:T.air||null};
+  const lv=pm>150?3:pm>75?2:pm>37.5?1:0;
+  const rp=hzPoint();let near=null;air.stations.forEach(s=>{if(!s.m.PM25||!Number.isFinite(s.ms)||Date.now()-s.ms>3*3600e3)return;const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
+  const pm10=near&&near.d<=25&&near.s.m.PM10?` • PM10 ${near.s.m.PM10.v.toFixed(0)}`:'';
+  const u=pm01Signal(rp.di,rp);
+  return{lv,t:T.air||air.t,text:`PM2.5 ${pm.toFixed(0)} µg/m³${pm10} ${near&&near.d<=25?`(สถานี ${esc(near.s.name)} ${near.d.toFixed(1)} กม.)`:'(ค่าโมเดล)'}${u?`<br>🔬 ฝุ่นจิ๋ว PM0.1: <b style="color:${PM01_LV[u.lv].c}">${PM01_LV[u.lv].t}</b> <small>(ค่าประมาณการจาก PM2.5${u.no2!=null?' + NO₂':''} — ยังไม่มีสถานีวัด PM0.1 จริง)</small>`:''}<br><small>${esc(c.nolive)}</small>`};
+ }
+ if(c.id==='quake'){
+  const f=(D.quake.features||[]).map(x=>{const g=x.geometry.coordinates,pr=x.properties;return{m:pr.mag,place:pr.place,ms:pr.time,d:km(p.lat,p.lon,g[1],g[0])}}).filter(x=>x.m!=null);
+  const r5=f.filter(x=>x.d<=500).sort((a,b)=>b.m-a.m),b=r5[0];
+  const lv=(b&&(b.m>=6||(b.m>=5&&b.d<=300)||(b.m>=4&&b.d<=100)))?(b.m>=6?3:2):(b&&b.m>=4.5&&b.d<=300)?1:0;
+  const g=[...f].sort((a,b)=>b.m-a.m)[0];
+  return{lv,t:T.quake,text:b?`รอบ 24 ชม. ในรัศมี 500 กม.: ${r5.length} เหตุ ใหญ่สุด M${b.m.toFixed(1)} ห่าง ~${b.d.toFixed(0)} กม. (${esc(b.place)}) เวลา ${hhmm(new Date(b.ms))} น.`:`ไม่พบแผ่นดินไหว M2.5+ ในรัศมี 500 กม. ภายใน 24 ชม.`,extra:`<small>ทั่วโลกใหญ่สุด 24 ชม.: ${g?`M${g.m.toFixed(1)} ${esc(g.place)}`:'—'} • ความเสียหายของอาคารไม่มีข้อมูลสด</small>`};
+ }
+ if(c.id==='surge'){
+  const h=D.marine.hourly,ix=nextHours(h,24),w=Math.max(0,...ix.map(i=>h.wave_height[i]||0)),sl=ix.map(i=>h.sea_level_height_msl[i]).filter(v=>v!=null),slmax=sl.length?Math.max(...sl):null;
+  const ts=(D.quake.features||[]).filter(x=>{const g=x.geometry.coordinates;return x.properties.mag>=6.5&&g[1]>=-12&&g[1]<=22&&g[0]>=90&&g[0]<=110});
+  let lv=w>=3?2:w>=2?1:0;if(ts.length)lv=Math.max(lv,2);
+  return{lv,t:T.marine,text:`คลื่นสูงสุดใน 24 ชม. ~${w.toFixed(1)} ม. (อ่าวไทยตอนบน)${slmax!=null?` • ระดับน้ำทะเลสูงสุดจากแบบจำลอง ${slmax>=0?'+':''}${slmax.toFixed(2)} ม. เทียบระดับน้ำทะเลปานกลาง`:''}${ts.length?`<br>⚠️ มีแผ่นดินไหว M6.5+ ในภูมิภาคอันดามัน/อ่าวไทยภายใน 24 ชม. — ตรวจประกาศสึนามิจาก ปภ./TMD ทันที`:'<br><small>ไม่พบแผ่นดินไหว M6.5+ ที่เสี่ยงสึนามิในภูมิภาค 24 ชม. • ตารางน้ำขึ้นน้ำลงทางการดูที่กรมอุทกศาสตร์</small>'}`};
+ }
+ return none;
+}
+function dustVal(){
+ const rp=hzPoint();let near=null;
+ air.stations.forEach(s=>{if(!s.m.PM25||!Number.isFinite(s.ms)||Date.now()-s.ms>3*3600e3)return;const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
+ if(near&&near.d<=25)return near.s.m.PM25.v;
+ const r=(typeof pmCache!=='undefined'&&pmCache||[])[rp.di];return r&&r.now!=null?r.now:null;
+}
+function hzRender(){
+ const g=$('hzGrid');if(!g)return;
+ const rp=hzPoint(),res=HZ.map(c=>({c,r:evalH(c)}));
+ const w=res.filter(x=>x.r.lv>=2).length,wt=res.filter(x=>x.r.lv===1).length,live=res.filter(x=>x.r.lv!=null).length;
+ const times=Object.values(T).filter(Boolean).map(d=>d.getTime());
+ $('hzSummary').innerHTML=`📍 จุดอ้างอิง: <b>${esc(rp.label)}</b>${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}<br>${live} หมวดมีข้อมูลสด • <b style="color:${w?'#c2410c':'#13693a'}">${w?`${w} หมวดต้องเตือน`:'ยังไม่มีหมวดที่ต้องเตือน'}</b>${wt?` • ${wt} หมวดเฝ้าระวัง`:''}<br><small>อัปเดตล่าสุด ${times.length?hhmm(new Date(Math.max(...times)))+' น.':'—'} • ข้อมูลนี้ช่วยประกอบการตัดสินใจ ไม่ใช่ประกาศทางการ — ยึดประกาศ ปภ./TMD เป็นหลัก</small>`;
+ g.innerHTML=res.map(({c,r})=>{
+  const cls=r.na||r.lv==null?'na':'lv'+r.lv;
+  const chip=r.na?'<span class="hz-chip">⚪ ไม่มีข้อมูลสดอัตโนมัติ</span>':r.lv==null?`<span class="hz-chip">${r.loading?'⏳ กำลังโหลด':'⚠️ ดึงไม่สำเร็จ'}</span>`:`<span class="hz-chip lv${r.lv}">${L_[r.lv]}</span>`;
+  const t=r.na?'ไม่มี (ตรวจที่แหล่งทางการ)':r.t?`ดึงข้อมูลเมื่อ ${hhmm(r.t)} น.`:'—';
+  const links=c.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[k][1].split('/')[2]}">${esc(S[k][0])}</a>`).join(' • ');
+  return `<div class="hz ${cls}" id="hz-${c.id}"><div class="hz-h"><span class="hz-n">${c.n}</span><span>${c.i}</span><b>${esc(c.t)}</b>${chip}</div>
+  <div class="hz-t">${r.text}${r.extra?'<br>'+r.extra:''}</div>
+  <div class="hz-m">🕒 ${t}<br>📚 ที่มา: ${links}</div>
+  <details data-hz="${c.id}"><summary>วิธีรับมือ / เบอร์ฉุกเฉิน</summary><div>${esc(c.tip)}<br>ฉุกเฉินทั่วไป: 191 ตำรวจ • 199 ดับเพลิง • 1669 การแพทย์ฉุกเฉิน • 1784 ปภ.<br><a href="${AREA_READY}" target="_blank" rel="noopener">📘 แผนเตรียมพร้อมฉบับเต็ม (Area Ready)</a></div></details>
+  <div class="hz-act"><button type="button" class="hz-b" data-open="${c.id}" style="background:#238ff3;box-shadow:0 3px 0 #1668b3">เปิดหน้า${esc(c.t.length>14?"ภัยนี้":c.t)} →</button>${c.live.length?`<button type="button" class="hz-b" data-upd="${c.id}">⟳ อัปเดตข้อมูล</button>`:`<a href="${S[c.src[0]][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[c.src[0]][1].split('/')[2]}">🔗 ตรวจจากแหล่งทางการ</a>`}</div></div>`}).join('');
+ g.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showPage('hz-'+b.dataset.open));
+ g.querySelectorAll('[data-upd]').forEach(b=>b.onclick=async()=>{const c=HZ.find(x=>x.id===b.dataset.upd);b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh',{hazard:c.id});await runKeys(c.live)});
+ g.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ga('hazard_open',{hazard:d.dataset.hz})}));
+ g.querySelectorAll('a[data-hz]').forEach(a=>a.addEventListener('click',()=>ga('source_click',{hazard:a.dataset.hz,host:a.dataset.host})));
+}
+let hzTimer=null;
+window.hazOpen=function(){
+ const stale=!T.wx||Date.now()-T.wx.getTime()>10*60*1000;
+ hzRender();
+ if(stale)runKeys(['wx','marine','quake','fire','air']);
+};
+if($('hzAll'))$('hzAll').onclick=async()=>{const b=$('hzAll');b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh_all',{});await runKeys(['wx','marine','quake','fire','air']);b.disabled=false;b.textContent='⟳ อัปเดตทั้งหมด'};
+setInterval(()=>{const pg=$('pageHazard');if(pg&&!pg.hidden&&!document.hidden)runKeys(['wx','marine','quake','fire','air'])},15*60*1000);
+document.addEventListener('userloc',()=>{const pg=$('pageHazard');if(pg&&!pg.hidden){runKeys(['wx','marine','quake','fire','air'])}else{T.wx=null}});
+
+/* ---------- 5) หน้าภัยแยกรายหมวด (แพทเทิร์นเดียวกับหน้าฝุ่น PM2.5) ---------- */
+const TAB={flood:['🌊','น้ำท่วม'],power:['🔌','ไฟดับ'],storm:['🌪️','พายุ/ลม'],fire:['🔥','ไฟไหม้'],dust:['🌫️','ฝุ่น/เคมี/กลิ่น'],nuke:['☢️','รังสี'],quake:['🏚️','แผ่นดินไหว'],heat:['🥵','ความร้อน'],surge:['🌀','น้ำทะเลหนุน'],gas:['🧯','ก๊าซรั่ว'],disease:['🦠','โรคระบาด']};
+window.hzIds=HZ.map(c=>c.id);
+const LVC=['#22b965','#f2c200','#ff8a3d','#e5384d'],LVFG=['#fff','#4a3a00','#fff','#fff'];
+const PUSHNOTE={flood:'Push ฝนของระบบ (ฝนกำลังจะตก) ช่วยเตือนปัจจัยน้ำท่วมได้ แต่ยังไม่มี Push ระดับน้ำ',dust:'ระบบมี Push ฝุ่น PM2.5 อัตโนมัติทุกชั่วโมงอยู่แล้ว'};
+let curHz=null,hzMap=null,hzTok=0;
+(function buildTabs(){
+ const nav=$('pageTabs');if(!nav)return;
+ const h=nav.querySelector('[data-page="hazard"]');if(h)h.textContent='🚨 ภาพรวมภัย';
+ HZ.forEach(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.page='hz-'+c.id;b.setAttribute('aria-selected','false');b.textContent=TAB[c.id][0]+' '+TAB[c.id][1];b.addEventListener('click',()=>showPage(b.dataset.page));nav.appendChild(b)});
+})();
+function wxM(w){
+ if(!w||!w.hourly)return null;
+ const ix=nextHours(w.hourly,24),h=w.hourly,r=ix.map(i=>h.precipitation[i]||0);
+ return{rain:r.reduce((a,b)=>a+b,0),r1:Math.max(0,...r),gust:Math.max(0,...ix.map(i=>h.wind_gusts_10m[i]||0)),app:Math.max(0,...ix.map(i=>h.apparent_temperature[i]||0))};
+}
+const lvFlood=m=>(m.rain>=90||m.r1>=30)?3:(m.rain>=35||m.r1>=15)?2:(m.rain>=10||m.r1>=7)?1:0;
+const lvStorm=m=>m.gust>=89?3:m.gust>=62?2:m.gust>=40?1:0;
+const lvHeat=m=>m.app>=51?3:m.app>=39?2:m.app>=35?1:0;
+function tile(name,val,unit,lv,bar,meta,extra){
+ const col=LVC[lv]||'#9aa7b0';
+ return `<div class="pm-item"><div class="pm-name">${name}</div><div class="pm-val" style="color:${col}">${val}<span>${unit||''}</span></div>${lv!=null?`<span class="pm-lvl" style="background:${col};color:${LVFG[lv]}">${L_[lv].slice(2)}</span>`:''}${bar!=null?`<div class="pm-bar"><div class="pm-fill" style="width:${Math.max(3,Math.min(100,bar))}%;background:${col}"></div></div>`:''}<div class="pm-meta"><span>${meta||''}</span></div>${extra?`<div class="pm-src">${extra}</div>`:''}</div>`;
+}
+/* คืน {pins:[{lat,lon,txt,lv}],tiles:html,zoom,extraLayers(map)} ตามชนิดภัย */
+function buildHz(c){
+ const p=hzPoint(),out={pins:[],tiles:'',zoom:10,center:[13.62,100.68],extra:null};
+ if(['flood','storm','heat'].includes(c.id)){
+  const arr=D.wx;if(!arr)return out;
+  DISTRICTS.forEach((d,i)=>{
+   const m=wxM(arr[i]);if(!m)return;
+   const lv=c.id==='flood'?lvFlood(m):c.id==='storm'?lvStorm(m):lvHeat(m);
+   const v=c.id==='flood'?m.rain:c.id==='storm'?m.gust:m.app,u=c.id==='flood'?'มม.':c.id==='storm'?'กม./ชม.':'°C';
+   const bar=c.id==='flood'?v/90*100:c.id==='storm'?v/89*100:v/51*100;
+   out.pins.push({lat:d.lat,lon:d.lon,txt:Math.round(v),lv,name:d.name,sub:`${v.toFixed(0)} ${u}`});
+   out.tiles+=tile(d.short,v.toFixed(0),u,lv,bar,c.id==='flood'?`สูงสุด ${m.r1.toFixed(1)} มม./ชม.`:c.id==='storm'?'กระโชกสูงสุด 24 ชม.':'ที่รู้สึกได้สูงสุด 24 ชม.');
+  });
+ }else if(c.id==='dust'){
+  (typeof pmCache!=='undefined'&&pmCache||[]).forEach((d,i)=>{if(d.now==null)return;const lv=d.now>150?3:d.now>75?2:d.now>37.5?1:0;out.pins.push({lat:DISTRICTS[i].lat,lon:DISTRICTS[i].lon,txt:Math.round(d.now),lv,name:d.name,sub:`PM2.5 ${d.now.toFixed(0)}`});out.tiles+=tile(d.short,d.now.toFixed(1),'µg/m³',lv,d.now/75*100,d.src==='measured'?'📍 วัดจริง Air4Thai':'🧪 ค่าแบบจำลอง')});
+ }else if(c.id==='fire'){
+  const ev=(D.fire&&D.fire.events||[]).map(e=>{const g=(e.geometry||[]).slice(-1)[0];return g&&g.type==='Point'?{t:e.title,lat:g.coordinates[1],lon:g.coordinates[0]}:null}).filter(Boolean);
+  DISTRICTS.forEach(d=>{const near=ev.map(e=>km(d.lat,d.lon,e.lat,e.lon)).sort((a,b)=>a-b)[0];const lv=near==null?0:near<=50?2:near<=100?1:0;out.tiles+=tile(d.short,near==null?'ไม่พบ':near.toFixed(0),near==null?'':'กม.',lv,null,near==null?'ไม่มีจุดไฟในรัศมี ~100 กม.':'จุดไฟใกล้สุด')});
+  out.pins=DISTRICTS.map(d=>({lat:d.lat,lon:d.lon,txt:'·',lv:0,name:d.name,sub:'ไม่พบจุดไฟ'}));
+  out.extra=m=>ev.forEach(e=>L.marker([e.lat,e.lon],{icon:L.divIcon({className:'',html:'<div class="pm-pin" style="background:#e5384d;color:#fff">🔥</div>',iconSize:[36,36],iconAnchor:[18,18]})}).addTo(m).bindPopup(esc(e.t)));
+  out.zoom=9;
+ }else if(c.id==='quake'){
+  const f=(D.quake&&D.quake.features||[]).map(x=>{const g=x.geometry.coordinates,pr=x.properties;return{m:pr.mag,place:pr.place,ms:pr.time,lat:g[1],lon:g[0],d:km(p.lat,p.lon,g[1],g[0])}}).filter(x=>x.m!=null&&x.d<=1500).sort((a,b)=>b.m-a.m);
+  f.slice(0,6).forEach(q=>{const lv=(q.m>=6||(q.m>=5&&q.d<=300)||(q.m>=4&&q.d<=100))?(q.m>=6?3:2):(q.m>=4.5&&q.d<=300)?1:0;out.tiles+=tile('M'+q.m.toFixed(1),q.d.toFixed(0),'กม.',lv,q.m/7*100,`${hhmm(new Date(q.ms))} น.`,esc(q.place))});
+  if(!f.length)out.tiles='<div class="province-note">ไม่พบแผ่นดินไหว M2.5+ ในรัศมี 1,500 กม. ภายใน 24 ชม.</div>';
+  out.pins=[];out.zoom=5;out.center=[p.lat,p.lon];
+  out.extra=m=>f.forEach(q=>L.circleMarker([q.lat,q.lon],{radius:4+q.m*2,color:'#e5384d',weight:1.5,fillColor:'#e5384d',fillOpacity:.35}).addTo(m).bindPopup(`M${q.m.toFixed(1)} ${esc(q.place)}<br>ห่าง ~${q.d.toFixed(0)} กม.`));
+ }else if(c.id==='surge'){
+  const h=D.marine&&D.marine.hourly;if(h){
+   const ix=nextHours(h,24),w=Math.max(0,...ix.map(i=>h.wave_height[i]||0)),sl=ix.map(i=>h.sea_level_height_msl[i]).filter(v=>v!=null);
+   const lvw=w>=3?2:w>=2?1:0;
+   out.tiles+=tile('คลื่นสูงสุด',w.toFixed(1),'ม.',lvw,w/3*100,'ใน 24 ชม. อ่าวไทยตอนบน');
+   if(sl.length){out.tiles+=tile('น้ำทะเลสูงสุด',(Math.max(...sl)>=0?'+':'')+Math.max(...sl).toFixed(2),'ม.',null,null,'เทียบระดับน้ำทะเลปานกลาง (แบบจำลอง)');out.tiles+=tile('น้ำทะเลต่ำสุด',Math.min(...sl).toFixed(2),'ม.',null,null,'ช่วงน้ำลง (แบบจำลอง)')}
+   out.pins.push({lat:13.40,lon:100.60,txt:w.toFixed(1),lv:lvw,name:'ปากอ่าวไทยตอนบน',sub:`คลื่น ${w.toFixed(1)} ม.`});
+  }
+  const ts=(D.quake&&D.quake.features||[]).filter(x=>{const g=x.geometry.coordinates;return x.properties.mag>=6.5&&g[1]>=-12&&g[1]<=22&&g[0]>=90&&g[0]<=110});
+  out.tiles+=tile('เสี่ยงสึนามิ',ts.length?'มี':'ไม่พบ','',ts.length?2:0,null,ts.length?'แผ่นดินไหว M6.5+ ในภูมิภาค 24 ชม.':'ไม่มี M6.5+ ในภูมิภาค 24 ชม.');
+  out.zoom=9;out.center=[13.45,100.65];
+ }else{
+  out.tiles=c.src.map(k=>`<a class="pm-item" style="text-decoration:none" href="${S[k][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[k][1].split('/')[2]}"><div class="pm-name">🔗 ${esc(S[k][0])}</div><div class="pm-meta"><span>เปิดเว็บทางการ</span></div></a>`).join('');
+ }
+ return out;
+}
+function renderHzPage(){
+ const c=HZ.find(x=>x.id===curHz),el=$('pageHz');if(!c||!el)return;
+ if(hzMap){try{hzMap.remove()}catch(e){}hzMap=null}
+ const tok=++hzTok;
+ const r=evalH(c),b=buildHz(c),rp=hzPoint(),live=c.live.length>0;
+ const chip=r.na?'<span class="hz-chip">⚪ ไม่มีข้อมูลสดอัตโนมัติ</span>':r.lv==null?`<span class="hz-chip">${r.loading?'⏳ กำลังโหลด':'⚠️ ดึงไม่สำเร็จ'}</span>`:`<span class="hz-chip lv${r.lv}">${L_[r.lv]}</span>`;
+ const times=c.live.map(k=>k==='air'?air.t:T[k]).filter(Boolean);
+ const tt=times.length?`ดึงข้อมูลเมื่อ ${hhmm(new Date(Math.max(...times.map(d=>d.getTime()))))} น.`:(live?'ยังไม่ได้ดึงข้อมูล':'ไม่มีข้อมูลสดอัตโนมัติ');
+ const links=c.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[k][1].split('/')[2]}">${esc(S[k][0])}</a>`).join(' • ');
+ el.innerHTML=`
+ ${live?`<div class="card pm-card"><div class="province-title">🗺️ แผนที่${esc(c.t)}</div><div class="province-note">วงกลมสีแสดงระดับรายอำเภอ แตะเพื่อดูรายละเอียด • 📍 คือตำแหน่งของคุณ</div><div id="hzMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div><div class="pm-legend">${L_.map((t,i)=>`<div><i style="background:${LVC[i]}"></i>${t.slice(2)}</div>`).join('')}</div></div>`:''}
+ <div class="card pm-card"><div class="province-title">${c.i} ${esc(c.t)} ${chip}</div>
+  <div class="province-note">📍 จุดอ้างอิง: ${esc(rp.label)}${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}</div>
+  <div class="pm-summary">${r.text}${r.extra?'<small>'+r.extra+'</small>':''}</div>
+  <div class="simple-grid">${b.tiles}</div>
+  <div class="pm-foot">🕒 ${tt}<br>📚 ที่มา: ${links}<br>ข้อมูลนี้ช่วยประกอบการตัดสินใจ ไม่ใช่ประกาศทางการ — ยึดประกาศ ปภ./TMD เป็นหลัก</div>
+  ${live?`<div class="pm-alert-cta"><button type="button" id="hzpUpd">⟳ อัปเดตข้อมูลหมวดนี้</button></div>`:''}
+ </div>
+ <div class="card pm-alert-card"><div class="province-title">🛟 วิธีรับมือและเบอร์ฉุกเฉิน</div>
+  <div class="pm-alert-state">${esc(c.tip)}</div>
+  <div class="pm-alert-hist">ฉุกเฉิน: 191 ตำรวจ • 199 ดับเพลิง • 1669 การแพทย์ฉุกเฉิน • 1784 ปภ.<br><a href="${AREA_READY}" target="_blank" rel="noopener">📘 แผนเตรียมพร้อมฉบับเต็ม (Area Ready)</a></div>
+  <div class="province-note" style="margin-top:8px">🔔 ${esc(PUSHNOTE[c.id]||'หมวดนี้ดูสถานะได้ในหน้านี้ — ระบบยังไม่ส่ง Push อัตโนมัติ (Push อัตโนมัติมีเฉพาะฝนและฝุ่น PM2.5)')}</div>
+  <div class="pm-alert-cta"><button type="button" id="hzpEnable">🔔 เปิดแจ้งเตือน (ฝน/ฝุ่น)</button> <button type="button" id="hzpAll" style="background:#238ff3;box-shadow:0 4px 0 #1668b3">🚨 ดูภาพรวมทุกภัย</button></div>
+ </div>`;
+ const u=$('hzpUpd');if(u)u.onclick=async()=>{u.disabled=true;u.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh',{hazard:c.id});await runKeys(c.live)};
+ $('hzpEnable').onclick=()=>{const n=$('notifyBtn');if(n)n.click()};
+ $('hzpAll').onclick=()=>showPage('hazard');
+ el.querySelectorAll('a[data-hz]').forEach(a=>a.addEventListener('click',()=>ga('source_click',{hazard:a.dataset.hz,host:a.dataset.host})));
+ if(live&&typeof loadLeaflet==='function'){
+  loadLeaflet().then(()=>{
+   const mel=$('hzMap');if(!mel||curHz!==c.id||tok!==hzTok)return;
+   mel.innerHTML='';
+   const m=L.map(mel,{scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5,tap:false}).setView(b.center,b.zoom);hzMap=m;
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+   b.pins.forEach(pn=>{
+    L.circle([pn.lat,pn.lon],{radius:4800,color:LVC[pn.lv],weight:1.5,fillColor:LVC[pn.lv],fillOpacity:.28}).addTo(m);
+    L.marker([pn.lat,pn.lon],{icon:L.divIcon({className:'',html:`<div class="pm-pin" style="background:${LVC[pn.lv]};color:${LVFG[pn.lv]}">${pn.txt}</div>`,iconSize:[36,36],iconAnchor:[18,18]})}).addTo(m).bindPopup(`<b>${esc(pn.name)}</b><br>${esc(pn.sub)}`);
+   });
+   if(b.extra)b.extra(m);
+   if(userLoc)L.marker([userLoc.lat,userLoc.lon],{icon:L.divIcon({className:'',html:'<div class="user-pin">📍</div>',iconSize:[28,28],iconAnchor:[14,26]}),zIndexOffset:1000}).addTo(m).bindPopup('ตำแหน่งของคุณ');
+   setTimeout(()=>{if(m===hzMap)try{m.invalidateSize()}catch(e){}},80);
+  }).catch(()=>{const mel=$('hzMap');if(mel)mel.innerHTML='<div class="pm-map-fail">โหลดแผนที่ไม่สำเร็จ</div>'});
+ }
+}
+window.hzPageOpen=function(id){
+ curHz=id;ga('hazard_page',{hazard:id});
+ renderHzPage();
+ const c=HZ.find(x=>x.id===id);
+ const stale=c.live.some(k=>{const t=k==='air'?air.t:T[k];return !t||Date.now()-t.getTime()>10*60*1000});
+ if(stale)runKeys(c.live);
+};
+document.addEventListener('userloc',()=>{const pg=$('pageHz');if(pg&&!pg.hidden&&curHz){const c=HZ.find(x=>x.id===curHz);if(c.live.length)runKeys(c.live);else renderHzPage()}});
+window._hzRenderPage=()=>{const pg=$('pageHz');if(pg&&!pg.hidden&&curHz)renderHzPage()};
+try{if(/^#hz-/.test(location.hash))showPage(pageFromHash(),false)}catch(e){}
+
+/* ---------- 3.5) เฝ้าฝุ่นจิ๋ว PM0.1 (v11.3) ----------
+   ยังไม่มีสถานีวัด PM0.1 แบบเรียลไทม์ในไทย จึงไม่แสดงตัวเลข PM0.1 สด
+   ระดับเฝ้าระวัง = ประมาณการจากตัวแทนที่วัดจริง: PM2.5 (ฝุ่นจากการเผาไหม้ขึ้นลงไปด้วยกัน)
+   + NO₂ (ตัวบ่งชี้ไอเสียจราจร ซึ่งเป็นแหล่งหลักของ PM0.1 ในกรุงเทพฯ ตามงานวิจัย)
+   ค่าอ้างอิงที่วัดจริง: Phairuang et al. 2022 (Atmosphere 13:1676) มจพ. กรุงเทพฯ พ.ค. 2559–เม.ย. 2560
+   และ Boongla et al. 2021 (Environ. Pollut. 272:115940) รังสิต ปทุมธานี */
+const PM01_LV=[
+ {t:'ต่ำ',c:'#22b965',i:'🙂',tip:'ทำกิจกรรมได้ตามปกติ'},
+ {t:'เฝ้าระวัง',c:'#d9a800',i:'😐',tip:'กลุ่มเสี่ยงเลี่ยงริมถนนใหญ่ช่วงรถติด'},
+ {t:'สูง',c:'#ff8a3d',i:'😷',tip:'สวม N95 เมื่ออยู่กลางแจ้ง ลดเวลาริมถนน'},
+ {t:'สูงมาก',c:'#e5384d',i:'🚨',tip:'ทุกคนควรสวม N95 อยู่ในอาคารที่ปิดและใช้เครื่องฟอกอากาศ'}
+];
+const PM01_REF={site:'มจพ. (มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ) บางซื่อ กรุงเทพฯ',lat:13.83,lon:100.51,
+ dry:{m:17.0,lo:11.8,hi:21.4},wet:{m:12.0,lo:7.5,hi:15.5},year:14.5,max:27.0,
+ rangsit:{dry:18.9,wet:13.5}};
+const NO2_TRAFFIC=40; /* ppb — ถือว่าไอเสียจราจรหนาแน่น */
+function pm01BKK(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',month:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return p}
+function pm01Dry(){const m=pm01BKK().month;return m>=11||m<=4}
+function pm01Rush(){const b=pm01BKK(),h=b.hour+b.minute/60;return(h>=6&&h<9.5)||(h>=16&&h<20)}
+function pm01Signal(i,pt){
+ const row=(typeof pmCache!=='undefined'&&pmCache||[])[i];
+ if(!row||row.now==null)return null;
+ const P=pt||DISTRICTS[i],now=Date.now();
+ let nb=null;(air.stations||[]).forEach(s=>{if(!s.m||!s.m.NO2||!Number.isFinite(s.ms)||now-s.ms>3*3600e3)return;const d=km(P.lat,P.lon,s.lat,s.lon);if(d<=15&&(!nb||d<nb.d))nb={s,d}});
+ const pm=(pt&&typeof dustVal==='function'&&dustVal()!=null)?dustVal():row.now;
+ let ps=null;(air.stations||[]).forEach(s=>{if(!s.m||!s.m.PM25||!Number.isFinite(s.ms)||now-s.ms>3*3600e3)return;const d=km(P.lat,P.lon,s.lat,s.lon);if(d<=(pt?25:15)&&(!ps||d<ps.d))ps={s,d}});
+ const pmSt=ps?{name:ps.s.name,km:ps.d,ms:ps.s.ms}:(row.station?{name:row.station.name,km:row.station.km,ms:Date.parse(row.station.time)}:null);
+ let lv=pm>75?3:pm>37.5?2:pm>25?1:0;
+ const no2=nb?nb.s.m.NO2.v:null,traffic=no2!=null&&no2>=NO2_TRAFFIC;
+ if(traffic)lv=Math.min(3,lv+1);
+ return{lv,pm,no2,traffic,no2St:nb?{name:nb.s.name,km:nb.d,ms:nb.s.ms}:null,pmSt,src:pmSt?'measured':row.src};
+}
+function renderPM01(){
+ const sig=$('pm01Sig'),grid=$('pm01Grid'),ref=$('pm01Ref'),foot=$('pm01Foot');if(!sig)return;
+ const dry=pm01Dry(),rush=pm01Rush(),rp=refPoint(),R=PM01_REF,season=dry?R.dry:R.wet;
+ const dKm=km(rp.lat,rp.lon,R.lat,R.lon);
+ const u=pm01Signal(rp.di,rp);
+ const fT=ms=>Number.isFinite(ms)?new Date(ms).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'})+' น.':'—';
+ const tb=$('pm01Time');
+ if(tb){
+  const lines=[`🕒 <b>ประเมินระดับล่าสุด:</b> ${fT(Date.now())}`];
+  lines.push(`📡 <b>ดึงข้อมูล Air4Thai ล่าสุด:</b> ${air.t?fT(air.t.getTime()):'ยังไม่ได้ดึง'}${air.src?` <small>(${esc(air.src)})</small>`:''}`);
+  if(u&&u.pmSt)lines.push(`😷 <b>PM2.5 ที่ใช้:</b> วัดเมื่อ ${fT(u.pmSt.ms)} • สถานี ${esc(String(u.pmSt.name).trim())} (${(+u.pmSt.km).toFixed(1)} กม.) • กรมควบคุมมลพิษ`);
+  else if(u)lines.push(`😷 <b>PM2.5 ที่ใช้:</b> ค่าแบบจำลอง CAMS (Open-Meteo) เพราะไม่มีสถานีวัดใกล้พอ`);
+  lines.push(`🚗 <b>NO₂ ที่ใช้:</b> ${u&&u.no2St?`วัดเมื่อ ${fT(u.no2St.ms)} • สถานี ${esc(String(u.no2St.name).trim())} (${u.no2St.km.toFixed(1)} กม.)`:'สถานีภายใน 15 กม. ไม่รายงาน NO₂ ตอนนี้ จึงประเมินจาก PM2.5 อย่างเดียว'}`);
+  lines.push(`📚 <b>ค่าอ้างอิง PM0.1:</b> งานวิจัยวัดจริง พ.ค. 2559–เม.ย. 2560 (มจพ.) และ ต.ค. 2562–ก.พ. 2563 (รังสิต) • ไม่ใช่ข้อมูลสด`);
+  tb.innerHTML=lines.join('<br>');
+ }
+ if(u){
+  const L=PM01_LV[u.lv];
+  sig.innerHTML=`<div class="dot" style="background:${L.c}">${L.i}</div><div><b>ระดับเฝ้าระวังฝุ่นจิ๋ว: <span style="color:${L.c}">${L.t}</span></b><small>📍 ${esc(rp.label)}<br>ประเมินจาก PM2.5 ${u.pm.toFixed(0)} µg/m³${u.no2!=null?` และ NO₂ ${u.no2.toFixed(0)} ppb (สถานี ${esc(u.no2St.name)} ${u.no2St.km.toFixed(1)} กม.)`:' (สถานีใกล้คุณไม่รายงาน NO₂ ตอนนี้)'}${u.traffic?' • ไอเสียจราจรหนาแน่น':''}${rush?' • ช่วงรถติด ฝุ่นจิ๋วริมถนนมักสูงขึ้น':''}<br>👉 ${esc(L.tip)}</small></div>`;
+ }else{
+  sig.innerHTML=`<div class="dot" style="background:#e9edf0">⏳</div><div><b>ยังประเมินไม่ได้</b><small>ยังไม่มีค่าฝุ่น PM2.5 ของพื้นที่นี้ กด “ดึงค่าล่าสุด” ด้านบน</small></div>`;
+ }
+ grid.innerHTML=DISTRICTS.map((D,i)=>{const x=pm01Signal(i);if(!x)return'';const L=PM01_LV[x.lv];
+  return `<div class="pm-item"><div class="pm-name">${esc(D.short||D.name)}</div><div class="pm-val" style="color:${L.c};font-size:22px">${L.i} ${L.t}</div><span class="pm-lvl" style="background:${L.c};color:${x.lv===1?'#3a2a00':'#fff'}">ประมาณการ</span><div class="pm-bar"><div class="pm-fill" style="width:${(x.lv+1)*25}%;background:${L.c}"></div></div><div class="pm-meta"><span>PM2.5 <b>${x.pm.toFixed(0)}</b></span><span>NO₂ <b>${x.no2!=null?x.no2.toFixed(0)+' ppb':'—'}</b></span></div><div class="pm-src">${x.src==='measured'?'📍 PM2.5 วัดจริง Air4Thai':'🧪 PM2.5 จากแบบจำลอง'}${x.traffic?' • 🚗 ไอเสียจราจรหนาแน่น':''}</div></div>`}).join('');
+ ref.innerHTML=`<table class="pm01-ref"><tr><th>ช่วง</th><th>PM0.1 เฉลี่ย (µg/m³)</th><th>ช่วงที่วัดได้</th></tr>
+  <tr class="${dry?'now':''}"><td>ฤดูแล้ง (พ.ย.–เม.ย.)${dry?' ← ตอนนี้':''}</td><td>${R.dry.m.toFixed(1)}</td><td>${R.dry.lo}–${R.dry.hi}</td></tr>
+  <tr class="${dry?'':'now'}"><td>ฤดูฝน (พ.ค.–ต.ค.)${dry?'':' ← ตอนนี้'}</td><td>${R.wet.m.toFixed(1)}</td><td>${R.wet.lo}–${R.wet.hi}</td></tr>
+  <tr><td>ทั้งปี</td><td>${R.year.toFixed(1)}</td><td>สูงสุดรายวัน ${R.max.toFixed(1)}</td></tr></table>
+  <div class="province-note" style="margin-top:6px">วัดที่ ${esc(R.site)} ห่างจุดอ้างอิงของคุณ ~${dKm.toFixed(0)} กม. • เก็บตัวอย่าง 24 ชม. ทุก 6 วัน พ.ค. 2559–เม.ย. 2560 (Phairuang และคณะ, 2565) • ที่รังสิต จ.ปทุมธานี วัดได้ ${R.rangsit.dry} (แล้ง ม.ค.–ก.พ. 2563) และ ${R.rangsit.wet} (ฝน ต.ค. 2562) µg/m³ (Boongla และคณะ, 2564)<br>ฤดูนี้คาดว่าฝุ่นจิ๋วในเมืองทั่วไปอยู่ราว <b>${season.lo}–${season.hi} µg/m³</b> (อิงค่างานวิจัย ไม่ใช่ค่าวันนี้)</div>`;
+ foot.innerHTML=`<div class="t">🧮 วิธีประมาณการระดับฝุ่นจิ๋ว</div>
+  <ol><li>เริ่มจาก PM2.5 ที่วัดจริงจากสถานีใกล้สุด (≤25 ต่ำ • 25.1–37.5 เฝ้าระวัง • 37.6–75 สูง • >75 สูงมาก) ใช้เกณฑ์เข้มกว่าหมวดฝุ่นทั่วไป 1 ขั้น เพราะยังไม่มีค่าปลอดภัยของ PM0.1</li>
+  <li>เพิ่ม 1 ระดับถ้า NO₂ จากสถานีภายใน 15 กม. ≥ ${NO2_TRAFFIC} ppb (ตัวบ่งชี้ไอเสียจราจร ซึ่งงานวิจัยในกรุงเทพฯ ระบุว่าเป็นแหล่งหลักของ PM0.1 ร่วมกับอุตสาหกรรมและการเผาชีวมวล [3])</li>
+  <li>ไม่แปลงเป็นตัวเลข µg/m³ เพราะยังไม่มีข้อมูลสัดส่วน PM0.1/PM2.5 ที่วัดพร้อมกันในพื้นที่ — ตัวเลข PM0.1 ที่แสดงมาจากงานวิจัยเท่านั้น [1][2]</li></ol>
+  <div class="t" style="margin-top:8px">📚 แหล่งอ้างอิง</div>
+  <ol>
+   <li>Phairuang W, Hongtieab S, Suwattiga P, Furuuchi M, Hata M. Atmospheric Ultrafine Particulate Matter (PM0.1)-Bound Carbon Composition in Bangkok, Thailand. <i>Atmosphere</i> 2022;13(10):1676. <a href="https://doi.org/10.3390/atmos13101676" target="_blank" rel="noopener">doi:10.3390/atmos13101676</a> — PM0.1 ที่ มจพ. ทั้งปี 14.5 แล้ง 17.0 ฝน 12.0 µg/m³</li>
+   <li>Boongla Y, Chanonmuang P, Hata M, Furuuchi M, Phairuang W. The characteristics of carbonaceous particles down to the nanoparticle range in Rangsit city in the Bangkok Metropolitan Region, Thailand. <i>Environmental Pollution</i> 2021;272:115940. <a href="https://doi.org/10.1016/j.envpol.2020.115940" target="_blank" rel="noopener">doi:10.1016/j.envpol.2020.115940</a> — รังสิต แล้ง 18.9 ฝน 13.5 µg/m³</li>
+   <li>Airborne Nanoparticles (PM0.1) in Southeast Asian Cities: A Review. <i>Sustainability</i> 2022;14(16):10074. <a href="https://doi.org/10.3390/su141610074" target="_blank" rel="noopener">doi:10.3390/su141610074</a> — สรุปว่ายังไม่มีเครือข่ายวัด PM0.1 ต่อเนื่องและยังไม่มีค่ามาตรฐานในเอเชีย</li>
+   <li>World Health Organization. WHO global air quality guidelines 2021 — good practice statement ฝุ่นละเอียดพิเศษ (สูง &gt;10,000 อนุภาค/ลบ.ซม. เฉลี่ย 24 ชม. หรือ &gt;20,000 เฉลี่ย 1 ชม.) <a href="https://www.who.int/news-room/q-a-detail/who-global-air-quality-guidelines" target="_blank" rel="noopener">who.int</a></li>
+   <li>กรมควบคุมมลพิษ. ระบบ Air4Thai — ค่า PM2.5 และ NO₂ รายชั่วโมงจากสถานีตรวจวัด (ข้อมูลสดที่ใช้ประเมิน) <a href="http://air4thai.com" target="_blank" rel="noopener">air4thai.com</a></li>
+   <li>Open-Meteo Air Quality API (แบบจำลอง CAMS ของ Copernicus) — ค่าสำรองเมื่อไม่มีสถานีวัดใกล้ <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">open-meteo.com</a></li>
+  </ol>`;
+}
+window.renderPM01=renderPM01;
+document.addEventListener('userloc',()=>{try{renderPM01()}catch(e){}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.pm01&&d.open)ga('pm01_info_open',{part:d.dataset.pm01})},true);
+
+/* ---------- 4) GA4: นับเมนู/การใช้งาน ---------- */
+const GA_IDS={refreshBtn:'refresh_radar',forecastBtn:'open_forecast',notifyBtn:'push_enable_click',pmAlertEnable:'push_enable_click',installBtn:'install_click',settingsBtn:'open_system',introSkip:'intro_skip',introGo:'intro_go',replayIntro:'intro_replay'};
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('button,a');if(!b)return;
+ if(b.id&&GA_IDS[b.id])ga(GA_IDS[b.id],{});
+ else if(b.classList&&b.classList.contains('purple')&&b.classList.contains('action'))ga('open_satellite',{});
+ else if(b.classList&&b.classList.contains('dbtn'))ga('select_district',{district:b.textContent.trim()});
+});
+window.trackTab=function(name){
+ ga('tab_open',{tab:name});
+ try{if(window.gtag)gtag('event','page_view',{page_title:'น้องมายด์ - '+name,page_path:'/'+name,page_location:location.origin+location.pathname+'#'+name})}catch(e){}
+};
+})();
+</script>
+</body></html>

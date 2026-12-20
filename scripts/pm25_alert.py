@@ -70,6 +70,13 @@ OBS_MAX_KM_IN = 12.0         # สถานีในสมุทรปราก�
 OBS_MAX_KM_OUT = 6.0         # สถานีนอกจังหวัด ใช้ได้เฉพาะที่อยู่ใกล้มาก
 OBS_NEARBY_KM = 25.0         # สถานีที่เก็บลงไฟล์ให้หน้าเว็บวาดบนแผนที่
 OBS_HIST_KEEP = 3
+# PM1.0 วัดจริงจากเซ็นเซอร์ AirGradient สาธารณะ (low-cost) — Air4Thai ไม่มี PM1.0
+AG_URL = "https://api.airgradient.com/public/api/v1/world/locations/measures/current"
+AG_CENTER = (13.60, 100.70)   # กลางจังหวัดสมุทรปราการ
+AG_RADIUS_KM = 40.0           # เก็บเซ็นเซอร์รอบจังหวัดไม่เกินระยะนี้
+AG_MAX_AGE_H = 2              # ค่าเก่ากว่านี้ไม่ใช้
+# มลพิษอื่นจาก Air4Thai ที่เก็บลงไฟล์สำรองให้หน้าเว็บ (ชื่อคีย์ Air4Thai -> ชื่อในไฟล์)
+EXTRA_KEYS = (("PM10", "pm10"), ("O3", "o3"), ("NO2", "no2"), ("CO", "co"), ("SO2", "so2"))
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -205,12 +212,25 @@ def parse_station(st):
     except Exception:  # noqa: BLE001
         return None
     area = str(st.get("areaTH") or "")
+    extra = {}
+    for key, name in EXTRA_KEYS:
+        try:
+            x = aq.get(key) or {}
+            v = float(x.get("value"))
+            if 0 <= v < 100000:
+                extra[name] = round(v, 2)
+                c = int(float(x.get("color_id") or 0))
+                if 1 <= c <= 5:
+                    extra[name + "_c"] = c
+        except Exception:  # noqa: BLE001
+            pass
     return {
         "id": str(st.get("stationID") or "").strip(),
         "name": str(st.get("nameTH") or st.get("nameEN") or "").strip(),
         "area": area.strip(),
         "in_province": "สมุทรปราการ" in area,
         "lat": lat, "lon": lon, "pm25": round(val, 1), "time": t,
+        "extra": extra,
     }
 
 
@@ -242,7 +262,46 @@ def pick_obs(stations, now):
 
 def obs_public(p):
     return {"id": p["id"], "name": p["name"], "area": p["area"], "lat": p["lat"], "lon": p["lon"],
-            "pm25": p["pm25"], "time": p["time"].isoformat(), "fresh": bool(p.get("fresh"))}
+            "pm25": p["pm25"], "time": p["time"].isoformat(), "fresh": bool(p.get("fresh")),
+            **(p.get("extra") or {})}
+
+
+def parse_pm1(arr, now):
+    """คัดเซ็นเซอร์ AirGradient รอบสมุทรปราการที่ออนไลน์ มีค่า PM1.0 และยังสด -> list ของ dict (ใกล้กลางจังหวัดก่อน)"""
+    out = []
+    for x in arr or []:
+        try:
+            if not isinstance(x, dict) or x.get("offline"):
+                continue
+            lat, lon, pm1 = float(x["latitude"]), float(x["longitude"]), float(x["pm01"])
+            if not (0 <= pm1 < 1000):
+                continue
+            km = km_between(AG_CENTER[0], AG_CENTER[1], lat, lon)
+            if km > AG_RADIUS_KM:
+                continue
+            t = datetime.fromisoformat(str(x["timestamp"]).replace("Z", "+00:00")).astimezone(BKK)
+            if not (timedelta(hours=-1) <= now - t <= timedelta(hours=AG_MAX_AGE_H)):
+                continue
+            def num(k):
+                try:
+                    v = float(x.get(k))
+                    return round(v, 1) if 0 <= v < 2000 else None
+                except Exception:  # noqa: BLE001
+                    return None
+            name = str(x.get("publicLocationName") or "").strip() or f"เซ็นเซอร์ AirGradient #{x.get('locationId', '')}"
+            out.append({"id": str(x.get("locationId") or ""), "name": name[:80], "lat": round(lat, 5), "lon": round(lon, 5),
+                        "pm1": round(pm1, 1), "pm25": num("pm02"), "pm10": num("pm10"), "time": t.isoformat(),
+                        "km_center": round(km, 1)})
+        except Exception:  # noqa: BLE001
+            continue
+    out.sort(key=lambda r: r["km_center"])
+    return out[:60]
+
+
+def fetch_pm1(now=None):
+    r = requests.get(AG_URL, headers=UA, timeout=45)
+    r.raise_for_status()
+    return parse_pm1(r.json(), (now or datetime.now(BKK)).astimezone(BKK))
 
 
 def summarize(payload, d, now):
@@ -356,7 +415,8 @@ def send_push(title, body, url, extra_data, key):
 
 
 # ----------------------------------------------------------------------------- main
-def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=False, data_dir=None, fetch_obs=fetch_air4thai):
+def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=False, data_dir=None, fetch_obs=fetch_air4thai,
+        fetch_pm1_fn=fetch_pm1):
     global STATE_FILE, STATUS_FILE, OBS_FILE
     if data_dir:
         STATE_FILE, STATUS_FILE = Path(data_dir) / "pm25_state.json", Path(data_dir) / "pm25_status.json"
@@ -387,6 +447,13 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
         model_err = f"{type(e).__name__}"
         print("model fetch failed:", type(e).__name__, str(e)[:160])
     picks, nearby, obs_err, obs_diag = [None] * len(DISTRICTS), [], None, {}
+    pm1_list, pm1_err = [], None
+    try:
+        pm1_list = fetch_pm1_fn(now) if fetch_pm1_fn else []
+    except Exception as e:  # noqa: BLE001 - PM1.0 เป็นข้อมูลเสริม ล้มเหลวได้โดยไม่กระทบการเตือน PM2.5
+        pm1_err = f"{type(e).__name__}: {str(e)[:160]}"
+        print("airgradient fetch failed:", pm1_err)
+    status["airgradient"] = {"ok": pm1_err is None, "count": len(pm1_list), **({"error": pm1_err} if pm1_err else {})}
     try:
         raw_obs = fetch_obs()
         obs_diag["stations_total"] = len(raw_obs)
@@ -397,6 +464,9 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
             "max_age_hours": OBS_MAX_AGE_H,
             "districts": [None if o is None else {**obs_public(o), "km": o["km"]} for o in picks],
             "stations": [obs_public(p) for p in nearby],
+            "pm1_source": "AirGradient public sensors (low-cost, ค่าวัดจริง PM1.0) รอบสมุทรปราการ",
+            "pm1_generated_at": now.isoformat(),
+            "pm1_sensors": pm1_list,
         })
     except Exception as e:  # noqa: BLE001
         obs_err = f"{type(e).__name__}"

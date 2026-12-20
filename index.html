@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#48b9f6">
+<meta name="theme-color" content="#6f8f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="น้องมายด์เฝ้าภัย สมุทรปราการ">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +14,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DT9E54XRZZ');</script>
 <script>/* show the intro clip only on the first visit (and never for reduced-motion users) */
 try{var _rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var _seen=false;try{_seen=!!localStorage.getItem('nongfon_intro_seen_v4')}catch(e){}if(!_rm&&!_seen)document.documentElement.classList.add('intro-on')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --blue:#238ff3;--blue2:#51bff8;--pink:#ff5f9e;--yellow:#ffc737;--green:#22b965;
@@ -644,7 +646,7 @@ html.intro-on #intro{display:block}
 .pm01-refs{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f1dfc9;font-size:11.8px;line-height:1.6;color:#5a3a1a}
 .pm01-refs ol{margin:6px 0 4px;padding-left:20px}.pm01-refs li{margin-bottom:4px}
 .pm01-refs .t{font-weight:1000;color:#7a4a18;font-size:13px}
-.credit{line-height:1.7;font-size:12px;color:#456b82}.credit b{color:#123c5b}
+.credit{line-height:1.7;font-size:12px;color:#6b6250}.credit b{color:#3d5220}
 
 /* ---- onboarding (หลังอนิเมชัน): ติดตั้ง • แจ้งเตือน • GPS ---- */
 .onb{position:absolute;z-index:8;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 66px);transform:translate(-50%,24px);width:min(92vw,460px);max-height:calc(100% - 170px);overflow:auto;padding:12px 13px 10px;border-radius:22px;background:rgba(8,22,40,.80);border:1px solid rgba(255,255,255,.2);border-top:5px solid #ff5f9e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
@@ -665,6 +667,152 @@ html.intro-on #intro{display:block}
 .onb-step select{grid-column:1/3;margin-top:5px;font-family:inherit;font-weight:800;font-size:12.5px;border-radius:10px;border:0;padding:7px 9px;background:#eaf8fe;color:#176686}
 .onb-note{display:block;margin-top:8px;font-size:11px;color:#b9d3e4;text-align:center}
 @media(max-height:620px){.onb-step small{display:none}.onb-h{display:none}.onb-step{padding:6px 9px;margin-top:5px}}
+
+
+/* ===== v12.0 ธีม "ชาเขียวมัทฉะ นมร้อน" — ปุ่มและกรอบนูนมีมิติ ===== */
+:root{
+ --matcha:#6f8f3a;--matcha2:#9dbb5e;--matcha3:#c9dca0;--matcha-dk:#4b6626;--matcha-ink:#3d5220;
+ --milk:#fffdf7;--milk2:#fbf6ea;--cream:#f3ead6;--latte:#c8a97f;--latte-dk:#a98a5f;
+ --ink:#3f3a28;--muted:#7b7460;--line:#e7dcc3;
+ --shadow:0 10px 22px rgba(75,102,38,.14),0 2px 0 rgba(255,255,255,.7) inset;
+}
+body{background:
+ radial-gradient(1200px 420px at 50% -120px,rgba(157,187,94,.28),transparent 70%),
+ linear-gradient(180deg,#eef3dc 0,#fbf7ec 38%,#f6efdf 100%);color:var(--ink);
+ font-family:"IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
+.headbar{background:linear-gradient(135deg,#8fae55 0%,#6f8f3a 55%,#5b7a2e 100%);border:1px solid #a7c46d;border-bottom:4px solid #4b6626;
+ box-shadow:0 12px 26px rgba(75,102,38,.28),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 24px rgba(40,60,15,.18);position:relative;overflow:hidden}
+.headbar:after{content:"";position:absolute;right:-30px;top:-40px;width:180px;height:180px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,253,247,.35),rgba(255,253,247,0) 70%);pointer-events:none}
+.headbar h1{text-shadow:0 2px 0 #3d5220}
+.headbar .sub{color:#f7f3e3;font-weight:800}
+.card,.gps-bar,.page-tabs{background:linear-gradient(180deg,var(--milk) 0%,var(--milk2) 100%);border:1px solid var(--line);border-bottom:3px solid #dccfae;
+ border-radius:22px;box-shadow:0 10px 22px rgba(75,102,38,.12),inset 0 1px 0 #fff}
+.pm-card{background:linear-gradient(180deg,#fffdf6,#f7f0df);border-color:#e6d9bb}
+.province-title{color:var(--matcha-ink)}
+.province-note{color:var(--muted)}
+.footer{color:#7a7058}
+/* ปุ่มนูนแบบเม็ดยานมร้อน */
+.page-tabs button,.tabs button,.soft,.dbtn,.air-chips button,.pm-switch button,.gps-bar button,.gps-bar select,#mapPicker .mp-act button,
+.g3-pols button,.g3-tool button,.g3-tbl button{font-family:inherit;color:#5b4a2e;
+ background:linear-gradient(180deg,#fffdf7 0%,#f1e7d0 100%);border:1px solid #dccaa4;border-bottom:3px solid #c4ab7c;
+ box-shadow:0 4px 10px rgba(110,84,40,.14),inset 0 1px 0 #fff;transition:transform .12s ease,box-shadow .12s ease,filter .12s}
+.page-tabs button:hover,.tabs button:hover,.dbtn:hover,.air-chips button:hover,.pm-switch button:hover,.gps-bar button:hover,.g3-pols button:hover,.g3-tool button:hover{transform:translateY(-1px);filter:brightness(1.03);box-shadow:0 7px 14px rgba(110,84,40,.18),inset 0 1px 0 #fff}
+.page-tabs button:active,.tabs button:active,.dbtn:active,.air-chips button:active,.pm-switch button:active,.gps-bar button:active,.g3-pols button:active,.g3-tool button:active,.action:active{transform:translateY(2px);border-bottom-width:1px;box-shadow:0 2px 4px rgba(110,84,40,.16),inset 0 2px 4px rgba(90,70,30,.12)}
+.page-tabs button.on,.page-tabs button[data-page="pm"].on,.page-tabs button[data-page="hazard"].on,.page-tabs button[data-page^="hz-"].on,
+.tabs button.blue,.dbtn.active,.air-chips button.on,.pm-switch button.on,.gps-bar #gpsBtn,.g3-pols button.on,.g3-tool button.on{
+ color:#fff;background:linear-gradient(180deg,#a8c46a 0%,#7c9c42 55%,#6a8a35 100%);border:1px solid #87a64c;border-bottom:3px solid #4b6626;
+ box-shadow:0 6px 14px rgba(75,102,38,.3),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 0 rgba(40,60,15,.35)}
+.gps-bar #gpsMap{color:#fff;background:linear-gradient(180deg,#d8b98c,#b8946a);border:1px solid #c7a679;border-bottom:3px solid #8f6e46}
+.gps-bar #gpsClear{color:#6b5a3e}
+.action{color:#fff!important;border:1px solid rgba(255,255,255,.35);border-bottom:4px solid rgba(0,0,0,.22);
+ box-shadow:0 8px 16px rgba(75,60,30,.2),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s,box-shadow .12s}
+.action:hover{transform:translateY(-2px);box-shadow:0 12px 20px rgba(75,60,30,.24),inset 0 1px 0 rgba(255,255,255,.45)}
+.action.blue{background:linear-gradient(180deg,#9dbb5e,#6f8f3a)}
+.action.pink{background:linear-gradient(180deg,#e0b98e,#b98d5e)}
+.action.yellow{background:linear-gradient(180deg,#e9cf86,#c9a548);color:#4a3a10!important}
+.action.greenbtn{background:linear-gradient(180deg,#86a85a,#587a30)}
+.action.purple{background:linear-gradient(180deg,#b9a07c,#8c7250)}
+.action.teal{background:linear-gradient(180deg,#8fb49a,#5f8a6c)}
+.pm-alert-cta button,.hz-head button,.hz button.hz-b,.onb-step button,.air-top .up{font-family:inherit;color:#fff;background:linear-gradient(180deg,#a8c46a,#6f8f3a);border:1px solid #87a64c;border-bottom:3px solid #4b6626;box-shadow:0 5px 12px rgba(75,102,38,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.pm-item{background:linear-gradient(180deg,#fffefa,#fbf5e8);border:1px solid #eadfc6;border-bottom:3px solid #e0d1ae;box-shadow:0 6px 14px rgba(110,84,40,.09),inset 0 1px 0 #fff}
+/* ===== แถบเลือกมลพิษ ===== */
+.g3-pols{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;margin:8px -2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.g3-pols button{flex:none;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:900;display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;gap:1px}
+.g3-pols button small{font-size:9.5px;font-weight:700;opacity:.8}
+.g3-pols button .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+/* ===== แผนที่ 3 มิติ GeoType3D ===== */
+.g3-wrap{position:relative;margin-top:6px;border-radius:20px;overflow:hidden;border:1px solid #d9cba8;border-bottom:4px solid #c9b58a;
+ box-shadow:0 14px 28px rgba(75,102,38,.18),inset 0 1px 0 #fff;background:#eef1e4}
+#g3map{width:100%;height:clamp(360px,58vh,560px)}
+.g3-tool{position:absolute;left:10px;top:10px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 70px)}
+.g3-tool button{border-radius:12px;padding:6px 10px;font-size:12px;font-weight:900}
+.g3-badge{position:absolute;left:10px;bottom:30px;z-index:3;background:rgba(255,253,247,.94);border:1px solid #dccaa4;border-bottom:3px solid #c4ab7c;border-radius:14px;
+ padding:6px 10px;font-size:11.5px;font-weight:800;color:#4b4128;box-shadow:0 6px 14px rgba(75,60,30,.15);max-width:calc(100% - 20px)}
+.g3-badge b{color:var(--matcha-dk)}
+.g3-lab{transform:translateY(-6px);pointer-events:auto;cursor:pointer;text-align:center;font-family:"IBM Plex Sans Thai",Tahoma,sans-serif}
+.g3-lab .v{display:inline-block;min-width:38px;padding:3px 8px;border-radius:12px;font-weight:1000;font-size:14px;line-height:1.1;color:#fff;
+ background:var(--c,#999);border:2px solid #fffdf7;border-bottom-width:3px;box-shadow:0 5px 12px rgba(0,0,0,.28)}
+.g3-lab .v.est{background:repeating-linear-gradient(135deg,var(--c,#999) 0 6px,rgba(255,255,255,.28) 6px 9px)}
+.g3-lab .n{display:block;margin-top:2px;font-size:10.5px;font-weight:900;color:#3d3420;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.g3-lab.sel .v{outline:3px solid #6f8f3a;outline-offset:1px}
+.g3-me{font-size:24px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.g3-pop{font:13px/1.45 "IBM Plex Sans Thai",Tahoma,sans-serif;color:#3f3a28;min-width:190px}
+.g3-pop b.h{font-size:14px;color:#3d5220}
+.g3-pop .tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:900;color:#fff}
+.maplibregl-popup-content{border-radius:14px!important;border:1px solid #dccaa4;box-shadow:0 10px 24px rgba(75,60,30,.22)!important;background:#fffdf7!important}
+.maplibregl-ctrl-group{border-radius:12px!important;box-shadow:0 4px 12px rgba(75,60,30,.2)!important}
+.g3-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.g3-legend div{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#5b4a2e;background:#fffdf7;border:1px solid #eadfc6;border-radius:99px;padding:3px 9px 3px 4px}
+.g3-legend i{width:14px;height:14px;border-radius:5px;display:inline-block;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.g3-key{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+.g3-fail{display:grid;place-items:center;height:100%;padding:20px;text-align:center;font-weight:800;color:#6b5a3e}
+/* ===== การ์ดผลต่อสุขภาพ ===== */
+.pol-card .pol-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pol-card .pol-ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;color:#fff;
+ background:linear-gradient(180deg,#a8c46a,#6f8f3a);border-bottom:3px solid #4b6626;box-shadow:0 6px 14px rgba(75,102,38,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.pol-card h3{margin:0;font-size:18px;color:var(--matcha-ink);line-height:1.25}
+.pol-card h3 small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.pol-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.pol-tags span{font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;border:1px solid}
+.pol-tags .m{background:#eaf4dc;color:#3d5220;border-color:#bcd394}
+.pol-tags .e{background:#fbf0dc;color:#7a5520;border-color:#e7c890}
+.pol-tags .o{background:#eef0f3;color:#4a5560;border-color:#cfd6de}
+.pol-now{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:11px;border-radius:16px;background:#fffefa;border:1px solid #eadfc6;border-bottom:3px solid #e0d1ae}
+.pol-now .big{min-width:86px;text-align:center;padding:8px 6px;border-radius:14px;color:#fff;font-weight:1000;font-size:26px;line-height:1;border-bottom:3px solid rgba(0,0,0,.2);box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.pol-now .big small{display:block;font-size:10px;font-weight:800;margin-top:3px;opacity:.95}
+.pol-now .txt{font-size:12.5px;line-height:1.5;color:#4b4128}
+.pol-now .txt b{color:#3d5220}
+.pol-time{margin-top:8px;font-size:11.5px;font-weight:800;color:#5b6a3a;background:#f1f6e6;border:1px dashed #c3d69c;border-radius:12px;padding:6px 10px}
+.g3-tbl{width:100%;border-collapse:separate;border-spacing:0 5px;margin-top:8px;font-size:12px}
+.g3-tbl th{text-align:left;font-size:10.5px;color:var(--muted);font-weight:800;padding:0 6px}
+.g3-tbl td{background:#fffefa;border-top:1px solid #eee3cb;border-bottom:2px solid #e6d8b8;padding:7px 6px;vertical-align:top}
+.g3-tbl td:first-child{border-left:1px solid #eee3cb;border-radius:12px 0 0 12px;font-weight:900;color:#3d3420}
+.g3-tbl td:last-child{border-right:1px solid #eee3cb;border-radius:0 12px 12px 0;color:#6b6250;font-size:11px}
+.g3-tbl tr.sel td{background:#f1f7e4}
+.g3-tbl .val{font-weight:1000;font-size:15px}
+.g3-tbl .lv{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:900;color:#fff;white-space:nowrap}
+.pol-std{margin-top:10px;display:grid;gap:4px}
+.pol-std div{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:11.5px;padding:4px 8px;border-radius:10px;background:#fffefa;border:1px solid #efe5cf}
+.pol-std i{width:14px;height:14px;border-radius:5px}
+.pol-std b{font-weight:900;color:#3f3a28}
+.pol-card details{margin-top:8px;background:#fffefa;border:1px solid #eadfc6;border-bottom:3px solid #e0d1ae;border-radius:14px;padding:0 12px}
+.pol-card details summary{cursor:pointer;font-weight:900;color:var(--matcha-ink);padding:10px 0;font-size:13.5px}
+.pol-card details ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.6;color:#4b4128}
+.pol-card details p{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:#4b4128}
+.pol-refs{margin-top:10px;font-size:11px;line-height:1.55;color:#6b6250}
+.pol-refs ol{margin:4px 0 0;padding-left:20px}
+.pol-refs a{color:#4b6626;word-break:break-word}
+sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
+@media(max-width:600px){#g3map{height:62vh;min-height:340px}.g3-tool button{padding:5px 8px;font-size:11px}.pol-now{grid-template-columns:1fr}.pol-now .big{justify-self:start}}
+/* ===== ป้ายทุกค่าในจุดเดียว ===== */
+.g3-lines,.g3-cards{position:absolute;left:0;top:0;right:0;pointer-events:none;z-index:2}
+.g3-lines{overflow:visible}
+.g3-card{position:absolute;left:0;top:0;pointer-events:auto;width:116px;background:linear-gradient(180deg,rgba(255,253,247,.97),rgba(248,241,226,.97));
+ border:1px solid #dccaa4;border-bottom:3px solid #c4ab7c;border-radius:13px;padding:4px 4px 5px;box-shadow:0 8px 18px rgba(75,60,30,.22),inset 0 1px 0 #fff;transition:transform .18s ease}
+.g3-card.sel{border-color:#87a64c;border-bottom-color:#4b6626;box-shadow:0 0 0 2px rgba(124,156,66,.55),0 8px 18px rgba(75,60,30,.22)}
+.g3-card .hd{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:1000;color:#3d3420;padding:1px 3px 3px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g3-card .hd i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px #fff}
+.g3-card .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.g3-card .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 1px 3px;min-height:27px;border-radius:7px;
+ background:var(--c);color:#fff;border:0;border-bottom:2px solid rgba(0,0,0,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);font-family:inherit;cursor:pointer;line-height:1.05}
+.g3-card .ch i{font-style:normal;font-size:8.5px;font-weight:800;opacity:.92}
+.g3-card .ch b{font-size:11px;font-weight:1000;white-space:nowrap}
+.g3-card .ch sup{font-size:8px}
+.g3-card .ch.on{outline:2px solid #3d5220;outline-offset:1px;transform:translateY(-1px)}
+.g3-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.g3-tools button{border-radius:12px;padding:6px 10px;font-size:12px;font-weight:900;font-family:inherit;color:#5b4a2e;background:linear-gradient(180deg,#fffdf7,#f1e7d0);border:1px solid #dccaa4;border-bottom:3px solid #c4ab7c;box-shadow:0 4px 10px rgba(110,84,40,.14),inset 0 1px 0 #fff;cursor:pointer}
+.g3-tools button.on{color:#fff;background:linear-gradient(180deg,#a8c46a,#6f8f3a);border-color:#87a64c;border-bottom-color:#4b6626}
+.g3-tools button:active{transform:translateY(2px);border-bottom-width:1px}
+.g3-wrap.full{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0}
+.g3-wrap.full #g3map{height:100vh;height:100dvh}
+.g3-pt{border-collapse:collapse;margin:5px 0;font-size:12px;width:100%}.g3-pt td{padding:2px 3px;border-bottom:1px dashed #eadfc6}
+@media(min-width:700px){.g3-card{width:138px}.g3-card .ch b{font-size:12.5px}.g3-card .ch i{font-size:9.5px}.g3-card .ch{min-height:32px}}
+
+.g3-badge{position:static;margin-top:8px;display:inline-block}
+.g3-exit{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:4;font-family:inherit;font-weight:900;font-size:13px;border-radius:12px;padding:8px 12px;color:#fff;background:linear-gradient(180deg,#a8c46a,#6f8f3a);border:1px solid #87a64c;border-bottom:3px solid #4b6626;cursor:pointer}
+.g3-wrap.full .g3-exit{display:block}
+
 </style>
 </head>
 <body>
@@ -754,13 +902,13 @@ html.intro-on #intro{display:block}
 <div class="app"><div class="shell">
 <section class="panel">
   <div class="headbar"><h1><img class="mascot-mini" src="character-girl-hd.png" alt="น้องมายด์"><span>น้องมายด์เฝ้าภัย สมุทรปราการ 💗</span></h1>
-    <div class="sub">วิเคราะห์ฝนและฝุ่น PM2.5 / ฝุ่นจิ๋ว PM0.1 • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
+    <div class="sub">วิเคราะห์ฝนและฝุ่น PM1.0 / PM2.5 / PM10 / PM0.1 • O₃ NO₂ CO SO₂ UV • แผนที่ 3 มิติ • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b><span class="app-version-slot">v10 Final Accuracy</span> • Clear View</b></div>
   </div>
 
   <nav class="page-tabs" id="pageTabs" role="tablist" aria-label="เลือกหน้าข้อมูล">
     <button type="button" role="tab" data-page="hazard" aria-selected="false">🚨 แจ้งภัย</button>
     <button type="button" role="tab" data-page="rain" class="on" aria-selected="true">🌧️ ข้อมูลฝน</button>
-    <button type="button" role="tab" data-page="pm" aria-selected="false">😷 ฝุ่น PM2.5 / PM0.1</button>
+    <button type="button" role="tab" data-page="pm" aria-selected="false">😷 ฝุ่นและมลพิษ</button>
   </nav>
   <div class="gps-bar" id="gpsBar">
     <div class="gps-row"><button type="button" id="gpsBtn">📍 ใช้ตำแหน่งของฉัน</button><button type="button" id="gpsMap">🗺️ เลือกบนแผนที่</button><select id="gpsManual" aria-label="เลือกอำเภอเอง"></select><button type="button" id="gpsClear">ล้าง</button></div>
@@ -908,7 +1056,18 @@ html.intro-on #intro{display:block}
   </div>
 
   <div id="pagePM" class="page" hidden>
-  <div class="card pm-card">
+  <div class="card pm-card" id="g3Card">
+    <div class="province-title" id="pmMapTitle3">🗺️ แผนที่ฝุ่นและมลพิษ 3 มิติ สมุทรปราการ</div>
+    <div class="province-note">แผนที่เดียวเห็นทุกค่า: ป้ายของแต่ละอำเภอแสดง PM1.0 PM2.5 PM10 PM0.1 O₃ NO₂ CO SO₂ และ UV พร้อมกัน (สีตามระดับผลต่อสุขภาพ) • ปุ่มด้านล่างเลือกชนิดที่ใช้ระบายสีและความสูงแท่ง 3 มิติ • แตะแท่งสถานีเพื่อดูค่าทุกชนิดที่วัดได้ ณ จุดนั้น</div>
+    <div class="g3-pols" id="g3Pols" role="toolbar" aria-label="เลือกชนิดฝุ่นและมลพิษ"></div>
+    <div class="g3-wrap" id="g3Wrap"><div id="g3map"><div class="g3-fail">กำลังโหลดแผนที่ 3 มิติ…</div></div><svg class="g3-lines" id="g3Lines" aria-hidden="true"></svg><div class="g3-cards" id="g3Cards"></div><button type="button" class="g3-exit" id="g3Exit">✕ ออกจากเต็มจอ</button></div>
+    <div class="g3-tools"><button type="button" id="g3D3" class="on">🧊 3 มิติ</button><button type="button" id="g3Sat">🛰️ ดาวเทียม</button><button type="button" id="g3Fit">🎯 มุมเริ่มต้น</button><button type="button" id="g3Orbit">🔄 หมุนรอบ</button><button type="button" id="g3Zin" aria-label="ซูมเข้า">➕</button><button type="button" id="g3Zout" aria-label="ซูมออก">➖</button><button type="button" id="g3Full">⛶ เต็มจอ</button></div>
+    <div class="g3-badge" id="g3Badge"></div>
+    <div class="g3-legend" id="g3Legend"></div>
+    <div class="g3-key" id="g3Key"></div>
+  </div>
+  <div class="card pm-card pol-card" id="polInfo"><div class="province-note">กำลังเตรียมข้อมูลผลต่อสุขภาพ…</div></div>
+  <div class="card pm-card" id="pmMapCardOld" hidden>
     <div class="province-title" id="pmMapTitle">🗺️ แผนที่ฝุ่น PM2.5 สมุทรปราการ</div>
     <div class="pm-switch" id="pmMapSwitch"><button type="button" data-k="PM25" class="on">PM2.5</button><button type="button" data-k="PM10">PM10</button></div>
     <div class="province-note">วงกลมสีแสดงระดับฝุ่นรายอำเภอ (สี่เหลี่ยมเล็ก = สถานีวัด) แตะที่วงกลมเพื่อดูรายละเอียด <span id="pmMapAsOf"></span></div>
@@ -990,7 +1149,7 @@ html.intro-on #intro{display:block}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 11.3.1</b> • ปรับปรุงล่าสุด 19 ธันวาคม 2569 เวลา 09:40 น. (19 DEC 2026) • เพิ่มเฝ้าฝุ่นจิ๋ว PM0.1 พร้อมแหล่งอ้างอิงและเวลาอัปเดต<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.0</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 11:40 น. (20 DEC 2026) • เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1523,7 +1682,7 @@ function showPage(name,updateHash){
  const nav=document.getElementById('pageTabs');
  nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.page===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');if(on)try{nav.scrollLeft=b.offsetLeft-nav.clientWidth/2+b.clientWidth/2}catch(e){}});
  if(updateHash!==false){try{history.replaceState(null,'','#'+name)}catch(e){}}
- if(name==='pm'){initPMMap();loadPMAlertStatus();gaEvent('view_pm_page');if(window.airOpen)airOpen()}
+ if(name==='pm'){if(window.g3Open)window.g3Open();else initPMMap();loadPMAlertStatus();gaEvent('view_pm_page');if(window.airOpen)airOpen()}
  if(name==='hazard'&&window.hazOpen)hazOpen();
  if(hzp&&window.hzPageOpen)hzPageOpen(name.slice(3));
  if(updateHash!==false&&window.trackTab)trackTab(name);
@@ -1593,6 +1752,7 @@ function fitPMMap(){
  try{pmMap.fitBounds(L.latLngBounds(DISTRICTS.map(d=>[d.lat,d.lon])).pad(.12),{maxZoom:12})}catch(e){}
 }
 function renderPMMap(){
+ try{if(window.g3Render)window.g3Render()}catch(e){}
  if(!pmMap||!pmLayer)return;
  pmLayer.clearLayers();
  const is10=pmMapKey==='PM10',lvf=is10?pmLevel10:pmLevel;
@@ -1979,7 +2139,7 @@ async function airFetch(manual){
  }catch(e){
   try{
    const j=await jget(`./data/air4thai.json?t=${Math.floor(Date.now()/60000)}`,10000);
-   air.stations=(j.stations||[]).filter(x=>typeof x.pm25==='number').map(x=>({id:x.id||x.name,name:String(x.name||'').trim(),area:String(x.area||'').trim(),lat:x.lat,lon:x.lon,ms:Date.parse(x.time),m:{PM25:{v:x.pm25,c:0},PM10:null,AQI:null,O3:null,NO2:null,CO:null,SO2:null}}));
+   air.stations=(j.stations||[]).filter(x=>typeof x.pm25==='number').map(x=>({id:x.id||x.name,name:String(x.name||'').trim(),area:String(x.area||'').trim(),lat:x.lat,lon:x.lon,ms:Date.parse(x.time),m:(()=>{const g=(k)=>typeof x[k]==='number'&&x[k]>=0?{v:x[k],c:+x[k+'_c']||0}:null;return{PM25:{v:x.pm25,c:0},PM10:g('pm10'),AQI:null,O3:g('o3'),NO2:g('no2'),CO:g('co'),SO2:g('so2')}})()}));
    air.src='ไฟล์สำรองที่ระบบอัตโนมัติดึงจาก Air4Thai ทุกชั่วโมง (ดึงตรงไม่ได้)';air.err=String(e&&e.message||e);ok=true;
   }catch(e2){air.err=String(e2&&e2.message||e2)}
  }
@@ -1993,6 +2153,7 @@ async function airFetch(manual){
  }catch(e){air.fc=null}
  airBusy=false;if(btn){btn.disabled=false;btn.textContent='⟳ ดึงค่าล่าสุด'}
  airRender();
+ try{if(manual&&window.g3Refresh)window.g3Refresh();else if(window.g3Render)window.g3Render()}catch(e){}
 }
 function airRender(){
  const root=$('airLive');if(!root)return;
@@ -2021,6 +2182,7 @@ function airRender(){
   return `<div class="air-row" style="${old?'opacity:.55':''}"><i style="background:${col}"></i><div class="nm">${esc(s.name)}<small>${esc(s.area)} • ${Number.isFinite(s.ms)?hhmm(new Date(s.ms))+' น.':'—'}${old?' (เก่ากว่า 3 ชม.)':''}</small></div><b>${airKey==='CO'||airKey==='AQI'?x.v:x.v.toFixed(airKey==='PM25'||airKey==='PM10'?0:1)}<small style="font-size:10px;font-weight:700"> ${unit}</small></b></div>`}).join(''):'<div class="province-note">ไม่มีสถานีที่รายงานค่านี้ในตอนนี้</div>';
  $('airMeta').innerHTML=`ดึงข้อมูลเมื่อ ${air.t?hhmm(air.t)+' น.':'—'} (แผนที่และรายอำเภอใช้ข้อมูลชุดเดียวกันนี้) • แหล่งที่มา: ${esc(air.src||'—')}${air.err&&air.stations.length?` <i>(${esc(air.err)})</i>`:''}<br>เทียบแหล่งอื่น: <a href="https://www.iqair.com/thailand/samut-prakan" target="_blank" rel="noopener">IQAir สมุทรปราการ</a> • <a href="http://air4thai.com" target="_blank" rel="noopener">Air4Thai</a> • <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo CAMS</a>`;
 }
+window.g3AfterAir=1;
 function airTick(){const c=$('airClock');if(c){const d=new Date();c.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}}
 setInterval(()=>{const pg=$('pagePM');if(pg&&!pg.hidden)airTick()},1000);
 setInterval(()=>{const pg=$('pagePM');if(pg&&!pg.hidden&&!document.hidden)airFetch(false)},15*60*1000);
@@ -2357,6 +2519,447 @@ window.renderPM01=renderPM01;
 document.addEventListener('userloc',()=>{try{renderPM01()}catch(e){}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.pm01&&d.open)ga('pm01_info_open',{part:d.dataset.pm01})},true);
 
+
+/* ---------- 3.7) มลพิษ 9 ชนิด + แผนที่ 3 มิติแบบ GeoType3D (v12.0) ----------
+   ค่าวัดจริง: Air4Thai (PM2.5 PM10 O3 NO2 CO SO2) • AirGradient (PM1.0 เซ็นเซอร์ low-cost)
+   ค่าประมาณ: PM1.0 อำเภอที่ไม่มีเซ็นเซอร์ใกล้ = PM2.5 × สัดส่วน PM1/PM2.5 ที่วัดได้จริงตอนนี้ • PM0.1 = ระดับเฝ้าระวัง (การ์ดด้านล่าง)
+   แบบจำลอง: Open-Meteo CAMS (O3 NO2 CO SO2 เมื่อไม่มีสถานีใกล้ และดัชนี UV)
+   ขอบเขตอำเภอ: OpenStreetMap admin_level 6 (ชุดเดียวกับ TTM_GeoType3D ในพอร์ทัล TTM) */
+const DPOLY_G3="D0:lj76,2wyw,-1,-n,e,-s,-2,-k,s,-16,13,c,-5,1g,l,s,h,b,8,-a,-3,-b,18,3,3,i,v,2,2,v,p,4,4,-9,r,5,3,-a,16,4,x,w,4,-6,n,c,j,-p,5,3,17,-14,-6,-b,g,-9,-3,-7,a,-3,-a,-t,q,-5,n,1l,1p,o,15,6,n,-1w,2a,1g,2q,22,1q,1e,8,m,26,-1c,1q,-o,2b,-9,23,3,1b,-8,y,-f,n,-v,a,-11,0,-16,-k,-1y,-x,-1j,-29,-2w,-j,-17,-9,-18,5,-1m,r,-1k,1h,-1g,2p,-1z,-r,-42,-j,-15,-11,-17,-14,-x,-1g,-t,-1y,-f,-7y,-17,-38,-g,-5l,-7,-7y,-y,-24,-3,-36,-f,-26,-k,-2r,fk,n,7x,-4,t,3,l,r,11,-1,c,f,m,2,n,c,h,3,z,e,r,-1,f,a,-9,a,2,j,-9,q,a,d,-4,g,b,9,-3,c,-j,6,1|D1:llll,2wd9,3,-7,i,3,a,l,-f,r,3,o,-8,e,-5,1k,-r,3,7,m,-e,a,8,t,-h,d,-4,j,f,10,1p,-g,7,-n,j,7,s,-4,e,k,g,-9,1,-j,d,-2,1d,45,24,-19,22,0,-3,e,8,1,3,8,3o,-o,q,2a,b,-1,5,a,2,m,-6,h,-v,-9,-m,2,-a,s,a,9,k,-5,15,m,h,i,j,3,0,1k,v,2l,e,m,m,g,c,r,d,c,5,18,-a,c,-a,x,s,1e,-o,l,-m,2,-l,1c,g,7,9,d,-8,g,b,9,2,12,9,2,9,-6,7,k,7,0,-4,h,i,-7,7,k,4,-2,n,21,1a,-3,6,x,-14,k,2,a,-g,1d,i,o,b,18,v,u,e,14,j,l,u,e,1,14,-k,1i,e,x,0,14,l,2r,59,-28,l5,-7e,-b,-q,-g,-c,-5,-1a,a,-1o,4,-a,2r,-o,-h,-1k,-s,-1v,-45,-3v,-41,-4z,-w,-q,-y,-18,-x,d,-f,-1,-15,-m,-1f,3,-m,-7,-6,-1j,3,-1o,g,-2,1c,-r,j,-1n,-c,-q,-l,-h,-8,-n,-r,-s,-17,-2b,-3w,2x,-8,-f,3,-1f,-x,-9,-n,-1j,-1a,-z,-b,-1p,-s,-24,-a,-1k,-p,-1e,l,-w,-p,-25,a,-1o,-1,-3c,-9,-17,-k,-o,-q,b,-4,-9,-z,c,-v,-1g,-2q,-9,-j,-1n,-9n,29,-5m,z,-3t,g,d,2h,j,17,8,z,f,d,-m,k,13,n,-n,7,-7,p,-14,-7,-3,f,-m,h,-s,0,-8,m,-13,5,-1,d,5,3,18,-k,-6,1g,p,-6,3,4|D2:lm06,2wrf,-1c,-s,-k,5,-a,-9,a,-s,m,-2,v,9,6,-h,-2,-m,-5,-a,-b,1,-q,-2a,-3o,o,-3,-8,-8,-1,3,-e,-22,0,-24,19,-1d,-45,-d,2,-1,j,-g,9,-e,-k,-s,4,-j,-7,-7,n,-4u,19,-7,u,6,0,1e,5y,k,q,7,t,-4,s,g,g,d,12,h,m,1a,-d,4,1e,p,l,2,x,7,d,-9,m,-c,5,-2,u,c,o,-1h,3,7,u,x,11,-1,e,10,m,-7,1,4,l,-v,1,0,5,c,0,e,1q,-13,9,a,o,v,2n,-f,1,-9,b,e,m,-a,3,a,z,c,e,l,-j,a,n,-c,9,x,1e,f,-6,7,4,n,y,-1a,j,g,h,h,-4,9,t,-c,1r,-11,-g,-28,-5,-2b,-m,-2g,d,k,1b,1k,2a,n,1e,1d,26,y,x,e,14,-h,o,k,1u,1h,-1,10,-b,a8,-3s,8h,-3h,-6,-n,0,-14,-e,-x,k,-1i,-1,-14,-u,-e,-j,-l,-e,-14,-v,-u,-b,-18,-i,-o,g,-1d,-2,-a,14,-k,-6,-x,-1a,3,-n,-21,-4,2,-7,-k,-i,7,4,-h,-7,0,-7,-k,-9,6,-9,-2,-2,-12,-b,-9,8,-g,-9,-d,-g,-7,l,-1c,m,-2,o,-l,-s,-1e,a,-x,a,-c,-4,-15,-q,-16,-m,-g,-e,-m,-v,-2l,0,-1k,-j,-3,-a,-c|D3:llkq,2wbu,-13,5,-1,d,5,3,18,-k,-6,1g,p,-6,3,4,3,-7,i,3,a,l,-f,r,3,o,-8,e,-5,1k,-r,3,7,m,-e,a,8,t,-h,d,-4,j,f,10,-35,t,-7,u,6,0,1e,5y,k,q,7,t,-4,s,g,g,d,12,h,m,1a,-d,4,1e,p,l,2,x,7,d,-9,m,-c,5,-2,u,c,o,-1h,3,7,u,x,11,-1,e,10,m,-7,1,4,l,-v,1,0,5,c,0,d,1t,-12,6,14,36,1,5,-f,1,-9,b,e,m,-a,3,a,z,c,e,l,-j,a,n,-c,9,x,1e,f,-6,7,4,n,y,-1a,j,g,h,h,-4,9,t,-c,1r,-11,-g,-28,-5,-2b,-m,-2g,d,k,1b,1k,2a,n,1e,1d,26,y,x,e,14,-h,o,k,1u,-12,-6,-1x,3,-f,-7,-16,-3,-m,c,-33,2,-e,-7,-h,6,-5g,1,-3,h,-3w,-1,0,-j,-1s,-1,o,-47,-d,-1,-d,-2v,-p,-1o,-9,-1r,-9,2,-8,-14,5,-5,-1j,-2y,-e,-23,-2u,l,-2p,v,-r,k,-2k,11,4,b,-1b,w,-c,2,-b,-e,-19,l,-f,-u,-w,-2t,-5,-1,1,-1y,-1g,g,-m,-1c,-2e,-2z,-1g,-2m,2j,-1c,2g,-11,43,-11,i,-n,1z,-4,-u,-2l,1e,-1l,5,-1o,p,-b,3,-13,-b,-f,-h,-1d,g,-13,p,-u,1e,o,13,-7,t,9,k,-c,2b,-4,z,-32,4,-o,-6,-w,7,-y,y,-1s,-4,-a,d,-z,-15,-1u,-t,-2v,-r,-4,-1,-t,-l,-8,-6,-q,1m,-e,-2,-e,f,2,0,-8,1u,b,i,-8,f,j,b,-9,d,3,1,5,p,-k,1f,-l,6,l,z,-a,2,8,p,b,g,-d,i,k,g,-i,1,-b,z,-z,1e,-5,7,-6,11,-6,3,t,m,e,d,-s,i,2,3,-d,t,a,1l,-7,v,-b,1,1x,k,c,1x,-9,9,f,-7,e|D4:lle4,2wab,-r,-d,-3,-t,-11,6,-7,6,-1e,5,-z,z,-1,b,-g,i,-i,-k,-g,d,-p,-b,-2,-8,-z,a,-6,-l,-1f,l,-p,k,-1,-5,-d,-3,-b,9,-f,-j,-i,8,-1u,-b,0,8,-f,-2,2,e,-1m,e,6,q,l,8,1,t,r,4,t,2v,15,1u,-d,z,4,a,-y,1s,-7,y,6,12,-h,1u,-m,1q,-2b,4,-k,c,-t,-9,-13,7,-1e,-o,-p,u,-g,11,h,1f,b,f,-2,p,-2,g,-o,a,-8,1v,-1b,1d,u,2l,-1z,4,-i,n,-43,11,-2g,11,-2j,1c,1g,2m,2e,2z,m,1c,-1e,-1,-c,-p,-d,7,-p,-17,-1e,g,5,g,-8,5,-34,14,7,f,-g,6,-g,-12,-l,9,-2,-5,-1j,l,1,5,-c,4,6,g,-o,7,-6,-b,-t,4,-6,-5,-8,5,3,n,-v,-6,-n,9,1,6,-x,a,b,-3m,-1p,-5m,-7,-4,-w,a,-c,n,-d,-9,-14,s,-l,6,-b,2,-8,-e,-15,10,-18,-z,-w,-17,-x,-1s,-v,-m,-n,1,-b,-o,26,-1c,1q,-o,2b,-9,23,3,1b,-8,y,-f,n,-v,a,-11,0,-16,-k,-1y,-x,-1j,-29,-2w,-o,-1q,-4,-13,5,-18,c,-w,z,-1c,77,-58,2u,-29,2j,-1p,1y,-u,5o,-14,7z,-26,i8,-2o,8p,-13,d,2h,j,17,8,z,f,d,-m,k,13,n,-n,7,-7,p,-14,-7,-3,f,-u,k,-i,-4,-5,5,-7,-b,-1x,9,-k,-c,-1,-1x,-v,b,-1l,7,-t,-a,-3,d,-i,-2,-8,r|D5:lk6a,2xf7,-1,a,-2x,15,-n,e,1t,2a,x,1w,-2,1b,-s,1h,-1n,1d,-3f,1f,-28,m,-1d,-8,-m,-h,-d,-x,b,-3e,-8,-23,-i,-1f,-x,-15,-16,-l,-1a,-5,-r,6,-15,j,-2b,1u,-o,-q,e,-7,2,-e,-5,-f,-b,-a,7,-j,-z,-i,-5,-2z,4,-9,8,-3,-q,-18,g,-h,-8,-1,2,-d,-6,-3,8,-b,-2,-7,-e,-8,2,-d,6,0,-3,-g,c,-2,-a,-y,9,-8,-1,-d,c,-f,-v,-1d,0,-9,-7,-5,m,-2r,-3,-9,8,-11,-5,-e,c,-5,7,-7,-4,-5,o,-j,7,-14,u,5,n,-1w,2a,1g,4e,3e,i,19,q,2,v,m,x,1s,w,17,18,z,15,-10,8,e,b,-2,l,-6,14,-s,d,9,c,-n,w,-a,7,4,1p,5m,-b,3m";
+const DPN_G3=['พระสมุทรเจดีย์','บางบ่อ','บางเสาธง','บางพลี','เมืองสมุทรปราการ','พระประแดง'];
+const AG_API='https://api.airgradient.com/public/api/v1/world/locations/measures/current';
+const AG_CENTER=[13.60,100.70],AG_RADIUS=40,PM1_NEAR=12,GAS_NEAR=25;
+const LV5=[{t:'ดีมาก',c:'#2fb7e8'},{t:'ดี',c:'#3cc47c'},{t:'ปานกลาง',c:'#e0a800',fg:'#3a2a00'},{t:'เริ่มมีผลกระทบ',c:'#ff8a3d'},{t:'มีผลกระทบต่อสุขภาพ',c:'#e5484d'}];
+const LVUV=[{t:'ต่ำ',c:'#4eb400'},{t:'ปานกลาง',c:'#d9b000',fg:'#3a2a00'},{t:'สูง',c:'#f88700'},{t:'สูงมาก',c:'#d8001d'},{t:'อันตรายมาก',c:'#8c6cff'}];
+const LV01=(typeof PM01_LV!=='undefined'?PM01_LV:[]).map(x=>({t:x.t,c:x.c}));
+/* คำแนะนำตามระดับ — ถอดความจากประกาศ คพ. เรื่องดัชนีคุณภาพอากาศของประเทศไทย พ.ศ. 2566 */
+const ADV5=[
+ {g:'ทำกิจกรรมกลางแจ้งได้ตามปกติ',r:'ทำกิจกรรมได้ตามปกติ'},
+ {g:'ทำกิจกรรมกลางแจ้งได้ตามปกติ',r:'สังเกตอาการผิดปกติ เช่น ไอบ่อย หายใจลำบาก แน่นหน้าอก ใจสั่น เวียนศีรษะ'},
+ {g:'ลดระยะเวลาทำกิจกรรมหรือออกกำลังกายกลางแจ้งที่ใช้แรงมาก',r:'ลดกิจกรรมกลางแจ้งที่ใช้แรงมาก ป้องกันตนเองเมื่อออกนอกอาคาร หากมีอาการให้ปรึกษาแพทย์'},
+ {g:'ป้องกันตนเองทุกครั้งที่ออกนอกอาคาร จำกัดกิจกรรมกลางแจ้งที่ใช้แรงมาก สังเกตอาการไอ หายใจลำบาก ระคายเคืองตา',r:'เลี่ยงกิจกรรมกลางแจ้งที่ใช้แรงมาก ปฏิบัติตามคำแนะนำแพทย์ หากมีอาการให้พบแพทย์ทันที'},
+ {g:'ทุกคนควรงดกิจกรรมกลางแจ้ง ถ้าจำเป็นต้องออกให้ป้องกันตนเองทุกครั้ง',r:'อยู่ในอาคารหรือพื้นที่ปลอดมลพิษ เตรียมยาและอุปกรณ์ที่จำเป็นให้พร้อม ปฏิบัติตามคำแนะนำแพทย์อย่างเคร่งครัด'}
+];
+/* ดัชนี UV — คำแนะนำของ WHO: 0–2 ไม่ต้องป้องกันพิเศษ, 3–7 ต้องป้องกัน, 8+ ป้องกันเพิ่ม */
+const ADVUV=[
+ {g:'ไม่ต้องป้องกันเป็นพิเศษ อยู่กลางแจ้งได้อย่างปลอดภัย',r:'ไม่ต้องป้องกันเป็นพิเศษ'},
+ {g:'ต้องป้องกัน: หาที่ร่มช่วงเที่ยง สวมเสื้อแขนยาว หมวกปีกกว้าง แว่นกันแดด และทาครีมกันแดด',r:'เด็กและผู้ที่ผิวไวต่อแดดควรป้องกันเป็นพิเศษ'},
+ {g:'ต้องป้องกัน: หาที่ร่มช่วงเที่ยง สวมเสื้อแขนยาว หมวกปีกกว้าง แว่นกันแดด และทาครีมกันแดด',r:'เด็ก ผู้ทำงานกลางแจ้ง และผู้ใช้ยาที่ทำให้ไวต่อแสง (สอบถามเภสัชกร) ควรเลี่ยงแดดจัด'},
+ {g:'ป้องกันเพิ่ม: เลี่ยงออกนอกอาคารช่วงเที่ยงวัน อยู่ในที่ร่ม และป้องกันครบทุกอย่าง',r:'เลี่ยงแดดช่วงเที่ยงวันโดยเด็ดขาด'},
+ {g:'ป้องกันเพิ่ม: เลี่ยงออกนอกอาคารช่วงเที่ยงวัน อยู่ในที่ร่ม และป้องกันครบทุกอย่าง',r:'เลี่ยงแดดช่วงเที่ยงวันโดยเด็ดขาด'}
+];
+const REF={
+ pcd:['ประกาศกรมควบคุมมลพิษ เรื่อง ดัชนีคุณภาพอากาศของประเทศไทย พ.ศ. 2566 (ราชกิจจานุเบกษา 3 ก.ค. 2566)','https://www.pcd.go.th/wp-content/uploads/2023/07/pcdnew-2023-07-05_08-52-06_006507.pdf'],
+ who:['WHO global air quality guidelines 2021 (ค่าแนะนำ PM2.5, PM10, O₃, NO₂, SO₂, CO)','https://www.who.int/news-room/q-a-detail/who-global-air-quality-guidelines'],
+ a4t:['Air4Thai — ค่าวัดจริงรายชั่วโมงจากสถานีตรวจวัดของกรมควบคุมมลพิษ','http://air4thai.pcd.go.th'],
+ ag:['AirGradient — เครือข่ายเซ็นเซอร์คุณภาพอากาศสาธารณะ (low-cost, วัด PM1.0/PM2.5/PM10)','https://www.airgradient.com'],
+ om:['Open-Meteo Air Quality API (แบบจำลอง CAMS ของ Copernicus) — O₃ NO₂ CO SO₂ และดัชนี UV','https://open-meteo.com/en/docs/air-quality-api'],
+ hu:['Hu Y, et al. Influence of PM1 exposure on total and cause-specific respiratory diseases: a systematic review and meta-analysis. Environ Sci Pollut Res. 2022;29:15117–26.','https://doi.org/10.1007/s11356-021-16536-0'],
+ guo:['Guo J, et al. Long-term exposure to particulate matter on cardiovascular and respiratory diseases in low- and middle-income countries: a systematic review and meta-analysis. Front Public Health. 2023;11:1134341.','https://doi.org/10.3389/fpubh.2023.1134341'],
+ rod:['Roddee S, et al. Using a Low-Cost Sensor to Estimate Fine Particulate Matter: A Case Study in Samutprakarn, Thailand. Atmosphere. 2024;15(3):336.','https://doi.org/10.3390/atmos15030336'],
+ epm:['US EPA — Health and Environmental Effects of Particulate Matter (PM)','https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm'],
+ eo3:['US EPA — Health Effects of Ozone Pollution','https://epa.gov/ozone-pollution/health-effects-ozone-pollution'],
+ eno2:['US EPA — Basic Information about NO₂','https://epa.gov/no2-pollution/basic-information-about-no2'],
+ eco:['US EPA — Basic Information about Carbon Monoxide (CO) Outdoor Air Pollution','https://epa.gov/co-pollution/basic-information-about-carbon-monoxide-co-outdoor-air-pollution'],
+ eso2:['US EPA — Sulfur Dioxide Basics','https://www.epa.gov/SO2-pollution/sulfur-dioxide-basics'],
+ wuv:['WHO — Ultraviolet radiation (fact sheet)','https://who.int/news-room/fact-sheets/detail/ultraviolet-radiation'],
+ wuvi:['WHO — Radiation: The ultraviolet (UV) index','https://www.who.int/news-room/q-a-detail/radiation-the-ultraviolet-(uv)-index'],
+ phai:['Phairuang W, et al. Atmosphere 2022;13(10):1676 — PM0.1 ที่ มจพ. กรุงเทพฯ','https://doi.org/10.3390/atmos13101676'],
+ osm:['ขอบเขตอำเภอ: © OpenStreetMap contributors (admin_level 6) • แผนที่พื้นหลัง OpenFreeMap/OpenStreetMap','https://www.openstreetmap.org/copyright']
+};
+const POL={
+ PM1:{lab:'PM1.0',ic:'🌫️',full:'ฝุ่นละเอียดพิเศษ PM1.0',sub:'อนุภาคเล็กไม่เกิน 1 ไมครอน',unit:'µg/m³',bp:[15,25,37.5,75],lv:LV5,adv:ADV5,dec:0,mask:true,
+  std:'ไทยและ WHO ยังไม่มีค่ามาตรฐาน PM1.0 — แอปใช้ช่วงสีเดียวกับ PM2.5 ตามดัชนีคุณภาพอากาศ คพ. 2566 เพื่อเตือนเบื้องต้น (PM1.0 เป็นส่วนหนึ่งของ PM2.5)',
+  what:['ฝุ่นที่มีขนาดไม่เกิน 1 ไมครอน เป็นส่วนที่เล็กที่สุดของ PM2.5 งานวิจัยในจีนพบว่า PM1 คิดเป็นราว 77–86% ของ PM2.5','มาจากการเผาไหม้เป็นหลัก เช่น ไอเสียรถยนต์ (โดยเฉพาะดีเซล) โรงงาน การเผาชีวมวล และฝุ่นทุติยภูมิที่เกิดจากก๊าซในอากาศทำปฏิกิริยากัน','สถานีของกรมควบคุมมลพิษยังไม่วัด PM1.0 ค่าวัดจริงในแอปนี้มาจากเซ็นเซอร์ราคาประหยัด (low-cost) ของ AirGradient ที่ประชาชน/หน่วยงานติดตั้งไว้'],
+  health:['อนุภาคเล็กมากจึงเข้าลึกถึงถุงลมปอดได้ดีกว่าฝุ่นขนาดใหญ่','การทบทวนวรรณกรรมอย่างเป็นระบบ: PM1 ทุก 10 µg/m³ ที่เพิ่มขึ้น สัมพันธ์กับปอดอักเสบเพิ่มขึ้น 7% (OR 1.07) และการสัมผัสระยะยาวสัมพันธ์กับโรคหืดเพิ่มขึ้น 47% (OR 1.47)','ในประเทศรายได้ต่ำถึงปานกลาง การสัมผัส PM1 ระยะยาวสัมพันธ์กับการเสียชีวิตจากโรคหัวใจและหลอดเลือดเพิ่มขึ้น 6% ต่อ 10 µg/m³ (งานวิจัยยังมีน้อย)'],
+  hr:['hu','hu','guo'],
+  risk:'เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหืด ปอดอุดกั้นเรื้อรัง (COPD) และโรคหัวใจ',
+  prot:['สวมหน้ากาก N95/KN95 ให้แนบหน้า (หน้ากากผ้าและหน้ากากอนามัยกรองฝุ่นเล็กได้น้อย)','เลี่ยงริมถนนใหญ่ช่วงรถติด ปิดหน้าต่างช่วงฝุ่นสูง ใช้เครื่องฟอกอากาศ HEPA'],
+  refs:['ag','hu','guo','rod','pcd']},
+ PM25:{lab:'PM2.5',ic:'😷',full:'ฝุ่นละอองขนาดเล็ก PM2.5',sub:'อนุภาคเล็กไม่เกิน 2.5 ไมครอน',unit:'µg/m³',bp:[15,25,37.5,75],lv:LV5,adv:ADV5,dec:1,mask:true,
+  std:'ค่ามาตรฐานไทย (เฉลี่ย 24 ชม.) 37.5 µg/m³ = AQI 100 • WHO แนะนำไม่เกิน 15 µg/m³ (24 ชม.) และ 5 µg/m³ (เฉลี่ยรายปี)',
+  what:['ฝุ่นขนาดไม่เกิน 2.5 ไมครอน เล็กกว่าเส้นผมราว 25–30 เท่า','มาจากไอเสียยานพาหนะ การเผาไหม้ในอุตสาหกรรม การเผาในที่โล่ง และฝุ่นทุติยภูมิจากก๊าซ'],
+  health:['เข้าสู่ปอดส่วนลึกและบางส่วนเข้ากระแสเลือดได้','สัมพันธ์กับการเสียชีวิตก่อนวัยในผู้ป่วยโรคหัวใจหรือปอด หัวใจวายที่ไม่ถึงตาย หัวใจเต้นผิดจังหวะ หืดกำเริบ สมรรถภาพปอดลดลง และอาการทางเดินหายใจ เช่น ไอ หายใจลำบาก'],
+  hr:['epm','epm'],
+  risk:'ผู้ป่วยโรคหัวใจหรือปอด เด็ก ผู้สูงอายุ และหญิงตั้งครรภ์',
+  prot:['สวมหน้ากาก N95/KN95 เมื่ออยู่กลางแจ้งช่วงฝุ่นสูง','ปิดหน้าต่าง ใช้เครื่องฟอกอากาศ HEPA และติดตามค่าฝุ่นก่อนออกนอกบ้าน'],
+  refs:['a4t','pcd','who','epm','om']},
+ PM10:{lab:'PM10',ic:'💨',full:'ฝุ่นละออง PM10',sub:'อนุภาคเล็กไม่เกิน 10 ไมครอน',unit:'µg/m³',bp:[50,80,120,180],lv:LV5,adv:ADV5,dec:0,mask:true,
+  std:'ค่ามาตรฐานไทย (เฉลี่ย 24 ชม.) 120 µg/m³ = AQI 100 • WHO แนะนำไม่เกิน 45 µg/m³ (24 ชม.) และ 15 µg/m³ (เฉลี่ยรายปี)',
+  what:['ฝุ่นขนาดไม่เกิน 10 ไมครอน (รวม PM2.5 อยู่ในนั้นด้วย)','มาจากฝุ่นถนน การก่อสร้าง อุตสาหกรรม การเผา และฝุ่นดิน'],
+  health:['เข้าสู่ทางเดินหายใจและปอดได้ ทำให้ระคายเคือง ไอ หืดกำเริบ และกระทบผู้ป่วยโรคหัวใจและปอด'],
+  hr:['epm'],
+  risk:'ผู้ป่วยโรคหืด ปอด หัวใจ เด็ก และผู้สูงอายุ',
+  prot:['สวมหน้ากากเมื่ออยู่ใกล้แหล่งฝุ่น เช่น ไซต์ก่อสร้าง ถนนฝุ่นมาก','ปิดหน้าต่างช่วงฝุ่นสูง'],
+  refs:['a4t','pcd','who','epm']},
+ PM01:{lab:'PM0.1',ic:'🔬',full:'ฝุ่นจิ๋ว PM0.1 (ระดับเฝ้าระวัง)',sub:'ประมาณการ — ไทยยังไม่มีสถานีวัด PM0.1 แบบเรียลไทม์',unit:'',bp:null,lv:LV01,adv:null,dec:0,mask:true,
+  std:'ยังไม่มีค่ามาตรฐานแบบน้ำหนัก (µg/m³) • WHO แนะนำให้วัดเป็นจำนวนอนุภาค ถือว่าสูงเมื่อเกิน 10,000 อนุภาค/ลบ.ซม. (24 ชม.)',
+  what:['แผนที่แสดง "ระดับเฝ้าระวังฝุ่นจิ๋ว" ที่ประเมินจาก PM2.5 (และ NO₂ เมื่อสถานีรายงาน) ไม่ใช่ค่าวัด PM0.1','รายละเอียด วิธีประเมิน และค่าที่วัดจริงจากงานวิจัย ดูได้ที่การ์ด "เฝ้าฝุ่นจิ๋ว PM0.1" ด้านล่าง'],
+  health:['เข้าลึกถึงถุงลมปอดและผ่านเข้ากระแสเลือดได้ งานวิจัยเชื่อมโยงกับโรคหัวใจ หลอดเลือด และปอด (หลักฐานยังอยู่ระหว่างการศึกษา)'],
+  hr:['phai'],
+  risk:'เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหัวใจ ปอด และหอบหืด',
+  prot:['สวม N95/KN95 ให้แนบหน้า เลี่ยงริมถนนใหญ่ช่วงรถติด','ในบ้านใช้เครื่องฟอกอากาศ HEPA และเปิดเครื่องดูดควันขณะทำอาหาร'],
+  refs:['phai','who']},
+ O3:{lab:'O₃',ic:'☀️',full:'ก๊าซโอโซน (O₃) ระดับพื้นดิน',sub:'เกิดจากแสงแดด + ไอเสีย',unit:'ppb',bp:[35,50,70,120],lv:LV5,adv:ADV5,dec:0,mask:false,
+  std:'ค่ามาตรฐานไทย (เฉลี่ย 8 ชม.) 70 ppb = AQI 100 • WHO แนะนำไม่เกิน 100 µg/m³ (ราว 51 ppb, เฉลี่ย 8 ชม.)',
+  what:['ไม่ได้ปล่อยออกมาโดยตรง แต่เกิดจากไนโตรเจนออกไซด์ (NOx) และสารอินทรีย์ระเหยง่าย (VOCs) จากรถยนต์และโรงงานทำปฏิกิริยากับแสงแดด','มักสูงช่วงบ่ายที่แดดจัดและลมสงบ และลอยไปไกลจากแหล่งกำเนิดได้'],
+  health:['ทำให้ไอ ระคายคอ เจ็บหรือแน่นหน้าอกเมื่อหายใจลึก','ทำให้หืดกำเริบ ปอดทำงานลดลง และทางเดินหายใจอักเสบ'],
+  hr:['eo3','eo3'],
+  risk:'ผู้ป่วยโรคหืดและโรคปอด เด็ก ผู้สูงอายุ และผู้ที่ทำงานหรือออกกำลังกายกลางแจ้ง',
+  prot:['ย้ายกิจกรรมกลางแจ้งไปช่วงเช้าแทนช่วงบ่ายที่แดดจัด','หน้ากาก N95 กรองฝุ่นได้แต่กรองก๊าซโอโซนไม่ได้ การลดเวลาอยู่กลางแจ้งจึงสำคัญกว่า'],
+  refs:['a4t','pcd','who','eo3','om']},
+ NO2:{lab:'NO₂',ic:'🚗',full:'ก๊าซไนโตรเจนไดออกไซด์ (NO₂)',sub:'ตัวบ่งชี้ไอเสียจราจร',unit:'ppb',bp:[60,106,170,340],lv:LV5,adv:ADV5,dec:0,mask:false,
+  std:'ค่ามาตรฐานไทย (เฉลี่ย 1 ชม.) 170 ppb = AQI 100 • WHO แนะนำไม่เกิน 25 µg/m³ (ราว 13 ppb, เฉลี่ย 24 ชม.)',
+  what:['มาจากการเผาไหม้เชื้อเพลิง โดยเฉพาะไอเสียรถยนต์ รถบรรทุก โรงไฟฟ้า และโรงงาน','สูงริมถนนที่การจราจรหนาแน่น และเป็นสารตั้งต้นของโอโซนและฝุ่นทุติยภูมิ'],
+  health:['ระคายเคืองทางเดินหายใจ ทำให้หืดกำเริบ ไอ หายใจมีเสียงหวีด','การสัมผัสระยะยาวอาจทำให้เกิดโรคหืดและเพิ่มความเสี่ยงติดเชื้อทางเดินหายใจ'],
+  hr:['eno2','eno2'],
+  risk:'ผู้ป่วยโรคหืด เด็ก ผู้สูงอายุ และผู้ที่อยู่หรือทำงานริมถนนใหญ่',
+  prot:['เลี่ยงเดิน วิ่ง หรือปั่นจักรยานริมถนนช่วงรถติด','ปิดหน้าต่างด้านถนนช่วงจราจรหนาแน่น'],
+  refs:['a4t','pcd','who','eno2','om']},
+ CO:{lab:'CO',ic:'🔥',full:'ก๊าซคาร์บอนมอนอกไซด์ (CO)',sub:'ก๊าซไม่มีสี ไม่มีกลิ่น',unit:'ppm',bp:[4.4,6.4,9,30],lv:LV5,adv:ADV5,dec:2,mask:false,
+  std:'ค่ามาตรฐานไทย (เฉลี่ย 8 ชม.) 9 ppm = AQI 100 • WHO แนะนำไม่เกิน 4 มก./ลบ.ม. (ราว 3.5 ppm, เฉลี่ย 24 ชม.)',
+  what:['เกิดจากการเผาไหม้ที่ไม่สมบูรณ์ เช่น ไอเสียรถยนต์ เครื่องยนต์ และการเผาชีวมวล','ในอากาศภายนอกมักต่ำ ระดับอันตรายมักเกิดในที่อับ เช่น เปิดเครื่องยนต์ในโรงรถหรือเตาในห้องปิด'],
+  health:['จับกับเม็ดเลือดแดงแทนออกซิเจน ทำให้ออกซิเจนไปเลี้ยงหัวใจและสมองลดลง','ผู้ป่วยโรคหัวใจอาจเจ็บหน้าอกและทนการออกแรงได้น้อยลง ระดับสูงมาก (มักในอาคาร) ทำให้เวียนศีรษะ สับสน หมดสติ และเสียชีวิตได้'],
+  hr:['eco','eco'],
+  risk:'ผู้ป่วยโรคหัวใจ หญิงตั้งครรภ์ (ทารกในครรภ์) เด็กเล็ก และผู้สูงอายุ',
+  prot:['ห้ามติดเครื่องยนต์หรือใช้เตาถ่านในห้องปิด','ถ้าเวียนศีรษะ ปวดหัว คลื่นไส้พร้อมกันหลายคนในบ้าน ให้ออกไปที่โล่งและโทร 1669'],
+  refs:['a4t','pcd','who','eco','om']},
+ SO2:{lab:'SO₂',ic:'🏭',full:'ก๊าซซัลเฟอร์ไดออกไซด์ (SO₂)',sub:'จากเชื้อเพลิงที่มีกำมะถัน',unit:'ppb',bp:[100,200,300,400],lv:LV5,adv:ADV5,dec:0,mask:false,
+  std:'ค่ามาตรฐานไทย (เฉลี่ย 1 ชม.) 300 ppb = AQI 100 • WHO แนะนำไม่เกิน 40 µg/m³ (ราว 15 ppb, เฉลี่ย 24 ชม.)',
+  what:['มาจากการเผาถ่านหินและน้ำมันที่มีกำมะถันในโรงไฟฟ้า โรงงาน และเรือ','เปลี่ยนเป็นฝุ่นซัลเฟตในอากาศ ซึ่งเพิ่มปริมาณ PM2.5'],
+  health:['การสัมผัสระยะสั้นทำให้ระบบหายใจทำงานแย่ลงและหายใจลำบาก โดยเฉพาะผู้ป่วยโรคหืดขณะออกแรง'],
+  hr:['eso2'],
+  risk:'ผู้ป่วยโรคหืด เด็ก และผู้สูงอายุ',
+  prot:['ผู้ป่วยหืดที่อยู่ใกล้เขตอุตสาหกรรมควรพกยาพ่นติดตัวและลดการออกแรงกลางแจ้งเมื่อค่าสูง'],
+  refs:['a4t','pcd','who','eso2','om']},
+ UV:{lab:'UV',ic:'🌞',full:'ดัชนีรังสีอัลตราไวโอเลต (UV Index)',sub:'แบบจำลอง CAMS — ไม่ใช่ค่าวัด',unit:'',bp:[2,5,7,10],lv:LVUV,adv:ADVUV,dec:0,mask:false,
+  std:'ดัชนี UV ของ WHO: 0–2 ต่ำ • 3–5 ปานกลาง • 6–7 สูง • 8–10 สูงมาก • 11 ขึ้นไป อันตรายมาก',
+  what:['รังสีจากดวงอาทิตย์ที่มองไม่เห็น ประเทศไทยค่า UV มักสูงมากช่วงเที่ยงวันแม้มีเมฆบาง','ค่าในแอปเป็นค่าพยากรณ์จากแบบจำลองรายชั่วโมง ไม่ใช่ค่าวัดจากเครื่อง'],
+  health:['ระยะสั้น: ผิวไหม้แดด ตาอักเสบ','ระยะยาว: ผิวแก่ก่อนวัย มะเร็งผิวหนัง ต้อกระจก และกดภูมิคุ้มกัน'],
+  hr:['wuv','wuv'],
+  risk:'เด็ก ผู้ที่ทำงานกลางแจ้ง ผู้ที่ผิวขาวไหม้ง่าย และผู้ใช้ยาที่ทำให้ผิวไวต่อแสง',
+  prot:['ทาครีมกันแดด SPF 30 ขึ้นไป ทาซ้ำทุก 2 ชั่วโมงเมื่ออยู่กลางแจ้ง','สวมหมวกปีกกว้าง แว่นกันแดด เสื้อแขนยาว และหาที่ร่มช่วงเที่ยงวัน'],
+  refs:['om','wuv','wuvi']}
+};
+const POL_KEYS=['PM1','PM25','PM10','PM01','O3','NO2','CO','SO2','UV'];
+const GAS_MW={O3:48.00,NO2:46.01,SO2:64.07};
+let g3={key:'PM25',map:null,ready:false,d3:true,sat:false,orbit:false,raf:0,cams:null,camsT:0,camsErr:null,pm1:[],pm1T:0,pm1Src:'',pm1Err:null,pm1Busy:false,sel:null,marks:[],me:null,popup:null,failed:false,fc:null,bounds:null};
+const fmtBKK=ms=>Number.isFinite(ms)?new Date(ms).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'})+' น.':'—';
+const fmtT=ms=>Number.isFinite(ms)?new Date(ms).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'})+' น.':'—';
+function g3Polys(){
+ if(g3.fc)return g3.fc;
+ const F=[];let x0=999,x1=-999,y0=999,y1=-999;
+ DPOLY_G3.split('|').forEach(part=>{const kv=part.split(':'),a=kv[1].split(',');let x=0,y=0;const ring=[];
+  for(let i=0;i<a.length;i+=2){x+=parseInt(a[i],36);y+=parseInt(a[i+1],36);const p=[x/1e4,y/1e4];ring.push(p);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+  if(ring.length&&(ring[0][0]!==ring[ring.length-1][0]||ring[0][1]!==ring[ring.length-1][1]))ring.push(ring[0].slice());
+  const name=DPN_G3[+kv[0].slice(1)],di=DISTRICTS.findIndex(d=>d.name===name);
+  F.push({type:'Feature',properties:{di,name},geometry:{type:'Polygon',coordinates:[ring]}})});
+ g3.bounds=[[x0,y0],[x1,y1]];g3.fc=F;return F;
+}
+function lvIdx(key,v){
+ const P=POL[key];if(v==null||!Number.isFinite(v))return -1;
+ if(key==='PM01')return Math.max(0,Math.min(3,Math.round(v)));
+ if(key==='UV')v=Math.round(v);
+ const b=P.bp;for(let i=0;i<b.length;i++)if(v<=b[i])return i;return 4;
+}
+function lvPos(key,v,li){ /* ตำแหน่ง 0–5 ไว้คำนวณความสูงแท่ง */
+ if(li<0)return 0;if(key==='PM01')return li*1.25+.7;
+ const b=POL[key].bp,lo=li===0?0:b[li-1],hi=li<4?b[li]:b[3]*1.8;return li+Math.max(0,Math.min(1,(v-lo)/((hi-lo)||1)));
+}
+function fmtV(key,v){if(v==null||!Number.isFinite(v))return'—';if(key==='PM01')return(LV01[lvIdx(key,v)]||{}).t||'—';const d=POL[key].dec;return d?v.toFixed(d):String(Math.round(v))}
+function camsToUnit(key,ug){if(ug==null||!Number.isFinite(ug))return null;if(key==='CO')return ug*24.45/28.01/1000;return ug*24.45/GAS_MW[key]}
+function nearSt(list,D,maxKm,getV){let b=null;list.forEach(s=>{const v=getV(s);if(v==null)return;const d=km(D.lat,D.lon,s.lat,s.lon);if(d<=maxKm&&(!b||d<b.d))b={s,d,v}});return b}
+function freshA4T(){const now=Date.now();return(air.stations||[]).filter(s=>Number.isFinite(s.ms)&&now-s.ms<=3*3600e3&&s.ms-now<3600e3&&Number.isFinite(s.lat)&&Number.isFinite(s.lon))}
+function pm1Ratio(){
+ const r=(g3.pm1||[]).filter(s=>s.pm25!=null&&s.pm25>=3&&s.pm1!=null).map(s=>s.pm1/s.pm25).filter(x=>x>0&&x<1.2).sort((a,b)=>a-b);
+ if(r.length>=2){const m=r[Math.floor(r.length/2)];return{v:Math.max(.5,Math.min(.95,m)),n:r.length,live:true}}
+ return{v:.77,n:0,live:false};
+}
+/* แถวรายอำเภอของมลพิษที่เลือก */
+function g3Rows(key){
+ const A=freshA4T(),cams=g3.cams||[],rat=key==='PM1'?pm1Ratio():null;
+ return DISTRICTS.map((D,i)=>{
+  const pc=(typeof pmCache!=='undefined'&&pmCache||[])[i]||{};
+  let v=null,src=null,st=null,c=0,how='';
+  if(key==='PM25'){v=pc.now;if(v!=null){src=pc.src==='measured'?'m':'o';if(pc.station)st={name:pc.station.name,km:pc.station.km,ms:Date.parse(pc.station.time),by:'Air4Thai'}}}
+  else if(key==='PM10'){v=pc.now10;if(v!=null){src=pc.src10==='measured'?'m':'o';if(pc.st10)st={name:pc.st10.name,km:pc.st10.km,ms:Date.parse(pc.st10.time),by:'Air4Thai'}}}
+  else if(key==='PM1'){
+   const b=nearSt(g3.pm1||[],D,PM1_NEAR,s=>s.pm1);
+   if(b){v=b.v;src='m';st={name:b.s.name,km:+b.d.toFixed(1),ms:b.s.ms,by:'AirGradient'}}
+   else if(pc.now!=null){v=pc.now*rat.v;src='e';how=`PM2.5 ${pc.now.toFixed(1)} × ${rat.v.toFixed(2)}`}
+  }else if(key==='PM01'){
+   const u=typeof pm01Signal==='function'?pm01Signal(i):null;
+   if(u){v=u.lv;src='e';how=`PM2.5 ${u.pm.toFixed(0)}${u.no2!=null?` + NO₂ ${u.no2.toFixed(0)} ppb`:''}`;if(u.pmSt)st={name:u.pmSt.name,km:+(+u.pmSt.km).toFixed(1),ms:u.pmSt.ms,by:'PM2.5 Air4Thai'}}
+  }else if(key==='UV'){const x=cams[i];if(x&&x.uv!=null){v=x.uv;src='o';st={ms:x.ms,by:'CAMS'}}}
+  else{
+   const b=nearSt(A,D,GAS_NEAR,s=>s.m&&s.m[key]?s.m[key].v:null);
+   if(b){v=b.v;src='m';c=(b.s.m[key].c|0);st={name:b.s.name,km:+b.d.toFixed(1),ms:b.s.ms,by:'Air4Thai'}}
+   else{const x=cams[i],u=x?camsToUnit(key,x[key]):null;if(u!=null){v=u;src='o';st={ms:x.ms,by:'CAMS'}}}
+  }
+  let li=lvIdx(key,v);if(src==='m'&&c>=1&&c<=5&&['O3','NO2','CO','SO2'].includes(key))li=c-1;
+  return{i,D,v,src,st,li,how};
+ });
+}
+/* จุดวัดจริงที่วาดเป็นแท่งเล็ก */
+function g3Stations(key){ /* ทุกจุดวัดจริงบนแผนที่เดียว: สถานี Air4Thai + เซ็นเซอร์ AirGradient */
+ const out=[];
+ freshA4T().forEach(s=>{const vals={};['PM25','PM10','O3','NO2','CO','SO2'].forEach(k=>{if(s.m&&s.m[k])vals[k]={v:s.m[k].v,c:s.m[k].c|0}});
+  if(!Object.keys(vals).length)return;const x=vals[key];out.push({kind:'a4t',name:s.name,lat:s.lat,lon:s.lon,vals,v:x?x.v:null,c:x?x.c:0,ms:s.ms,by:'Air4Thai กรมควบคุมมลพิษ',area:s.area})});
+ (g3.pm1||[]).forEach(s=>{const vals={PM1:{v:s.pm1}};if(s.pm25!=null)vals.PM25s={v:s.pm25};if(s.pm10!=null)vals.PM10s={v:s.pm10};
+  out.push({kind:'ag',name:s.name,lat:s.lat,lon:s.lon,vals,v:key==='PM1'?s.pm1:null,c:0,ms:s.ms,by:'AirGradient (เซ็นเซอร์ low-cost)'})});
+ return out;
+}
+function lvOf(key,li){return(POL[key].lv[li])||{t:'ไม่มีข้อมูล',c:'#a9a294'}}
+function sq(lat,lon,half){const dy=half/111320,dx=half/(111320*Math.cos(lat*Math.PI/180));return[[lon-dx,lat-dy],[lon+dx,lat-dy],[lon+dx,lat+dy],[lon-dx,lat+dy],[lon-dx,lat-dy]]}
+/* ---------- ข้อมูลเสริม: CAMS (O3 NO2 CO SO2 UV) และ PM1.0 ---------- */
+async function g3LoadCams(force){
+ if(!force&&g3.cams&&Date.now()-g3.camsT<20*60e3)return;
+ try{
+  const j=await jget('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+DISTRICTS.map(d=>d.lat).join(',')+'&longitude='+DISTRICTS.map(d=>d.lon).join(',')+'&current=ozone,nitrogen_dioxide,carbon_monoxide,sulphur_dioxide,uv_index&timezone=Asia%2FBangkok',15000);
+  const arr=Array.isArray(j)?j:[j];
+  g3.cams=DISTRICTS.map((d,i)=>{const c=(arr[i]||{}).current||{};const ms=c.time?Date.parse(c.time+':00+07:00'):NaN;
+   const n=x=>Number.isFinite(x)?x:null;return{O3:n(c.ozone),NO2:n(c.nitrogen_dioxide),CO:n(c.carbon_monoxide),SO2:n(c.sulphur_dioxide),uv:n(c.uv_index),ms}});
+  g3.camsT=Date.now();g3.camsErr=null;
+ }catch(e){g3.camsErr=String(e&&e.message||e)}
+}
+function agNorm(x){
+ const n=v=>{const f=parseFloat(v);return Number.isFinite(f)&&f>=0&&f<2000?f:null};
+ const lat=parseFloat(x.latitude!=null?x.latitude:x.lat),lon=parseFloat(x.longitude!=null?x.longitude:x.lon);
+ const pm1=n(x.pm01!=null?x.pm01:x.pm1),ms=Date.parse(x.timestamp||x.time);
+ const name=String(x.publicLocationName||x.name||'').trim()||('เซ็นเซอร์ AirGradient #'+(x.locationId||x.id||''));
+ return{name:name.slice(0,80),lat,lon,pm1,pm25:n(x.pm02!=null?x.pm02:x.pm25),pm10:n(x.pm10),ms,off:!!x.offline};
+}
+function agKeep(list){const now=Date.now();return list.filter(s=>!s.off&&Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.pm1!=null&&s.pm1<1000&&Number.isFinite(s.ms)&&now-s.ms<=2*3600e3&&s.ms-now<3600e3&&km(AG_CENTER[0],AG_CENTER[1],s.lat,s.lon)<=AG_RADIUS)}
+async function g3LoadPM1(force){
+ if(g3.pm1Busy)return;if(!force&&g3.pm1T&&Date.now()-g3.pm1T<10*60e3)return;
+ g3.pm1Busy=true;let got=false;
+ if(!force){try{
+  const j=await jget(`./data/air4thai.json?t=${Math.floor(Date.now()/60000)}`,10000),gen=Date.parse(j&&(j.pm1_generated_at||''));
+  if(j&&Array.isArray(j.pm1_sensors)&&Number.isFinite(gen)&&Date.now()-gen<=90*60e3){g3.pm1=agKeep(j.pm1_sensors.map(agNorm));g3.pm1Src='ไฟล์ที่ระบบอัตโนมัติดึงจาก AirGradient ทุกชั่วโมง';got=true;g3.pm1Err=null}
+ }catch(e){}}
+ if(!got){try{
+  const a=await jget(AG_API,25000);g3.pm1=agKeep((Array.isArray(a)?a:[]).map(agNorm));g3.pm1Src='AirGradient (ดึงตรงจากเบราว์เซอร์)';g3.pm1Err=null;got=true;
+ }catch(e){g3.pm1Err=String(e&&e.message||e)}}
+ if(got)g3.pm1T=Date.now();
+ g3.pm1Busy=false;
+}
+/* ---------- แผนที่ MapLibre ---------- */
+let _mlP=null;
+function loadML(){
+ if(window.maplibregl)return Promise.resolve();if(_mlP)return _mlP;
+ _mlP=new Promise((res,rej)=>{
+  const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(c);
+  const s=document.createElement('script');s.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';s.onload=()=>res();s.onerror=()=>{_mlP=null;rej(new Error('maplibre load failed'))};document.head.appendChild(s);
+ });return _mlP;
+}
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+const G3_VEC='https://tiles.openfreemap.org/styles/positron';
+const G3_FB={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'bg',type:'background',paint:{'background-color':'#f3eedf'}},{id:'osm',type:'raster',source:'osm',paint:{'raster-saturation':-.45,'raster-opacity':.92}}]};
+const G3_SAT={version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri'}},layers:[{id:'bg',type:'background',paint:{'background-color':'#ccd'}},{id:'sat',type:'raster',source:'sat'}]};
+let G3_VEC_USED=G3_VEC;
+async function g3PickStyle(){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000),r=await fetch(G3_VEC,{signal:c.signal});clearTimeout(t);if(r.ok)return G3_VEC}catch(e){}G3_VEC_USED=G3_FB;return G3_FB}
+function g3Theme(){ /* ไล่โทนพื้นแผนที่ให้เป็นนมร้อน-มัทฉะ */
+ const P=[['background','background-color','#f5f0e2'],['park','fill-color','#e2ead2'],['landcover_wood','fill-color','#dfe8cc'],['water','fill-color','#b9dcd0'],['waterway','line-color','#9fcfc0']];
+ P.forEach(x=>{try{if(g3.map.getLayer(x[0]))g3.map.setPaintProperty(x[0],x[1],x[2])}catch(e){}});
+}
+function g3AddLayers(){
+ const m=g3.map,E={type:'FeatureCollection',features:[]};
+ if(!g3.sat)g3Theme();
+ ['g3d','g3pad','g3st'].forEach(n=>{if(!m.getSource(n))m.addSource(n,{type:'geojson',data:E})});
+ m.addLayer({id:'g3d-fill',type:'fill',source:'g3d',paint:{'fill-color':['get','c'],'fill-opacity':.22}});
+ m.addLayer({id:'g3d-e',type:'fill-extrusion',source:'g3d',filter:['==',['get','m'],0],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.55,'fill-extrusion-vertical-gradient':true}});
+ m.addLayer({id:'g3d-m',type:'fill-extrusion',source:'g3d',filter:['==',['get','m'],1],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.86,'fill-extrusion-vertical-gradient':true}});
+ m.addLayer({id:'g3d-line',type:'line',source:'g3d',paint:{'line-color':'#fffdf7','line-width':['case',['==',['get','sel'],1],4,2],'line-opacity':.95}});
+ m.addLayer({id:'g3pad',type:'fill',source:'g3pad',paint:{'fill-color':['get','c'],'fill-opacity':.35}});
+ m.addLayer({id:'g3st',type:'fill-extrusion',source:'g3st',paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96,'fill-extrusion-vertical-gradient':true}});
+ g3.ready=true;g3Draw();
+}
+function g3Bind(){
+ const m=g3.map;m.on('move',g3Layout);m.on('resize',g3Layout);
+ const pick=(e,lay)=>{const f=e.features&&e.features[0];if(!f)return;
+  if(lay==='st'){g3PopSt(f.properties.k,e.lngLat)}else{const di=+f.properties.di;if(di>=0){g3.sel=di;g3PopD(di,e.lngLat);g3Draw();g3Info()}}};
+ ['g3d-m','g3d-e','g3d-fill'].forEach(l=>{m.on('click',l,e=>pick(e,'d'));m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')});
+ m.on('click','g3st',e=>{e.originalEvent&&(e.originalEvent._g3=1);pick(e,'st')});
+ m.on('mouseenter','g3st',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','g3st',()=>m.getCanvas().style.cursor='');
+ ['mousedown','touchstart','wheel'].forEach(ev=>m.getCanvas().addEventListener(ev,()=>{if(g3.orbit)g3Orbit(false)},{passive:true}));
+}
+function g3Fit(anim){if(!g3.map)return;g3Polys();try{g3.map.fitBounds(g3.bounds,{padding:{top:56,bottom:40,left:24,right:24},pitch:g3.d3?52:0,bearing:g3.d3?-14:0,duration:anim===false?0:1200})}catch(e){}}
+function g3Orbit(on){
+ g3.orbit=on;const b=$('g3Orbit');if(b)b.classList.toggle('on',on);cancelAnimationFrame(g3.raf);
+ if(!on||!g3.map)return;let last=performance.now();
+ const step=t=>{if(!g3.orbit)return;const dt=Math.min(64,t-last);last=t;g3.map.setBearing(g3.map.getBearing()+dt*.006);g3.raf=requestAnimationFrame(step)};g3.raf=requestAnimationFrame(step);
+}
+async function g3Init(){
+ if(g3.map||g3.failed)return;
+ const el=$('g3map');if(!el)return;
+ if(!glOK())throw new Error('no webgl');
+ await loadML();
+ const st=await g3PickStyle();g3Polys();
+ el.innerHTML='';
+ g3.map=new maplibregl.Map({container:el,style:st,bounds:g3.bounds,fitBoundsOptions:{padding:30},pitch:52,bearing:-14,maxPitch:75,attributionControl:{compact:true},cooperativeGestures:true,
+  locale:{'CooperativeGesturesHandler.WindowsHelpText':'กด Ctrl ค้างแล้วเลื่อนลูกกลิ้งเพื่อซูมแผนที่','CooperativeGesturesHandler.MacHelpText':'กด ⌘ ค้างแล้วเลื่อนเพื่อซูมแผนที่','CooperativeGesturesHandler.MobileHelpText':'ใช้สองนิ้วเพื่อเลื่อนหรือหมุนแผนที่'}});
+ g3.map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+ g3.map.on('load',()=>{g3AddLayers();g3Bind();setTimeout(()=>g3Fit(false),80)});
+ g3.map.on('error',e=>{try{console.warn('g3 map',e&&e.error&&e.error.message)}catch(_){}});
+}
+function g3Draw(){
+ const m=g3.map;if(!m||!g3.ready)return;
+ const key=g3.key,rows=g3Rows(key),polys=g3Polys();
+ const F=polys.map(p=>{const r=rows[p.properties.di]||{};const L=lvOf(key,r.li),pos=lvPos(key,r.v,r.li);
+  return{type:'Feature',geometry:p.geometry,properties:{di:p.properties.di,c:r.li<0?'#b9b2a2':L.c,h:g3.d3?(r.li<0?80:250+pos*820):0,m:r.src==='m'?1:0,sel:g3.sel===p.properties.di?1:0}}});
+ try{m.getSource('g3d').setData({type:'FeatureCollection',features:F})}catch(e){}
+ const S=g3Stations(key),SF=[],PF=[];
+ g3.stList=S;
+ S.forEach((s,k)=>{let li=s.v==null?-1:lvIdx(key,s.v);if(li>=0&&s.c>=1&&s.c<=5&&['O3','NO2','CO','SO2'].includes(key))li=s.c-1;const L=lvOf(key,li),pos=lvPos(key,s.v,li),col=li<0?(s.kind==='ag'?'#a89f8c':'#8f8a7e'):L.c;
+  SF.push({type:'Feature',properties:{k,c:col,h:g3.d3?(li<0?220:400+pos*950):30,b:0},geometry:{type:'Polygon',coordinates:[sq(s.lat,s.lon,s.kind==='ag'?240:320)]}});
+  PF.push({type:'Feature',properties:{c:col},geometry:{type:'Polygon',coordinates:[sq(s.lat,s.lon,s.kind==='ag'?480:640)]}})});
+ try{m.getSource('g3st').setData({type:'FeatureCollection',features:SF});m.getSource('g3pad').setData({type:'FeatureCollection',features:PF})}catch(e){}
+ g3Cards();
+ const rp=refPoint();
+ if(g3.me){g3.me.remove();g3.me=null}
+ if(rp.user){const el=document.createElement('div');el.className='g3-me';el.textContent='📍';el.title='ตำแหน่งของคุณ';g3.me=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([rp.lon,rp.lat]).addTo(m)}
+ g3Badge(rows);
+}
+function g3Badge(rows){
+ const b=$('g3Badge');if(!b)return;const key=g3.key,P=POL[key];
+ const nm=rows.filter(r=>r.src==='m').length,ne=rows.filter(r=>r.src==='e').length,no=rows.filter(r=>r.src==='o').length,ns=(g3.stList||[]).length;
+ const parts=[];if(nm)parts.push(`📍 วัดจริง <b>${nm}</b>`);if(ne)parts.push(`≈ ประมาณ <b>${ne}</b>`);if(no)parts.push(`🧪 แบบจำลอง <b>${no}</b>`);
+ b.innerHTML=`<b>${P.ic} ${esc(P.lab)}</b> • อำเภอ: ${parts.join(' • ')||'ยังไม่มีข้อมูล'}${ns?` • จุดวัดจริงบนแผนที่ <b>${ns}</b>`:''}`;
+}
+function g3SrcTxt(r,key){
+ if(r.src==='m'&&r.st)return`📍 วัดจริง ${esc(r.st.by)}: ${esc(String(r.st.name||'').trim())}${r.st.km!=null?` (${r.st.km} กม.)`:''} • ${fmtT(r.st.ms)}`;
+ if(r.src==='e')return key==='PM01'?`≈ ระดับประมาณการจาก ${esc(r.how)}`:`≈ ประมาณจาก ${esc(r.how)} (ไม่มีเซ็นเซอร์ PM1.0 ใน ${PM1_NEAR} กม.)`;
+ if(r.src==='o')return`🧪 แบบจำลอง CAMS${r.st&&Number.isFinite(r.st.ms)?' • '+fmtT(r.st.ms):''}${['O3','NO2','CO','SO2'].includes(key)?` (ไม่มีสถานีวัดใน ${GAS_NEAR} กม.)`:''}`;
+ return'ไม่มีข้อมูล';
+}
+function g3PopD(di,ll){
+ const m=g3.map;if(!m)return;const key=g3.key,P=POL[key],r=g3Rows(key)[di];if(!r)return;const L=lvOf(key,r.li);
+ if(g3.popup)g3.popup.remove();
+ g3.popup=new maplibregl.Popup({offset:14,maxWidth:'280px'}).setLngLat(ll).setHTML(`<div class="g3-pop"><b class="h">อ.${esc(r.D.name)}</b><br>${esc(P.lab)}: <b style="font-size:16px;color:${L.c}">${r.src==='e'&&key!=='PM01'?'≈':''}${esc(fmtV(key,r.v))}</b> ${esc(P.unit)} <span class="tag" style="background:${L.c};${L.fg?'color:'+L.fg:''}">${esc(L.t)}</span><br><small>${g3SrcTxt(r,key)}</small></div>`).addTo(m);
+}
+function g3PopSt(k,ll){
+ const m=g3.map,s=(g3.stList||[])[k];if(!m||!s)return;
+ const lines=Object.keys(s.vals).map(k2=>{const base=k2.replace(/s$/,''),P=POL[base],x=s.vals[k2];let li=lvIdx(base,x.v);if(x.c>=1&&x.c<=5&&['O3','NO2','CO','SO2'].includes(base))li=x.c-1;const L=lvOf(base,li);
+  return`<tr><td>${P.ic} ${esc(P.lab)}${k2!==base?' <small>(เซ็นเซอร์)</small>':''}</td><td style="text-align:right"><b style="color:${L.c}">${esc(fmtV(base,x.v))}</b> <small>${esc(P.unit)}</small></td><td><span class="tag" style="background:${L.c};${L.fg?'color:'+L.fg:''}">${esc(L.t)}</span></td></tr>`}).join('');
+ if(g3.popup)g3.popup.remove();
+ g3.popup=new maplibregl.Popup({offset:10,maxWidth:'300px'}).setLngLat(ll).setHTML(`<div class="g3-pop"><b class="h">${s.kind==='ag'?'📟 ':'🏢 '}${esc(s.name)}</b>${s.area?`<br><small>${esc(s.area)}</small>`:''}<table class="g3-pt">${lines}</table><small>🕒 วัดเมื่อ ${fmtBKK(s.ms)} • ${esc(s.by)}</small></div>`).addTo(m);
+}
+/* ---------- ป้ายทุกค่าในจุดเดียว (callout ซ้าย–ขวา พร้อมเส้นชี้ ไม่ทับกันบนจอมือถือ) ---------- */
+const SHORT={PM1:'PM1',PM25:'PM2.5',PM10:'PM10',PM01:'PM0.1',O3:'O₃',NO2:'NO₂',CO:'CO',SO2:'SO₂',UV:'UV'};
+const P01S=['ต่ำ','เฝ้า','สูง','สูง!'];
+function g3Cent(){
+ if(g3.cent)return g3.cent;const c=[];g3Polys().forEach(f=>{const r=f.geometry.coordinates[0];let a=0,x=0,y=0;for(let i=0;i<r.length-1;i++){const k=r[i][0]*r[i+1][1]-r[i+1][0]*r[i][1];a+=k;x+=(r[i][0]+r[i+1][0])*k;y+=(r[i][1]+r[i+1][1])*k}
+  a/=2;c[f.properties.di]=a?[x/(6*a),y/(6*a)]:r[0]});g3.cent=c;return c;
+}
+function g3Cards(){
+ const box=$('g3Cards');if(!box)return;const key=g3.key,all={};POL_KEYS.forEach(k=>all[k]=g3Rows(k));
+ box.innerHTML=DISTRICTS.map((D,i)=>{const sel=all[key][i],Ls=lvOf(key,sel.li);
+  return`<div class="g3-card${g3.sel===i?' sel':''}" data-di="${i}" style="--c:${sel.li<0?'#b9b2a2':Ls.c}"><div class="hd"><i></i>${esc(D.short||D.name)}</div><div class="gr">${POL_KEYS.map(k=>{const r=all[k][i],L=lvOf(k,r.li),txt=r.li<0?'—':k==='PM01'?P01S[r.li]:fmtV(k,r.v);
+   return`<button type="button" class="ch${k===key?' on':''}" data-k="${k}" title="${esc(POL[k].lab)} ${esc(r.li<0?'ไม่มีข้อมูล':L.t)} • ${r.src==='m'?'วัดจริง':r.src==='e'?'ประมาณ':'แบบจำลอง'}" style="--c:${r.li<0?'#cfc8b8':L.c};${L.fg&&r.li>=0?'color:'+L.fg:''}"><i>${SHORT[k]}</i><b>${r.src==='e'&&k!=='PM01'?'≈':''}${esc(txt)}${r.src==='o'?'<sup>*</sup>':''}</b></button>`}).join('')}</div></div>`}).join('');
+ box.querySelectorAll('.g3-card').forEach(c=>{const di=+c.dataset.di;
+  c.querySelector('.hd').onclick=()=>{g3.sel=di;const D=DISTRICTS[di];g3PopD(di,[D.lon,D.lat]);g3Draw();g3Info()};
+  c.querySelectorAll('.ch').forEach(b=>b.onclick=ev=>{ev.stopPropagation();g3.sel=di;g3Set(b.dataset.k)})});
+ g3Layout();
+}
+let _g3lay=0;
+function g3Layout(){
+ cancelAnimationFrame(_g3lay);_g3lay=requestAnimationFrame(()=>{
+  const m=g3.map,box=$('g3Cards'),svg=$('g3Lines'),wrap=$('g3Wrap');if(!m||!box||!svg||!wrap)return;
+  const W=wrap.clientWidth,H=$('g3map').clientHeight,cards=[...box.querySelectorAll('.g3-card')];if(!cards.length)return;
+  const cent=g3Cent(),pts=cards.map(c=>{const di=+c.dataset.di,p=m.project(cent[di]||[DISTRICTS[di].lon,DISTRICTS[di].lat]);return{c,di,x:p.x,y:p.y,w:c.offsetWidth,h:c.offsetHeight}});
+  const byX=[...pts].sort((a,b)=>a.x-b.x),half=Math.ceil(byX.length/2),L=byX.slice(0,half),R=byX.slice(half),pad=6,top=6;
+  const place=(arr,left)=>{arr.sort((a,b)=>a.y-b.y);let y=top;arr.forEach(p=>{let ty=Math.max(y,p.y-p.h/2);p.cy=ty;y=ty+p.h+5});
+   let over=(arr.length?arr[arr.length-1].cy+arr[arr.length-1].h:0)-(H-24);if(over>0){for(let i=arr.length-1;i>=0;i--){const lim=i===arr.length-1?H-24-arr[i].h:arr[i+1].cy-5-arr[i].h;arr[i].cy=Math.max(top,Math.min(arr[i].cy,lim))}}
+   arr.forEach(p=>{p.cx=left?pad:W-pad-p.w;p.c.style.transform=`translate(${p.cx}px,${p.cy}px)`})};
+  place(L,true);place(R,false);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  svg.innerHTML=pts.map(p=>{const left=p.cx<W/2,x1=left?p.cx+p.w:p.cx,y1=p.cy+Math.min(p.h/2,16),col=getComputedStyle(p.c).getPropertyValue('--c')||'#6f8f3a',inside=p.x>=p.cx&&p.x<=p.cx+p.w&&p.y>=p.cy&&p.y<=p.cy+p.h;
+   return(inside?'':`<line x1="${x1}" y1="${y1}" x2="${p.x}" y2="${p.y}" stroke="#5b4a2e" stroke-opacity=".55" stroke-width="1.6"/>`)+`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${col.trim()}" stroke="#fffdf7" stroke-width="2.5"/>`}).join('');
+ });
+}
+/* ---------- แถบเลือก • คำอธิบายสี • การ์ดสุขภาพ ---------- */
+function g3Pols(){
+ const el=$('g3Pols');if(!el)return;
+ el.innerHTML=POL_KEYS.map(k=>{const P=POL[k],rows=g3Rows(k),top=rows.filter(r=>r.li>=0).sort((a,b)=>b.li-a.li)[0],L=top?lvOf(k,top.li):null;
+  const tag=k==='PM01'?'ประมาณ':k==='UV'?'แบบจำลอง':rows.some(r=>r.src==='m')?'วัดจริง':rows.some(r=>r.src==='e')?'ประมาณ':rows.some(r=>r.src==='o')?'แบบจำลอง':'—';
+  return`<button type="button" data-k="${k}" class="${k===g3.key?'on':''}" aria-pressed="${k===g3.key}"><span>${L?`<span class="dot" style="background:${L.c}"></span>`:''}${P.ic} ${esc(P.lab)}</span><small>${tag}</small></button>`}).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>g3Set(b.dataset.k));
+}
+function g3Legend(){
+ const el=$('g3Legend');if(!el)return;const key=g3.key,P=POL[key];
+ const rng=i=>{if(!P.bp)return'';const b=P.bp,lo=i===0?0:b[i-1],f=v=>P.dec&&v%1?v.toFixed(P.dec>1?1:1):v;return i<4?`${i===0?'0':'>'+f(lo)}–${f(b[i])}`:`>${f(b[3])}`};
+ el.innerHTML=P.lv.map((l,i)=>`<div><i style="background:${l.c}"></i>${esc(l.t)}${P.bp?` <span style="font-weight:700;opacity:.75">${rng(i)}${P.unit?' '+esc(P.unit):''}</span>`:''}</div>`).join('');
+ const k=$('g3Key');if(k)k.innerHTML=`แท่งใหญ่ = ค่าประจำอำเภอ (ทึบ = วัดจริงจากสถานีใกล้ • โปร่ง/ลายทาง = ค่าประมาณหรือแบบจำลอง) • แท่งเล็กบนฐานสี = จุดวัดจริงแต่ละสถานี • ยิ่งสูงยิ่งมีผลต่อสุขภาพมาก • ในป้าย: ≈ = ค่าประมาณ, * = แบบจำลอง, — = ไม่มีข้อมูล • แตะช่องในป้ายเพื่อเปลี่ยนชนิดที่ระบายสี แตะแท่งสถานีเพื่อดูค่าทุกชนิดที่วัดได้ • ขอบเขตอำเภอจาก OpenStreetMap`;
+}
+function g3Info(){
+ const el=$('polInfo');if(!el)return;
+ const key=g3.key,P=POL[key],rows=g3Rows(key),rp=refPoint(),di=g3.sel!=null?g3.sel:rp.di,cur=rows[di]||rows[0];
+ const L=lvOf(key,cur.li),adv=P.adv?P.adv[Math.max(0,cur.li)]:null;
+ const nm=rows.filter(r=>r.src==='m').length,ne=rows.filter(r=>r.src==='e').length,no=rows.filter(r=>r.src==='o').length;
+ const refIdx={};P.refs.forEach((r,i)=>refIdx[r]=i+1);
+ const sup=r=>refIdx[r]?`<sup class="rf">[${refIdx[r]}]</sup>`:'';
+ const ts=rows.map(r=>r.st&&r.st.ms).filter(Number.isFinite);
+ let srcNow='';
+ if(key==='PM1')srcNow=`เซ็นเซอร์ PM1.0 รอบจังหวัด ${(g3.pm1||[]).length} จุด • ${esc(g3.pm1Src||'—')}${g3.pm1Err&&!(g3.pm1||[]).length?` <i>(ดึงไม่สำเร็จ: ${esc(g3.pm1Err)})</i>`:''}`;
+ else if(key==='UV'||(no&&!nm))srcNow=`แบบจำลอง Open-Meteo CAMS${g3.camsErr?` <i>(ดึงไม่สำเร็จ: ${esc(g3.camsErr)})</i>`:''}`;
+ else srcNow=esc(air.src||'Air4Thai');
+ const rat=key==='PM1'?pm1Ratio():null;
+ const nowBox=cur.li<0?`<div class="pol-now"><div class="big" style="background:#b9b2a2">—<small>ไม่มีข้อมูล</small></div><div class="txt">ยังไม่มีค่า ${esc(P.lab)} สำหรับ อ.${esc(cur.D.name)} ตอนนี้ ลองกด "⟳ ดึงค่าล่าสุด" อีกครั้งภายหลัง</div></div>`:
+  `<div class="pol-now"><div class="big" style="background:${L.c};${L.fg?'color:'+L.fg:''}">${cur.src==='e'&&key!=='PM01'?'≈':''}${esc(fmtV(key,cur.v))}<small>${esc(P.unit||L.t)}</small></div><div class="txt"><b>อ.${esc(cur.D.name)}${g3.sel==null&&rp.user?' (ใกล้คุณ)':''}: ${esc(L.t)}</b><br>${adv?`👥 คนทั่วไป: ${esc(adv.g)}<br>🫁 กลุ่มเสี่ยง: ${esc(adv.r)}`:key==='PM01'?`👉 ${esc((typeof PM01_LV!=='undefined'&&PM01_LV[cur.li]||{}).tip||'')}`:''}${!P.mask&&key!=='UV'?'<br>😷 หน้ากาก N95 กรองฝุ่นได้แต่กรองก๊าซไม่ได้':''}<br><small style="color:#7b7460">${g3SrcTxt(cur,key)}</small></div></div>`;
+ const stdRows=P.bp?P.lv.map((l,i)=>{const b=P.bp,f=v=>v,lo=i===0?0:b[i-1];return`<div><i style="background:${l.c}"></i><span><b>${esc(l.t)}</b></span><span>${i===0?'0':'>'+f(lo)}${i<4?'–'+f(b[i]):' ขึ้นไป'} ${esc(P.unit)}</span></div>`}).join(''):'';
+ el.innerHTML=`<div class="pol-head"><div class="pol-ic">${P.ic}</div><h3>${esc(P.full)}<small>${esc(P.sub)}</small></h3></div>
+  <div class="pol-tags">${nm?`<span class="m">📍 วัดจริง ${nm}/6 อำเภอ</span>`:''}${ne?`<span class="e">≈ ประมาณการ ${ne}/6 อำเภอ</span>`:''}${no?`<span class="o">🧪 แบบจำลอง ${no}/6 อำเภอ</span>`:''}${!nm&&!ne&&!no?'<span class="o">กำลังโหลดข้อมูล…</span>':''}</div>
+  <div class="pol-time">🕒 ค่าล่าสุด ${ts.length?fmtBKK(Math.max(...ts)):'—'} • ดึงข้อมูลเมื่อ ${fmtBKK(Date.now())}<br>📡 ${srcNow}</div>
+  ${nowBox}
+  ${key==='PM1'?`<div class="province-note" style="margin-top:6px">≈ อำเภอที่ไม่มีเซ็นเซอร์ PM1.0 ภายใน ${PM1_NEAR} กม. ประมาณจาก PM2.5 × ${rat.v.toFixed(2)} ${rat.live?`(ค่ากลางของสัดส่วน PM1.0/PM2.5 ที่เซ็นเซอร์ ${rat.n} จุดวัดได้ตอนนี้)`:`(ค่าตั้งต้นจากงานวิจัย${sup('hu')} เพราะยังไม่มีเซ็นเซอร์รายงาน)`} • เซ็นเซอร์ low-cost อ่านค่าคลาดเคลื่อนได้เมื่อความชื้นสูง${sup('rod')}</div>`:''}
+  <table class="g3-tbl"><thead><tr><th>อำเภอ</th><th>ค่า</th><th>ระดับ</th><th>ที่มา / เวลา</th></tr></thead><tbody>${rows.map(r=>{const l=lvOf(key,r.li);return`<tr class="${r.i===di?'sel':''}" data-di="${r.i}"><td>${esc(r.D.short||r.D.name)}</td><td class="val" style="color:${r.li<0?'#9c958a':l.c}">${r.src==='e'&&key!=='PM01'?'≈':''}${esc(fmtV(key,r.v))}</td><td><span class="lv" style="background:${r.li<0?'#b9b2a2':l.c};${l.fg?'color:'+l.fg:''}">${esc(r.li<0?'—':l.t)}</span></td><td>${g3SrcTxt(r,key)}</td></tr>`}).join('')}</tbody></table>
+  ${stdRows?`<div class="province-title" style="font-size:14px;margin-top:10px">📏 เกณฑ์ระดับ${key==='UV'?' (WHO)':key==='PM1'?' (ใช้ช่วงเดียวกับ PM2.5)':' (ดัชนีคุณภาพอากาศ คพ. 2566)'}</div><div class="pol-std">${stdRows}</div>`:''}
+  <div class="province-note" style="margin-top:6px">📌 ${esc(P.std)}${key==='UV'?sup('wuvi'):key==='PM01'?'':sup('pcd')+sup('who')}</div>
+  <details open><summary>🔎 ${esc(P.lab)} คืออะไร มาจากไหน</summary><ul>${P.what.map(t=>`<li>${esc(t)}${key==='PM1'&&/77–86%/.test(t)?sup('hu'):''}</li>`).join('')}</ul></details>
+  <details><summary>🩺 ผลต่อสุขภาพ</summary><ul>${P.health.map((t,i)=>`<li>${esc(t)}${sup(P.hr[i])}</li>`).join('')}</ul><p>🫁 <b>กลุ่มเสี่ยง:</b> ${esc(P.risk)}</p></details>
+  <details><summary>🛡️ ป้องกันตัวเองอย่างไร</summary><ul>${P.prot.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${key==='PM01'?'<p><a href="#pm01Card" onclick="document.getElementById(\'pm01Card\').scrollIntoView({behavior:\'smooth\'});return false">👉 ไปที่การ์ดเฝ้าฝุ่นจิ๋ว PM0.1</a></p>':''}</details>
+  <div class="pol-refs"><b>📚 แหล่งอ้างอิง</b><ol>${P.refs.map(r=>`<li>${esc(REF[r][0])} <a href="${esc(REF[r][1])}" target="_blank" rel="noopener">${esc(REF[r][1].replace(/^https?:\/\//,''))}</a></li>`).join('')}<li>${esc(REF.osm[0])}</li></ol></div>`;
+ el.querySelectorAll('tr[data-di]').forEach(tr=>tr.onclick=()=>{g3.sel=+tr.dataset.di;g3Draw();g3Info();const D=DISTRICTS[g3.sel];if(g3.map&&D){g3PopD(g3.sel,[D.lon,D.lat]);try{g3.map.easeTo({center:[D.lon,D.lat],zoom:Math.max(g3.map.getZoom(),10.3),duration:900})}catch(e){}}});
+}
+function g3Set(k){
+ if(!POL[k])return;g3.key=k;ga('pollutant_select',{pollutant:k});
+ if(['PM25','PM10','O3','NO2','CO','SO2'].includes(k)&&typeof airKey!=='undefined'){airKey=k;try{if(air.t)airRender()}catch(e){}}
+ if(g3.popup){g3.popup.remove();g3.popup=null}
+ g3Render();
+ if(k==='PM1'&&!g3.pm1T)g3LoadPM1(false).then(g3Render);
+ if((k==='UV'||['O3','NO2','CO','SO2'].includes(k))&&!g3.cams)g3LoadCams(false).then(g3Render);
+}
+function g3Render(){
+ try{g3Pols();g3Legend();g3Info();g3Draw()}catch(e){try{console.warn('g3Render',e)}catch(_){}}
+ const t=$('pmMapTitle3');if(t)t.textContent=`🗺️ แผนที่ 3 มิติ ${POL[g3.key].lab} สมุทรปราการ`;
+}
+window.g3Render=g3Render;
+window.g3Open=function(){
+ const card=$('g3Card'),old=$('pmMapCardOld');
+ g3Render();
+ Promise.all([g3LoadPM1(false),g3LoadCams(false)]).then(g3Render);
+ if(g3.failed){if(old)old.hidden=false;if(typeof initPMMap==='function')initPMMap();return}
+ g3Init().then(()=>{if(g3.map)setTimeout(()=>{try{g3.map.resize()}catch(e){}},80)}).catch(e=>{
+  g3.failed=true;
+  const box=$('g3map');if(box)box.innerHTML='<div class="g3-fail">อุปกรณ์นี้แสดงแผนที่ 3 มิติไม่ได้ (ไม่รองรับ WebGL หรือโหลดไลบรารีไม่สำเร็จ)<br>น้องมายด์สลับไปใช้แผนที่ 2 มิติด้านล่างให้แทนนะคะ</div>';
+  if(old)old.hidden=false;if(typeof initPMMap==='function')initPMMap();
+ });
+};
+window.g3Refresh=function(){Promise.all([g3LoadPM1(true),g3LoadCams(true)]).then(g3Render)};
+(function g3Tools(){
+ const b3=$('g3D3'),bs=$('g3Sat'),bf=$('g3Fit'),bo=$('g3Orbit'),zi=$('g3Zin'),zo=$('g3Zout'),fs=$('g3Full');
+ if(zi)zi.onclick=()=>g3.map&&g3.map.zoomIn();if(zo)zo.onclick=()=>g3.map&&g3.map.zoomOut();
+ const g3Full=on=>{const w=$('g3Wrap'),fs=$('g3Full');if(!w)return;w.classList.toggle('full',on);if(fs){fs.classList.toggle('on',on)}document.body.style.overflow=on?'hidden':'';setTimeout(()=>{try{g3.map&&g3.map.resize();g3Layout()}catch(e){}},60)};
+ if(fs)fs.onclick=()=>g3Full(!$('g3Wrap').classList.contains('full'));const ex=$('g3Exit');if(ex)ex.onclick=()=>g3Full(false);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('g3Wrap')&&$('g3Wrap').classList.contains('full'))g3Full(false)});
+ if(false)fs.onclick=()=>{const w=$('g3Wrap');if(!w)return;const on=w.classList.toggle('full');fs.classList.toggle('on',on);fs.textContent=on?'✕ ย่อ':'⛶ เต็มจอ';document.body.style.overflow=on?'hidden':'';setTimeout(()=>{try{g3.map&&g3.map.resize();g3Layout()}catch(e){}},60)};
+ if(b3)b3.onclick=()=>{g3.d3=!g3.d3;b3.classList.toggle('on',g3.d3);b3.textContent=g3.d3?'🧊 3 มิติ':'🗺️ 2 มิติ';if(g3.map){g3.map.easeTo({pitch:g3.d3?52:0,bearing:g3.d3?-14:0,duration:900});g3Draw()}ga('g3_toggle_3d',{on:g3.d3})};
+ if(bs)bs.onclick=()=>{if(!g3.map)return;g3.sat=!g3.sat;bs.classList.toggle('on',g3.sat);g3.ready=false;g3.map.setStyle(g3.sat?G3_SAT:G3_VEC_USED);g3.map.once('style.load',()=>g3AddLayers());ga('g3_toggle_sat',{on:g3.sat})};
+ if(bf)bf.onclick=()=>{g3.sel=null;g3Fit(true);g3Render()};
+ if(bo)bo.onclick=()=>g3Orbit(!g3.orbit);
+})();
+document.addEventListener('userloc',()=>{try{if(g3.map)g3Draw();g3Info()}catch(e){}});
+
 /* ---------- 4) GA4: นับเมนู/การใช้งาน ---------- */
 const GA_IDS={refreshBtn:'refresh_radar',forecastBtn:'open_forecast',notifyBtn:'push_enable_click',pmAlertEnable:'push_enable_click',installBtn:'install_click',settingsBtn:'open_system',introSkip:'intro_skip',introGo:'intro_go',replayIntro:'intro_replay'};
 document.addEventListener('click',e=>{
@@ -2371,4 +2974,23 @@ window.trackTab=function(name){
 };
 })();
 </script>
+<!-- TTM-PORTAL-BACK START -->
+<style>
+#ttmPortalBack{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 15px 8px 11px;border-radius:999px;font:700 14px/1.15 "IBM Plex Sans Thai","Sarabun",Tahoma,sans-serif;letter-spacing:0;color:#3d5220!important;text-decoration:none!important;background:linear-gradient(180deg,#fffdf7 0%,#e7efd3 100%);border:1px solid #c3d69c;border-bottom:3px solid #8fae55;box-shadow:0 6px 16px rgba(110,64,34,.24),inset 0 1px 0 #fff;opacity:.95;transition:transform .15s ease,box-shadow .15s ease,opacity .15s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#ttmPortalBack:hover,#ttmPortalBack:focus-visible{opacity:1;transform:translateY(-2px);box-shadow:0 10px 22px rgba(110,64,34,.3),inset 0 1px 0 #fff,0 0 0 3px rgba(242,190,150,.45);outline:none}
+#ttmPortalBack:active{transform:translateY(1px) scale(.97);border-bottom-width:1px;box-shadow:0 3px 8px rgba(110,64,34,.22)}
+#ttmPortalBack .tpb-ic{font-size:16px;line-height:1}
+@media (max-width:600px){#ttmPortalBack{padding:8px 12px 8px 10px;font-size:13px}#ttmPortalBack .tpb-long{display:none}}
+@media print{#ttmPortalBack{display:none!important}}
+</style>
+<a id="ttmPortalBack" href="https://jeerapat2010-cpu.github.io/my-html-app/" target="_top" title="กลับไปหน้าพอร์ทัล TTM · ภก.จีรภัทร พลายงาม สสจ.สมุทรปราการ" aria-label="กลับไปหน้าพอร์ทัล TTM"><span class="tpb-ic" aria-hidden="true">🏠</span><span><span class="tpb-long">กลับ</span>พอร์ทัล</span></a>
+<script>
+(function(){var b=document.getElementById('ttmPortalBack');if(!b||!document.elementsFromPoint)return;
+function fit(){try{b.style.bottom='';b.style.left='';var r=b.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth,need=0,side=0,pts=[[r.left+4,r.top+4],[r.right-4,r.top+4],[r.left+r.width/2,r.top+r.height/2],[r.left+4,r.bottom-4],[r.right-4,r.bottom-4]];
+for(var i=0;i<pts.length;i++){var st=document.elementsFromPoint(pts[i][0],pts[i][1]);for(var j=0;j<st.length;j++){var e=st[j];if(e===b||b.contains(e)||e===document.body||e===document.documentElement)continue;
+var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;if(cs.visibility==='hidden'||cs.pointerEvents==='none'||+cs.opacity===0)continue;var q=e.getBoundingClientRect();if(q.height>H*0.45){if(q.left<=r.left+2&&q.width<W*0.5&&q.right+12+r.width<W)side=Math.max(side,q.right+12);continue;}if(q.top<H*0.4)continue;need=Math.max(need,H-q.top+10);}}
+if(side)b.style.left=side+'px';if(need)b.style.bottom=need+'px';}catch(err){}}
+window.addEventListener('load',fit);window.addEventListener('resize',fit);setTimeout(fit,1200);setTimeout(fit,3500);fit();})();
+</script>
+<!-- TTM-PORTAL-BACK END -->
 </body></html>
