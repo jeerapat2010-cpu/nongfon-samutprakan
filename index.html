@@ -2942,7 +2942,7 @@ window.g3Open=function(){
  if(g3.failed){if(old)old.hidden=false;if(typeof initPMMap==='function')initPMMap();return}
  g3Init().then(()=>{if(g3.map)setTimeout(()=>{try{g3.map.resize()}catch(e){}},80)}).catch(e=>{
   g3.failed=true;
-  const box=$('g3map');if(box)box.innerHTML='<div class="g3-fail">อุปกรณ์นี้แสดงแผนที่ 3 มิติไม่ได้ (ไม่รองรับ WebGL หรือโหลดไลบรารีไม่สำเร็จ)<br>น้องมายด์สลับไปใช้แผนที่ 2 มิติด้านล่างให้แทนนะคะ</div>';
+  const box=$('g3map');if(box){box.style.height='auto';box.style.padding='14px 0'}document.querySelectorAll('.g3-tools,#g3Badge').forEach(x=>x.style.display='none');if(box)box.innerHTML='<div class="g3-fail">อุปกรณ์นี้แสดงแผนที่ 3 มิติไม่ได้ (ไม่รองรับ WebGL หรือโหลดไลบรารีไม่สำเร็จ)<br>น้องมายด์สลับไปใช้แผนที่ 2 มิติด้านล่างให้แทนนะคะ</div>';
   if(old)old.hidden=false;if(typeof initPMMap==='function')initPMMap();
  });
 };
