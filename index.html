@@ -804,6 +804,9 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 .g3-tools button{border-radius:12px;padding:6px 10px;font-size:12px;font-weight:900;font-family:inherit;color:#5b4a2e;background:linear-gradient(180deg,#fffdf7,#f1e7d0);border:1px solid #dccaa4;border-bottom:3px solid #c4ab7c;box-shadow:0 4px 10px rgba(110,84,40,.14),inset 0 1px 0 #fff;cursor:pointer}
 .g3-tools button.on{color:#fff;background:linear-gradient(180deg,#a8c46a,#6f8f3a);border-color:#87a64c;border-bottom-color:#4b6626}
 .g3-tools button:active{transform:translateY(2px);border-bottom-width:1px}
+.g3-mini{border-color:#d9cba8!important;border-bottom:4px solid #c9b58a!important;box-shadow:0 12px 24px rgba(75,102,38,.16)}
+#hzMap.g3-mini{height:clamp(340px,55vh,520px)}
+#pickMap .maplibregl-canvas{border-radius:14px}
 .g3-wrap.nolab .g3-cards,.g3-wrap.nolab .g3-lines{display:none}
 .g3-wrap.full{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0}
 .g3-wrap.full #g3map{height:100vh;height:100dvh}
@@ -1150,7 +1153,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.0</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 11:40 น. (20 DEC 2026) • เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.1</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 11:39 น. (20 DEC 2026) • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1997,7 +2000,14 @@ function pkInfo(lat,lon){
  $('pickOk').disabled=false;
  $('pickMsg').innerHTML=`📌 ${lat.toFixed(4)}, ${lon.toFixed(4)} • ใกล้ <b>อ.${esc(d.name)}</b> ~${n.km.toFixed(1)} กม.${n.km>25?' <b style="color:#c2410c">(นอกพื้นที่ครอบคลุม)</b>':''}<small>แตะแผนที่หรือลากหมุดเพื่อปรับ แล้วกด “ใช้จุดนี้”</small>`;
 }
+let pkML=null;
 function pkPlace(lat,lon,pan){
+ if(pkML){
+  if(!pkMk){const el=document.createElement('div');el.className='user-pin';el.textContent='📍';pkMk=new maplibregl.Marker({element:el,draggable:true,anchor:'bottom'}).setLngLat([lon,lat]).addTo(pkML);pkMk.on('dragend',()=>{const q=pkMk.getLngLat();pkInfo(q.lat,q.lng)})}
+  else pkMk.setLngLat([lon,lat]);
+  if(pan)pkML.easeTo({center:[lon,lat],zoom:Math.max(pkML.getZoom(),15),pitch:45,duration:900});
+  pkInfo(lat,lon);return;
+ }
  if(!pkMap)return;
  if(!pkMk){pkMk=L.marker([lat,lon],{draggable:true,icon:L.divIcon({className:'',html:'<div class="user-pin">📍</div>',iconSize:[28,28],iconAnchor:[14,26]})}).addTo(pkMap);pkMk.on('dragend',()=>{const q=pkMk.getLatLng();pkInfo(q.lat,q.lng)})}
  else pkMk.setLatLng([lat,lon]);
@@ -2009,6 +2019,14 @@ function openPicker(){
  const m=$('mapPicker');m.hidden=false;document.body.style.overflow='hidden';
  pkSel=null;$('pickOk').disabled=true;$('pickMsg').textContent='กำลังโหลดแผนที่…';
  ga('map_pick_open',{});
+ if(typeof g3PickerOpen==='function'&&!g3.pickFail){
+  g3PickerOpen().then(()=>{
+   if(pkMk){pkMk.remove();pkMk=null}
+   if(userLoc)pkPlace(userLoc.lat,userLoc.lon,false);
+   else $('pickMsg').innerHTML='แตะบนแผนที่ หรือลากหมุดไปยังจุดที่ต้องการ<small>แผนที่ 3 มิติ: ซูมใกล้เพื่อดูอาคาร • หรือกด “ตำแหน่งปัจจุบัน” ให้ GPS ช่วย</small>';
+  }).catch(()=>{g3.pickFail=true;pkML=null;openPicker()});
+  return;
+ }
  loadLeaflet().then(()=>{
   const c=userLoc?[userLoc.lat,userLoc.lon]:[13.62,100.68],z=userLoc?15:11;
   if(!pkMap){
@@ -2019,7 +2037,7 @@ function openPicker(){
    pkMap.on('click',e=>pkPlace(e.latlng.lat,e.latlng.lng,false));
   }else{pkMap.setView(c,z)}
   setTimeout(()=>pkMap.invalidateSize(),80);
-  if(pkMk){pkMap.removeLayer(pkMk);pkMk=null}
+  if(pkMk){pkMk.remove();pkMk=null}
   if(userLoc)pkPlace(userLoc.lat,userLoc.lon,false);
   else $('pickMsg').innerHTML='แตะบนแผนที่ หรือลากหมุดไปยังจุดที่ต้องการ<small>หรือกด “ตำแหน่งปัจจุบัน” เพื่อให้ GPS ช่วยกำหนดจุดเริ่มต้น</small>';
  }).catch(()=>{$('pickMsg').innerHTML='❌ โหลดแผนที่ไม่สำเร็จ (ต้องเชื่อมต่ออินเทอร์เน็ต) — เลือกอำเภอเองแทนได้ค่ะ'});
@@ -2363,12 +2381,14 @@ function buildHz(c){
   DISTRICTS.forEach(d=>{const near=ev.map(e=>km(d.lat,d.lon,e.lat,e.lon)).sort((a,b)=>a-b)[0];const lv=near==null?0:near<=50?2:near<=100?1:0;out.tiles+=tile(d.short,near==null?'ไม่พบ':near.toFixed(0),near==null?'':'กม.',lv,null,near==null?'ไม่มีจุดไฟในรัศมี ~100 กม.':'จุดไฟใกล้สุด')});
   out.pins=DISTRICTS.map(d=>({lat:d.lat,lon:d.lon,txt:'·',lv:0,name:d.name,sub:'ไม่พบจุดไฟ'}));
   out.extra=m=>ev.forEach(e=>L.marker([e.lat,e.lon],{icon:L.divIcon({className:'',html:'<div class="pm-pin" style="background:#e5384d;color:#fff">🔥</div>',iconSize:[36,36],iconAnchor:[18,18]})}).addTo(m).bindPopup(esc(e.t)));
+  out.pts=ev.map(e=>({lat:e.lat,lon:e.lon,c:'#e5384d',lab:'🔥',size:1.4,pop:esc(e.t)}));
   out.zoom=9;
  }else if(c.id==='quake'){
   const f=(D.quake&&D.quake.features||[]).map(x=>{const g=x.geometry.coordinates,pr=x.properties;return{m:pr.mag,place:pr.place,ms:pr.time,lat:g[1],lon:g[0],d:km(p.lat,p.lon,g[1],g[0])}}).filter(x=>x.m!=null&&x.d<=1500).sort((a,b)=>b.m-a.m);
   f.slice(0,6).forEach(q=>{const lv=(q.m>=6||(q.m>=5&&q.d<=300)||(q.m>=4&&q.d<=100))?(q.m>=6?3:2):(q.m>=4.5&&q.d<=300)?1:0;out.tiles+=tile('M'+q.m.toFixed(1),q.d.toFixed(0),'กม.',lv,q.m/7*100,`${hhmm(new Date(q.ms))} น.`,esc(q.place))});
   if(!f.length)out.tiles='<div class="province-note">ไม่พบแผ่นดินไหว M2.5+ ในรัศมี 1,500 กม. ภายใน 24 ชม.</div>';
   out.pins=[];out.zoom=5;out.center=[p.lat,p.lon];
+  out.pts=f.map(q=>({lat:q.lat,lon:q.lon,c:q.m>=6?'#e5384d':q.m>=4.5?'#ff8a3d':'#e0a800',lab:'M'+q.m.toFixed(1),size:Math.max(.6,q.m-2),pop:`M${q.m.toFixed(1)} ${esc(q.place)}<br>ห่าง ~${q.d.toFixed(0)} กม.`}));
   out.extra=m=>f.forEach(q=>L.circleMarker([q.lat,q.lon],{radius:4+q.m*2,color:'#e5384d',weight:1.5,fillColor:'#e5384d',fillOpacity:.35}).addTo(m).bindPopup(`M${q.m.toFixed(1)} ${esc(q.place)}<br>ห่าง ~${q.d.toFixed(0)} กม.`));
  }else if(c.id==='surge'){
   const h=D.marine&&D.marine.hourly;if(h){
@@ -2396,7 +2416,7 @@ function renderHzPage(){
  const tt=times.length?`ดึงข้อมูลเมื่อ ${hhmm(new Date(Math.max(...times.map(d=>d.getTime()))))} น.`:(live?'ยังไม่ได้ดึงข้อมูล':'ไม่มีข้อมูลสดอัตโนมัติ');
  const links=c.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[k][1].split('/')[2]}">${esc(S[k][0])}</a>`).join(' • ');
  el.innerHTML=`
- ${live?`<div class="card pm-card"><div class="province-title">🗺️ แผนที่${esc(c.t)}</div><div class="province-note">วงกลมสีแสดงระดับรายอำเภอ แตะเพื่อดูรายละเอียด • 📍 คือตำแหน่งของคุณ</div><div id="hzMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div><div class="pm-legend">${L_.map((t,i)=>`<div><i style="background:${LVC[i]}"></i>${t.slice(2)}</div>`).join('')}</div></div>`:''}
+ ${live?`<div class="card pm-card"><div class="province-title">🗺️ แผนที่${esc(c.t)}</div><div class="province-note">${(()=>{try{return g3.miniFail}catch(e){return true}})()?'วงกลมสีแสดงระดับรายอำเภอ':'แผนที่ 3 มิติแบบ GeoType3D: แท่งอำเภอสูงและสีตามระดับภัย • ป้ายตัวเลขคือค่าของอำเภอ • ซูมใกล้จะเห็นอาคาร 3 มิติ'} แตะเพื่อดูรายละเอียด • 📍 คือตำแหน่งของคุณ</div><div id="hzMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div><div class="pm-legend">${L_.map((t,i)=>`<div><i style="background:${LVC[i]}"></i>${t.slice(2)}</div>`).join('')}</div></div>`:''}
  <div class="card pm-card"><div class="province-title">${c.i} ${esc(c.t)} ${chip}</div>
   <div class="province-note">📍 จุดอ้างอิง: ${esc(rp.label)}${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}</div>
   <div class="pm-summary">${r.text}${r.extra?'<small>'+r.extra+'</small>':''}</div>
@@ -2414,7 +2434,11 @@ function renderHzPage(){
  $('hzpEnable').onclick=()=>{const n=$('notifyBtn');if(n)n.click()};
  $('hzpAll').onclick=()=>showPage('hazard');
  el.querySelectorAll('a[data-hz]').forEach(a=>a.addEventListener('click',()=>ga('source_click',{hazard:a.dataset.hz,host:a.dataset.host})));
- if(live&&typeof loadLeaflet==='function'){
+ let _g3m=false;try{_g3m=!g3.miniFail}catch(e){}
+ if(live&&_g3m){
+  const mel0=$('hzMap');
+  g3Mini(mel0,b,()=>curHz===c.id&&tok===hzTok).then(m=>{if(m){hzMap=m}}).catch(()=>{g3.miniFail=true;if(curHz===c.id&&tok===hzTok)renderHzPage()});
+ }else if(live&&typeof loadLeaflet==='function'){
   loadLeaflet().then(()=>{
    const mel=$('hzMap');if(!mel||curHz!==c.id||tok!==hzTok)return;
    mel.innerHTML='';
@@ -2759,13 +2783,20 @@ const G3_FB={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstre
 const G3_SAT={version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri'}},layers:[{id:'bg',type:'background',paint:{'background-color':'#ccd'}},{id:'sat',type:'raster',source:'sat'}]};
 let G3_VEC_USED=G3_VEC;
 async function g3PickStyle(){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000),r=await fetch(G3_VEC,{signal:c.signal});clearTimeout(t);if(r.ok)return G3_VEC}catch(e){}G3_VEC_USED=G3_FB;return G3_FB}
-function g3Theme(){ /* ไล่โทนพื้นแผนที่ให้เป็นนมร้อน-มัทฉะ */
+function g3Theme(mm){ /* ไล่โทนพื้นแผนที่ให้เป็นนมร้อน-มัทฉะ + อาคาร 3 มิติแบบ GeoType3D */
+ const m=mm||g3.map;
  const P=[['background','background-color','#f5f0e2'],['park','fill-color','#e2ead2'],['landcover_wood','fill-color','#dfe8cc'],['water','fill-color','#b9dcd0'],['waterway','line-color','#9fcfc0']];
- P.forEach(x=>{try{if(g3.map.getLayer(x[0]))g3.map.setPaintProperty(x[0],x[1],x[2])}catch(e){}});
+ P.forEach(x=>{try{if(m.getLayer(x[0]))m.setPaintProperty(x[0],x[1],x[2])}catch(e){}});
+ try{if(m.getSource('openmaptiles')&&!m.getLayer('g3bld')){
+  m.getStyle().layers.forEach(l=>{if(l.type==='fill-extrusion')try{m.setLayoutProperty(l.id,'visibility','none')}catch(e){}});
+  m.addLayer({id:'g3bld',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],6],0,'#efe6d2',30,'#dccdb0',80,'#c8b48f'],'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.8}});
+ }}catch(e){}
+ try{if(!m.getSource('g3tint'))m.addSource('g3tint',{type:'geojson',data:{type:'FeatureCollection',features:g3Polys()}});
+  if(!m.getLayer('g3tint-l'))m.addLayer({id:'g3tint-l',type:'line',source:'g3tint',paint:{'line-color':'#8fae55','line-width':1.6,'line-opacity':.8,'line-dasharray':[3,2]}})}catch(e){}
 }
 function g3AddLayers(){
  const m=g3.map,E={type:'FeatureCollection',features:[]};
- if(!g3.sat)g3Theme();
+ if(!g3.sat)g3Theme();else{try{if(!m.getSource('g3tint'))m.addSource('g3tint',{type:'geojson',data:{type:'FeatureCollection',features:g3Polys()}})}catch(e){}}
  ['g3d','g3pad','g3st'].forEach(n=>{if(!m.getSource(n))m.addSource(n,{type:'geojson',data:E})});
  m.addLayer({id:'g3d-fill',type:'fill',source:'g3d',paint:{'fill-color':['get','c'],'fill-opacity':.22}});
  m.addLayer({id:'g3d-e',type:'fill-extrusion',source:'g3d',filter:['==',['get','m'],0],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.55,'fill-extrusion-vertical-gradient':true}});
@@ -2947,6 +2978,62 @@ window.g3Open=function(){
  });
 };
 setTimeout(()=>{const pg=$('pagePM');if(pg&&!pg.hidden&&!g3.map&&!g3.failed)window.g3Open()},0);
+
+/* ---------- แผนที่ 3 มิติแบบ GeoType3D สำหรับหน้าภัยรายหมวด และหน้าต่างเลือกตำแหน่ง (v12.1) ---------- */
+const G3_LOC={'CooperativeGesturesHandler.WindowsHelpText':'กด Ctrl ค้างแล้วเลื่อนลูกกลิ้งเพื่อซูมแผนที่','CooperativeGesturesHandler.MacHelpText':'กด ⌘ ค้างแล้วเลื่อนเพื่อซูมแผนที่','CooperativeGesturesHandler.MobileHelpText':'ใช้สองนิ้วเพื่อเลื่อนหรือหมุนแผนที่'};
+const hzCol=lv=>(typeof LVC!=='undefined'&&LVC[lv])||'#9aa7b0';
+async function g3Mini(el,b,alive){
+ if(!el)return null;if(!glOK())throw new Error('no webgl');
+ await loadML();const st=await g3PickStyle();
+ if(alive&&!alive())return null;
+ el.innerHTML='';el.classList.add('g3-mini');
+ const lz=Math.max(2,(b.zoom||10)-1),polys=g3Polys();
+ const m=new maplibregl.Map({container:el,style:st,center:[b.center[1],b.center[0]],zoom:lz,pitch:50,bearing:-12,maxPitch:75,attributionControl:{compact:true},cooperativeGestures:true,locale:G3_LOC});
+ m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+ try{m.addControl(new maplibregl.FullscreenControl(),'top-right')}catch(e){}
+ m.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+ m.on('load',()=>{
+  g3Theme(m);
+  const byName={};(b.pins||[]).forEach(pn=>{byName[pn.name]=pn});
+  const DF=polys.map(f=>{const pn=byName[f.properties.name];return{type:'Feature',geometry:f.geometry,properties:{c:pn?hzCol(pn.lv):'#cfc6b2',h:pn?350+pn.lv*1100:0,has:pn?1:0}}});
+  m.addSource('hzd',{type:'geojson',data:{type:'FeatureCollection',features:DF}});
+  m.addLayer({id:'hzd-f',type:'fill',source:'hzd',paint:{'fill-color':['get','c'],'fill-opacity':.2}});
+  m.addLayer({id:'hzd-x',type:'fill-extrusion',source:'hzd',filter:['==',['get','has'],1],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.78,'fill-extrusion-vertical-gradient':true}});
+  m.addLayer({id:'hzd-l',type:'line',source:'hzd',paint:{'line-color':'#fffdf7','line-width':2}});
+  const mpp=78271.5*Math.cos((b.center[0]||13.6)*Math.PI/180)/Math.pow(2,lz),C=[],P2=[];
+  (b.pins||[]).forEach(pn=>{if(byName[pn.name]&&polys.some(f=>f.properties.name===pn.name))return;const half=mpp*7;C.push({type:'Feature',properties:{c:hzCol(pn.lv),h:mpp*(40+pn.lv*45)},geometry:{type:'Polygon',coordinates:[sq(pn.lat,pn.lon,half)]}})});
+  (b.pts||[]).forEach((q,k)=>{const half=mpp*5*Math.max(.7,Math.min(2.2,q.size||1));C.push({type:'Feature',properties:{c:q.c||'#e5384d',h:mpp*(30+(q.size||1)*28),k},geometry:{type:'Polygon',coordinates:[sq(q.lat,q.lon,half)]}});P2.push({type:'Feature',properties:{c:q.c||'#e5384d'},geometry:{type:'Polygon',coordinates:[sq(q.lat,q.lon,half*2)]}})});
+  m.addSource('hzpad',{type:'geojson',data:{type:'FeatureCollection',features:P2}});
+  m.addLayer({id:'hzpad',type:'fill',source:'hzpad',paint:{'fill-color':['get','c'],'fill-opacity':.3}});
+  m.addSource('hzc',{type:'geojson',data:{type:'FeatureCollection',features:C}});
+  m.addLayer({id:'hzc',type:'fill-extrusion',source:'hzc',paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}});
+  m.on('click','hzc',e=>{const f=e.features&&e.features[0];const q=f&&(b.pts||[])[f.properties.k];if(q)new maplibregl.Popup({offset:10,maxWidth:'260px'}).setLngLat(e.lngLat).setHTML(`<div class="g3-pop">${q.pop}</div>`).addTo(m)});
+  m.on('mouseenter','hzc',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','hzc',()=>m.getCanvas().style.cursor='');
+  (b.pins||[]).forEach(pn=>{const el2=document.createElement('div');el2.className='g3-lab';
+   el2.innerHTML=`<span class="v" style="--c:${hzCol(pn.lv)};${typeof LVFG!=='undefined'&&LVFG[pn.lv]?'color:'+LVFG[pn.lv]:''}">${esc(String(pn.txt))}</span><span class="n">${esc(pn.name)}</span>`;
+   new maplibregl.Marker({element:el2,anchor:'bottom'}).setLngLat([pn.lon,pn.lat]).setPopup(new maplibregl.Popup({offset:22,maxWidth:'260px'}).setHTML(`<div class="g3-pop"><b class="h">${esc(pn.name)}</b><br>${esc(pn.sub)}</div>`)).addTo(m)});
+  if((b.pts||[]).length&&(b.pts||[]).length<=40)(b.pts||[]).forEach(q=>{if(!q.lab)return;const e3=document.createElement('div');e3.className='g3-lab';e3.innerHTML=`<span class="v" style="--c:${q.c||'#e5384d'};font-size:11px;padding:2px 6px">${esc(q.lab)}</span>`;new maplibregl.Marker({element:e3,anchor:'bottom',offset:[0,-4]}).setLngLat([q.lon,q.lat]).setPopup(new maplibregl.Popup({offset:22,maxWidth:'260px'}).setHTML(`<div class="g3-pop">${q.pop}</div>`)).addTo(m)});
+  const rp=refPoint();if(rp.user){const e4=document.createElement('div');e4.className='g3-me';e4.textContent='📍';e4.title='ตำแหน่งของคุณ';new maplibregl.Marker({element:e4,anchor:'bottom'}).setLngLat([rp.lon,rp.lat]).addTo(m)}
+  if((b.zoom||10)>=10&&g3.bounds)try{m.fitBounds(g3.bounds,{padding:30,pitch:50,bearing:-12,duration:0})}catch(e){}
+ });
+ m.on('error',e=>{try{console.warn('g3 mini',e&&e.error&&e.error.message)}catch(_){}});
+ return m;
+}
+async function g3PickerOpen(){
+ if(!glOK())throw new Error('no webgl');
+ await loadML();
+ const c=userLoc?[userLoc.lon,userLoc.lat]:[100.68,13.62],z=userLoc?14.5:10;
+ if(!pkML){
+  const st=await g3PickStyle(),el=$('pickMap');el.innerHTML='';
+  pkML=new maplibregl.Map({container:el,style:st,center:c,zoom:z,pitch:userLoc?45:0,maxPitch:70,attributionControl:{compact:true}});
+  pkML.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+  pkML.on('load',()=>g3Theme(pkML));
+  pkML.on('click',e=>pkPlace(e.lngLat.lat,e.lngLat.lng,false));
+ }else pkML.jumpTo({center:c,zoom:z,pitch:userLoc?45:0});
+ setTimeout(()=>{try{pkML.resize()}catch(e){}},80);
+}
+setTimeout(()=>{try{if(/^#hz-/.test(location.hash)&&typeof renderHzPage==='function')renderHzPage()}catch(e){}},0);
+
 window.g3Refresh=function(){Promise.all([g3LoadPM1(true),g3LoadCams(true)]).then(g3Render)};
 (function g3Tools(){
  const b3=$('g3D3'),bs=$('g3Sat'),bf=$('g3Fit'),bo=$('g3Orbit'),zi=$('g3Zin'),zo=$('g3Zout'),fs=$('g3Full');
