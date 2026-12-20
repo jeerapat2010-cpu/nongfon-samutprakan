@@ -806,6 +806,11 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 .g3-tools button:active{transform:translateY(2px);border-bottom-width:1px}
 .g3-mini{border-color:#d9cba8!important;border-bottom:4px solid #c9b58a!important;box-shadow:0 12px 24px rgba(75,102,38,.16)}
 #hzMap.g3-mini{height:clamp(340px,55vh,520px)}
+/* v12.2 สารพิษ */
+.tox-news{display:grid;gap:7px;margin-top:8px}
+.tox-news a{display:block;padding:9px 12px;border-radius:14px;background:#fffdf7;border:1px solid #e6dcc4;box-shadow:0 3px 0 #d9cfb4;text-decoration:none;color:#3f5a1f;font-size:13px;line-height:1.35}
+.tox-news a small{display:block;margin-top:3px;color:#8a6a4a;font-weight:700;font-size:11px}
+.tox-news a:active{transform:translateY(2px);box-shadow:0 1px 0 #d9cfb4}
 #pickMap .maplibregl-canvas{border-radius:14px}
 .g3-wrap.nolab .g3-cards,.g3-wrap.nolab .g3-lines{display:none}
 .g3-wrap.full{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0}
@@ -1153,7 +1158,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.1</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 11:39 น. (20 DEC 2026) • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.2</b> • ปรับปรุงล่าสุด 20 ธันวาคม 2569 เวลา 12:05 น. (20 DEC 2026) • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -2220,14 +2225,14 @@ const S={
  mea:['กฟน. (1130)','https://www.mea.or.th'],pea:['กฟภ. (1129)','https://www.pea.co.th'],oap:['สำนักงานปรมาณูเพื่อสันติ','https://www.oap.go.th'],
  ddc:['กรมควบคุมโรค (1422)','https://ddc.moph.go.th'],pcd:['กรมควบคุมมลพิษ (1650)','https://www.pcd.go.th'],a4t:['Air4Thai','http://air4thai.com'],
  diw:['กรมโรงงานฯ (1564)','https://www.diw.go.th'],doeb:['กรมธุรกิจพลังงาน','https://www.doeb.go.th'],hydro:['กรมอุทกศาสตร์ (ตารางน้ำ)','https://www.hydro.navy.mi.th'],
- thaiwater:['ThaiWater (สสน.)','https://www.thaiwater.net'],marine:['Open-Meteo Marine','https://open-meteo.com/en/docs/marine-weather-api']
+ thaiwater:['ThaiWater (สสน.)','https://www.thaiwater.net'],rtx:['แอปน้องมายด์เฝ้าแม่น้ำ (ติดตามสารพิษ)','https://jeerapat2010-cpu.github.io/my-html-app/RiverToxin.html'],marine:['Open-Meteo Marine','https://open-meteo.com/en/docs/marine-weather-api']
 };
 const HZ=[
  {id:'flood',n:1,i:'🌊',t:'น้ำท่วมและต้องอพยพ',live:['wx'],src:['tmd','om','thaiwater','ddpm'],tip:'ย้ายของมีค่าขึ้นที่สูง ถอดปลั๊กไฟชั้นล่าง เตรียมถุงยังชีพ/ยา/เอกสารสำคัญ ติดตามประกาศอพยพจากเทศบาล/ปภ. โทร 1784 หรือ 191/1669 กรณีฉุกเฉิน'},
  {id:'power',n:2,i:'🔌',t:'ไฟดับหลายวัน',live:[],src:['mea','pea'],tip:'ชาร์จมือถือ/พาวเวอร์แบงก์ เตรียมไฟฉาย น้ำดื่ม อาหารแห้ง แจ้งไฟดับ กฟน. 1130 / กฟภ. 1129 ห้ามแตะสายไฟที่ล้มหรือตกน้ำ',nolive:'ยังไม่มีข้อมูลไฟดับแบบสดที่เปิดให้เรียกอัตโนมัติ — ตรวจประกาศดับไฟ/แจ้งเหตุที่เว็บ กฟน. กฟภ.'},
  {id:'storm',n:3,i:'🌪️',t:'พายุและลมแรง',live:['wx'],src:['tmd','om'],tip:'เก็บของที่ปลิวง่าย อยู่ห่างต้นไม้ใหญ่ ป้ายโฆษณา และสายไฟ ไม่ขับขี่/เดินเรือเมื่อลมแรง ติดตามประกาศ TMD โทร 1182'},
  {id:'fire',n:4,i:'🔥',t:'ไฟไหม้และควัน',live:['fire','air'],src:['eonet','a4t','ddpm'],tip:'โทร 199 ทันที อพยพตามเส้นทางหนีไฟ ปิดจมูกด้วยผ้าเปียกและก้มต่ำเมื่อมีควัน ห้ามใช้ลิฟต์',nolive:'ไฟไหม้อาคาร/โรงงานทั่วไปไม่มีฟีดสดสาธารณะ — การ์ดนี้ตรวจจุดไฟขนาดใหญ่ (NASA EONET) และฝุ่นควันเท่านั้น'},
- {id:'dust',n:5,i:'😷',t:'ฝุ่นละออง สารเคมีรั่ว กลิ่นผิดปกติ',live:['air'],src:['a4t','pcd','diw'],tip:'สวมหน้ากาก N95 ปิดหน้าต่าง เลี่ยงกิจกรรมกลางแจ้ง หากได้กลิ่นเคมี/ควันผิดปกติแจ้ง กรมควบคุมมลพิษ 1650 หรือกรมโรงงานฯ 1564 และอพยพออกจากต้นลม',nolive:'สารเคมีรั่ว/กลิ่นผิดปกติไม่มีฟีดสด — การ์ดนี้แสดงเฉพาะค่าฝุ่นวัดจริง'},
+ {id:'dust',n:5,i:'☣️',t:'สารพิษต่างๆ (สารเคมี โลหะหนัก น้ำปนเปื้อน)',live:['tox'],src:['rtx','pcd','diw'],tip:'งดดื่มหรือใช้น้ำจากแหล่งที่พบสารปนเปื้อน (การต้มไม่ช่วยกำจัดโลหะหนักอย่างสารหนู) งดกินปลา/สัตว์น้ำจากจุดที่ประกาศเตือน หากได้กลิ่นเคมีหรือเห็นน้ำเปลี่ยนสีผิดปกติ ให้ออกจากพื้นที่ทางเหนือลม แล้วแจ้งกรมควบคุมมลพิษ 1650 หรือกรมโรงงานฯ 1564 มีอาการแสบตา ไอ หายใจลำบาก คลื่นไส้ โทร 1669 หรือศูนย์พิษวิทยารามาธิบดี 1367',nolive:'ข้อมูลมาจากแอปเฝ้าสารพิษ (ผลตรวจทางการและข่าวที่ตรวจสอบแล้ว) ไม่ใช่เซนเซอร์สด — สารเคมีรั่วหรือกลิ่นที่เกิดตอนนี้ให้แจ้ง 1650'},
  {id:'nuke',n:6,i:'☢️',t:'ภัยนิวเคลียร์และรังสีรั่วไหล',live:[],src:['oap','ddpm'],tip:'อยู่ในอาคาร ปิดประตูหน้าต่าง ปิดเครื่องปรับอากาศ/พัดลมระบายอากาศ ฟังประกาศทางการ ห้ามเชื่อข่าวลือ',nolive:'ไม่มีข้อมูลรังสีสดแบบเปิดสำหรับพื้นที่นี้ — ตรวจประกาศจาก สำนักงานปรมาณูเพื่อสันติ/ปภ. เท่านั้น'},
  {id:'quake',n:7,i:'🏚️',t:'แผ่นดินไหวและอาคารเสียหาย',live:['quake'],src:['usgs','tmdq','ddpm'],tip:'ขณะสั่น: ก้มตัว หาที่กำบัง ป้องกันศีรษะ ห่างกระจก หลังสงบ: ตรวจรอยร้าว กลิ่นแก๊ส ออกจากอาคารที่เสียหาย ระวังอาฟเตอร์ช็อก'},
  {id:'heat',n:8,i:'🥵',t:'คลื่นความร้อนและโรคลมแดด',live:['wx'],src:['tmd','om','ddc'],tip:'ดื่มน้ำบ่อยๆ เลี่ยงกลางแจ้งช่วง 11:00–15:00 ระวังเด็ก/ผู้สูงอายุ/ผู้ป่วย อาการเวียนหัว ตัวร้อนจัด ไม่เหงื่อออก โทร 1669'},
@@ -2235,7 +2240,7 @@ const HZ=[
  {id:'gas',n:10,i:'🧯',t:'ก๊าซรั่วและไฟไหม้จากถังแก๊ส',live:[],src:['doeb','ddpm'],tip:'ปิดวาล์วถัง เปิดประตูหน้าต่าง ห้ามเปิด/ปิดไฟหรือสูบบุหรี่ ออกจากพื้นที่ แล้วโทร 191/199 หรือสายด่วนผู้จำหน่ายแก๊ส',nolive:'ก๊าซรั่วเป็นเหตุเฉพาะจุด ไม่มีฟีดสดสาธารณะ — เน้นความปลอดภัยและเบอร์ฉุกเฉิน'},
  {id:'disease',n:11,i:'🦠',t:'โรคระบาดและโรคติดต่อ',live:[],src:['ddc','tmd'],tip:'ล้างมือ สวมหน้ากากเมื่อป่วย ฉีดวัคซีนตามกำหนด ไข้ขึ้นสูง/หายใจลำบากให้พบแพทย์ สอบถามกรมควบคุมโรค 1422',nolive:'ยังไม่มีฟีดสถานการณ์โรครายพื้นที่แบบสดที่เรียกอัตโนมัติได้ — ตรวจประกาศล่าสุดที่กรมควบคุมโรค'}
 ];
-const D={wx:null,marine:null,quake:null,fire:null};
+const D={wx:null,marine:null,quake:null,fire:null,tox:null};
 const WX=()=>D.wx[D.wx.length-1];
 const T={};
 function hzPoint(){return refPoint()}
@@ -2243,13 +2248,32 @@ async function fWx(){const p=hzPoint(),la=[...DISTRICTS.map(d=>d.lat),p.lat].joi
 async function fMarine(){const j=await jget('https://marine-api.open-meteo.com/v1/marine?latitude=13.40&longitude=100.60&hourly=wave_height,sea_level_height_msl&forecast_days=2&timezone=Asia%2FBangkok');D.marine=j;T.marine=new Date()}
 async function fQuake(){const j=await jget('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',15000);D.quake=j;T.quake=new Date()}
 async function fFire(){const p=hzPoint(),dd=1.0;const j=await jget(`https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=open&bbox=${(p.lon-dd).toFixed(2)},${(p.lat+dd).toFixed(2)},${(p.lon+dd).toFixed(2)},${(p.lat-dd).toFixed(2)}`,15000);D.fire=j;T.fire=new Date()}
-const F={wx:fWx,marine:fMarine,quake:fQuake,fire:fFire,air:async()=>{await airFetch(false);T.air=air.t}};
+const TOXB='https://jeerapat2010-cpu.github.io/my-html-app/';
+async function fTox(){
+ const [ev,nw]=await Promise.all([jget(TOXB+'toxin-events.json?t='+Date.now(),15000),jget(TOXB+'toxin-news.json?t='+Date.now(),15000).catch(()=>null)]);
+ const list=(ev&&ev.events||[]).map(e=>({...e,lat:+e.lat,lng:+e.lng})).filter(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lng));
+ D.tox={ev:list,evU:ev&&ev.updated||null,news:(nw&&nw.items||[]).slice(),newsU:nw&&nw.updated||null};T.tox=new Date();
+}
+const F={tox:fTox,wx:fWx,marine:fMarine,quake:fQuake,fire:fFire,air:async()=>{await airFetch(false);T.air=air.t}};
 const errs={};
 async function runKeys(keys){
  await Promise.all([...new Set(keys)].map(async k=>{try{await F[k]();errs[k]=null}catch(e){errs[k]=String(e&&e.message||e)}}));
  hzRender();if(window._hzRenderPage)_hzRenderPage();
 }
 function nextHours(h,hours){const out=[],now=Date.now();(h.time||[]).forEach((t,i)=>{const ms=Date.parse(t+'+07:00');if(ms>=now-3600e3&&ms<=now+hours*3600e3)out.push(i)});return out}
+const TOXC={exceed:'#dc2626',pass:'#16a34a',suspect:'#f59e0b',na:'#94a3b8',sev:'#7a0b1c'},TOXL={exceed:'เกิน/พบสารปนเปื้อน',pass:'ผ่านเกณฑ์',suspect:'ต้องสงสัย/รอผล',na:'ไม่มีข้อมูล',sev:'อันตรายรุนแรง'};
+const TOXT={river:'💧 แม่น้ำ',fish:'🐟 สัตว์น้ำ',waste:'🏭 ขยะ/กากอุตสาหกรรม',upstream:'⛰️ ต้นน้ำ/เหมือง',health:'🩺 สุขภาพ',flood:'🌊 น้ำท่วมพัดสาร'};
+const toxC=st=>TOXC[st]||TOXC.na;
+function toxDT(iso){if(!iso)return '—';const d=new Date(iso);if(isNaN(d))return esc(iso);return d.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' น.'}
+function toxCount(A){const c={exceed:0,suspect:0,pass:0,sev:0};A.forEach(e=>{c[e.st]=(c[e.st]||0)+1});c.exceed+=c.sev;return c}
+const toxRec=e=>{const t=Date.parse(e.d||'');return Number.isFinite(t)&&Date.now()-t<=120*864e5};
+function toxNear(p){const A=(D.tox&&D.tox.ev)||[];const s=A.map(e=>({e,d:km(p.lat,p.lon,e.lat,e.lng),rec:toxRec(e)})).sort((a,b)=>a.d-b.d);const R=s.filter(x=>x.rec&&x.e.st!=='pass');return{all:A,sorted:s,near:s[0]||null,nearRec:R[0]||null,r50:R.filter(x=>x.d<=50).length,old50:s.filter(x=>!x.rec&&x.d<=50&&x.e.st!=='pass').length}}
+function toxUrls(t){return [...new Set(String(t||'').match(/https:\/\/[^\s"'<>)\]·,]+/g)||[])].slice(0,3)}
+function toxPop(e,d){
+ const pr=(e.pr||[]).map(x=>`<span style="display:inline-block;margin:1px 2px;padding:0 5px;border-radius:8px;font-size:10.5px;background:${x[2]===0?'#fde2e2':x[2]===1?'#e3f5e8':'#eef0f2'};color:${x[2]===0?'#b91c1c':x[2]===1?'#15803d':'#555'}">${esc(x[1]||x[0])}${x[2]===0?' เกิน':x[2]===1?' ผ่าน':''}</span>`).join('');
+ const u=toxUrls(e.txt).map((x,i)=>`<a href="${esc(x)}" target="_blank" rel="noopener">อ้างอิง ${i+1}</a>`).join(' • ');
+ return `<b class="h">${esc(e.title||e.sh||'')}</b><br><span style="color:${toxC(e.st)};font-weight:900">● ${esc(TOXL[e.st]||e.st)}</span> ${esc(TOXT[e.t]||'')}<br>📍 ${esc(e.place||'')}${e.prov?' · '+esc(e.prov):''}${d!=null?` (ห่าง ~${d.toFixed(0)} กม.)`:''}<br>🕒 ${esc(e.dt||e.d||'')}${pr?'<br>'+pr:''}${e.ag?`<br>🏛️ ${esc(e.ag)}`:''}${e.lab?`<br>🧪 ${esc(e.lab)}`:''}<br>${u?u+' • ':''}<a href="https://jeerapat2010-cpu.github.io/my-html-app/RiverToxin.html" target="_blank" rel="noopener">ดูเต็มในแอปเฝ้าแม่น้ำ</a>`;
+}
 function evalH(c){
  const keys=c.live,none={na:true,text:c.nolive||'ไม่มีข้อมูลสดอัตโนมัติ',t:null};
  if(!keys.length)return none;
@@ -2279,12 +2303,11 @@ function evalH(c){
   return{lv,t:T.fire,text:near?`พบจุดไฟขนาดใหญ่ที่ติดตามโดย NASA ${ev.length} จุด ใกล้สุด ~${near.d.toFixed(0)} กม. (${esc(near.t)})`:'ไม่พบเหตุไฟป่า/ไฟขนาดใหญ่ในรัศมี ~100 กม. จาก NASA EONET',extra:`${pm!=null?`ฝุ่น PM2.5 บริเวณนี้ ${pm.toFixed(0)} µg/m³ • `:''}<small>${esc(c.nolive)}</small>`};
  }
  if(c.id==='dust'){
-  const pm=dustVal();if(pm==null)return{lv:null,text:'ยังไม่มีค่าฝุ่นของพื้นที่นี้',t:T.air||null};
-  const lv=pm>150?3:pm>75?2:pm>37.5?1:0;
-  const rp=hzPoint();let near=null;air.stations.forEach(s=>{if(!s.m.PM25||!Number.isFinite(s.ms)||Date.now()-s.ms>3*3600e3)return;const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
-  const pm10=near&&near.d<=25&&near.s.m.PM10?` • PM10 ${near.s.m.PM10.v.toFixed(0)}`:'';
-  const u=pm01Signal(rp.di,rp);
-  return{lv,t:T.air||air.t,text:`PM2.5 ${pm.toFixed(0)} µg/m³${pm10} ${near&&near.d<=25?`(สถานี ${esc(near.s.name)} ${near.d.toFixed(1)} กม.)`:'(ค่าโมเดล)'}${u?`<br>🔬 ฝุ่นจิ๋ว PM0.1: <b style="color:${PM01_LV[u.lv].c}">${PM01_LV[u.lv].t}</b> <small>(ค่าประมาณการจาก PM2.5${u.no2!=null?' + NO₂':''} — ยังไม่มีสถานีวัด PM0.1 จริง)</small>`:''}<br><small>${esc(c.nolive)}</small>`};
+  const tx=toxNear(p),A=tx.all;
+  if(!A.length)return{lv:null,text:'ยังไม่มีข้อมูลจากแอปเฝ้าสารพิษ',t:T.tox||null};
+  const n0=tx.near,nr=tx.nearRec,n=nr||n0,cnt=toxCount(A);
+  const lv=!nr?0:(nr.e.st==='exceed'||nr.e.st==='sev')?(nr.d<=50?2:nr.d<=100?1:0):nr.e.st==='suspect'&&nr.d<=50?1:0;
+  return{lv,t:T.tox,text:`จากแอปเฝ้าสารพิษ: ทั่วประเทศ ${A.length} เหตุการณ์ (เกินเกณฑ์ ${cnt.exceed} • ต้องสงสัย ${cnt.suspect} • ผ่านเกณฑ์ ${cnt.pass})<br>${nr?'เหตุการณ์ล่าสุดที่ใกล้ที่สุด':'ใกล้ที่สุด'} ~${n.d.toFixed(0)} กม.: <b style="color:${toxC(n.e.st)}">${esc(n.e.sh||n.e.place||'')}</b> ${esc(n.e.prov||'')} — ${esc(TOXL[n.e.st]||n.e.st)}${n.rec?'':' <small style="display:inline">(เหตุเก่า เกิน 4 เดือน)</small>'}${tx.old50?`<br>มีเหตุเก่า (เกิน 4 เดือน) ในรัศมี 50 กม. อีก ${tx.old50} จุด ใช้เป็นข้อมูลประกอบ`:''}${tx.r50?`<br>⚠️ มี ${tx.r50} เหตุการณ์ล่าสุด (ภายใน 4 เดือน) ในรัศมี 50 กม.`:`<br>ไม่พบเหตุการณ์สารพิษล่าสุด (ภายใน 4 เดือน) ในรัศมี 50 กม.`}`,extra:`<small>ผลตรวจในแอปอัปเดต ${toxDT(D.tox.evU)} • ข่าวอัปเดต ${toxDT(D.tox.newsU)} — ${esc(c.nolive)}</small>`};
  }
  if(c.id==='quake'){
   const f=(D.quake.features||[]).map(x=>{const g=x.geometry.coordinates,pr=x.properties;return{m:pr.mag,place:pr.place,ms:pr.time,d:km(p.lat,p.lon,g[1],g[0])}}).filter(x=>x.m!=null);
@@ -2332,17 +2355,17 @@ let hzTimer=null;
 window.hazOpen=function(){
  const stale=!T.wx||Date.now()-T.wx.getTime()>10*60*1000;
  hzRender();
- if(stale)runKeys(['wx','marine','quake','fire','air']);
+ if(stale)runKeys(['wx','marine','quake','fire','air','tox']);
 };
-if($('hzAll'))$('hzAll').onclick=async()=>{const b=$('hzAll');b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh_all',{});await runKeys(['wx','marine','quake','fire','air']);b.disabled=false;b.textContent='⟳ อัปเดตทั้งหมด'};
-setInterval(()=>{const pg=$('pageHazard');if(pg&&!pg.hidden&&!document.hidden)runKeys(['wx','marine','quake','fire','air'])},15*60*1000);
-document.addEventListener('userloc',()=>{const pg=$('pageHazard');if(pg&&!pg.hidden){runKeys(['wx','marine','quake','fire','air'])}else{T.wx=null}});
+if($('hzAll'))$('hzAll').onclick=async()=>{const b=$('hzAll');b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh_all',{});await runKeys(['wx','marine','quake','fire','air','tox']);b.disabled=false;b.textContent='⟳ อัปเดตทั้งหมด'};
+setInterval(()=>{const pg=$('pageHazard');if(pg&&!pg.hidden&&!document.hidden)runKeys(['wx','marine','quake','fire','air','tox'])},15*60*1000);
+document.addEventListener('userloc',()=>{const pg=$('pageHazard');if(pg&&!pg.hidden){runKeys(['wx','marine','quake','fire','air','tox'])}else{T.wx=null}});
 
 /* ---------- 5) หน้าภัยแยกรายหมวด (แพทเทิร์นเดียวกับหน้าฝุ่น PM2.5) ---------- */
-const TAB={flood:['🌊','น้ำท่วม'],power:['🔌','ไฟดับ'],storm:['🌪️','พายุ/ลม'],fire:['🔥','ไฟไหม้'],dust:['🌫️','ฝุ่น/เคมี/กลิ่น'],nuke:['☢️','รังสี'],quake:['🏚️','แผ่นดินไหว'],heat:['🥵','ความร้อน'],surge:['🌀','น้ำทะเลหนุน'],gas:['🧯','ก๊าซรั่ว'],disease:['🦠','โรคระบาด']};
+const TAB={flood:['🌊','น้ำท่วม'],power:['🔌','ไฟดับ'],storm:['🌪️','พายุ/ลม'],fire:['🔥','ไฟไหม้'],dust:['☣️','สารพิษ'],nuke:['☢️','รังสี'],quake:['🏚️','แผ่นดินไหว'],heat:['🥵','ความร้อน'],surge:['🌀','น้ำทะเลหนุน'],gas:['🧯','ก๊าซรั่ว'],disease:['🦠','โรคระบาด']};
 window.hzIds=HZ.map(c=>c.id);
 const LVC=['#22b965','#f2c200','#ff8a3d','#e5384d'],LVFG=['#fff','#4a3a00','#fff','#fff'];
-const PUSHNOTE={flood:'Push ฝนของระบบ (ฝนกำลังจะตก) ช่วยเตือนปัจจัยน้ำท่วมได้ แต่ยังไม่มี Push ระดับน้ำ',dust:'ระบบมี Push ฝุ่น PM2.5 อัตโนมัติทุกชั่วโมงอยู่แล้ว'};
+const PUSHNOTE={flood:'Push ฝนของระบบ (ฝนกำลังจะตก) ช่วยเตือนปัจจัยน้ำท่วมได้ แต่ยังไม่มี Push ระดับน้ำ',dust:'หมวดสารพิษยังไม่ส่ง Push อัตโนมัติ ดูผลตรวจล่าสุดได้ในหน้านี้ (ฝุ่น PM2.5 มี Push อัตโนมัติแยกในหน้า ฝุ่นและมลพิษ)'};
 let curHz=null,hzMap=null,hzTok=0;
 (function buildTabs(){
  const nav=$('pageTabs');if(!nav)return;
@@ -2375,7 +2398,16 @@ function buildHz(c){
    out.tiles+=tile(d.short,v.toFixed(0),u,lv,bar,c.id==='flood'?`สูงสุด ${m.r1.toFixed(1)} มม./ชม.`:c.id==='storm'?'กระโชกสูงสุด 24 ชม.':'ที่รู้สึกได้สูงสุด 24 ชม.');
   });
  }else if(c.id==='dust'){
-  (typeof pmCache!=='undefined'&&pmCache||[]).forEach((d,i)=>{if(d.now==null)return;const lv=d.now>150?3:d.now>75?2:d.now>37.5?1:0;out.pins.push({lat:DISTRICTS[i].lat,lon:DISTRICTS[i].lon,txt:Math.round(d.now),lv,name:d.name,sub:`PM2.5 ${d.now.toFixed(0)}`});out.tiles+=tile(d.short,d.now.toFixed(1),'µg/m³',lv,d.now/75*100,d.src==='measured'?'📍 วัดจริง Air4Thai':'🧪 ค่าแบบจำลอง')});
+  const tx=toxNear(p),A=tx.all;if(!A.length)return out;
+  const cnt=toxCount(A),tl=(k,v,col,meta)=>`<div class="pm-item"><div class="pm-name">${k}</div><div class="pm-val" style="color:${col}">${v}<span>เหตุการณ์</span></div><div class="pm-meta"><span>${meta}</span></div></div>`;
+  out.tiles+=tl('🔴 เกิน/พบสาร',cnt.exceed,TOXC.exceed,'ผลตรวจเกินค่ามาตรฐาน')+tl('🟠 ต้องสงสัย',cnt.suspect,TOXC.suspect,'รอผลตรวจยืนยัน')+tl('🟢 ผ่านเกณฑ์',cnt.pass,TOXC.pass,'ตรวจแล้วอยู่ในเกณฑ์');
+  tx.sorted.slice(0,6).forEach(x=>{out.tiles+=`<div class="pm-item"><div class="pm-name">${esc(x.e.sh||x.e.place||'')}</div><div class="pm-val" style="color:${toxC(x.e.st)}">${x.d.toFixed(0)}<span>กม.</span></div><span class="pm-lvl" style="background:${toxC(x.e.st)};color:#fff">${esc(TOXL[x.e.st]||x.e.st)}</span><div class="pm-meta"><span>${esc(TOXT[x.e.t]||'')} ${esc(x.e.prov||'')}</span></div><div class="pm-src">${esc((x.e.pr||[]).filter(r=>r[2]===0).map(r=>r[1]).join(', ')||'')}${x.e.d?' • '+esc(x.e.d):''}${x.rec?'':' • เหตุเก่า'}</div></div>`});
+  out.pts=tx.sorted.map(x=>({lat:x.e.lat,lon:x.e.lng,c:toxC(x.e.st),lab:x.e.sh||'',size:x.e.st==='exceed'||x.e.st==='sev'?1.6:x.e.st==='suspect'?1.2:.8,pop:toxPop(x.e,x.d)}));
+  out.extra=m=>tx.sorted.forEach(x=>L.circleMarker([x.e.lat,x.e.lng],{radius:x.e.st==='pass'?6:9,color:'#fff',weight:1.5,fillColor:toxC(x.e.st),fillOpacity:.85}).addTo(m).bindPopup(toxPop(x.e,x.d),{maxWidth:260}));
+  out.zoom=5;out.center=[14.6,100.6];
+  const nw=(D.tox.news||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,8);
+  out.after=`<div class="province-title" style="margin-top:12px">📰 ข่าวสารพิษล่าสุด <small style="font-weight:700;color:#8a6a4a">(อัปเดต ${toxDT(D.tox.newsU)})</small></div><div class="tox-news">${nw.map(n=>`<a href="${esc(/^https:\/\//.test(n.url||'')?n.url:'#')}" target="_blank" rel="noopener" data-hz="dust" data-host="${esc(String(n.url||'').split('/')[2]||'')}"><b>${esc(n.title||'')}</b><small>${esc(n.source||'')}${n.date?' • '+esc(String(n.date).slice(0,10)):''}</small></a>`).join('')||'<div class="province-note">ยังไม่มีข่าว</div>'}</div>
+  <div class="province-note" style="margin-top:8px">สีแท่งบนแผนที่: <b style="color:${TOXC.exceed}">แดง</b> เกินเกณฑ์ • <b style="color:${TOXC.suspect}">ส้ม</b> ต้องสงสัย • <b style="color:${TOXC.pass}">เขียว</b> ผ่านเกณฑ์ — แตะแท่งเพื่อดูสารที่ตรวจ หน่วยงาน และลิงก์อ้างอิง</div>`;
  }else if(c.id==='fire'){
   const ev=(D.fire&&D.fire.events||[]).map(e=>{const g=(e.geometry||[]).slice(-1)[0];return g&&g.type==='Point'?{t:e.title,lat:g.coordinates[1],lon:g.coordinates[0]}:null}).filter(Boolean);
   DISTRICTS.forEach(d=>{const near=ev.map(e=>km(d.lat,d.lon,e.lat,e.lon)).sort((a,b)=>a-b)[0];const lv=near==null?0:near<=50?2:near<=100?1:0;out.tiles+=tile(d.short,near==null?'ไม่พบ':near.toFixed(0),near==null?'':'กม.',lv,null,near==null?'ไม่มีจุดไฟในรัศมี ~100 กม.':'จุดไฟใกล้สุด')});
@@ -2420,7 +2452,7 @@ function renderHzPage(){
  <div class="card pm-card"><div class="province-title">${c.i} ${esc(c.t)} ${chip}</div>
   <div class="province-note">📍 จุดอ้างอิง: ${esc(rp.label)}${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}</div>
   <div class="pm-summary">${r.text}${r.extra?'<small>'+r.extra+'</small>':''}</div>
-  <div class="simple-grid">${b.tiles}</div>
+  <div class="simple-grid">${b.tiles}</div>${b.after||''}
   <div class="pm-foot">🕒 ${tt}<br>📚 ที่มา: ${links}<br>ข้อมูลนี้ช่วยประกอบการตัดสินใจ ไม่ใช่ประกาศทางการ — ยึดประกาศ ปภ./TMD เป็นหลัก</div>
   ${live?`<div class="pm-alert-cta"><button type="button" id="hzpUpd">⟳ อัปเดตข้อมูลหมวดนี้</button></div>`:''}
  </div>
