@@ -804,6 +804,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 .g3-tools button{border-radius:12px;padding:6px 10px;font-size:12px;font-weight:900;font-family:inherit;color:#5b4a2e;background:linear-gradient(180deg,#fffdf7,#f1e7d0);border:1px solid #dccaa4;border-bottom:3px solid #c4ab7c;box-shadow:0 4px 10px rgba(110,84,40,.14),inset 0 1px 0 #fff;cursor:pointer}
 .g3-tools button.on{color:#fff;background:linear-gradient(180deg,#a8c46a,#6f8f3a);border-color:#87a64c;border-bottom-color:#4b6626}
 .g3-tools button:active{transform:translateY(2px);border-bottom-width:1px}
+.g3-wrap.nolab .g3-cards,.g3-wrap.nolab .g3-lines{display:none}
 .g3-wrap.full{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0}
 .g3-wrap.full #g3map{height:100vh;height:100dvh}
 .g3-pt{border-collapse:collapse;margin:5px 0;font-size:12px;width:100%}.g3-pt td{padding:2px 3px;border-bottom:1px dashed #eadfc6}
@@ -1061,7 +1062,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
     <div class="province-note">แผนที่เดียวเห็นทุกค่า: ป้ายของแต่ละอำเภอแสดง PM1.0 PM2.5 PM10 PM0.1 O₃ NO₂ CO SO₂ และ UV พร้อมกัน (สีตามระดับผลต่อสุขภาพ) • ปุ่มด้านล่างเลือกชนิดที่ใช้ระบายสีและความสูงแท่ง 3 มิติ • แตะแท่งสถานีเพื่อดูค่าทุกชนิดที่วัดได้ ณ จุดนั้น</div>
     <div class="g3-pols" id="g3Pols" role="toolbar" aria-label="เลือกชนิดฝุ่นและมลพิษ"></div>
     <div class="g3-wrap" id="g3Wrap"><div id="g3map"><div class="g3-fail">กำลังโหลดแผนที่ 3 มิติ…</div></div><svg class="g3-lines" id="g3Lines" aria-hidden="true"></svg><div class="g3-cards" id="g3Cards"></div><button type="button" class="g3-exit" id="g3Exit">✕ ออกจากเต็มจอ</button></div>
-    <div class="g3-tools"><button type="button" id="g3D3" class="on">🧊 3 มิติ</button><button type="button" id="g3Sat">🛰️ ดาวเทียม</button><button type="button" id="g3Fit">🎯 มุมเริ่มต้น</button><button type="button" id="g3Orbit">🔄 หมุนรอบ</button><button type="button" id="g3Zin" aria-label="ซูมเข้า">➕</button><button type="button" id="g3Zout" aria-label="ซูมออก">➖</button><button type="button" id="g3Full">⛶ เต็มจอ</button></div>
+    <div class="g3-tools"><button type="button" id="g3D3" class="on">🧊 3 มิติ</button><button type="button" id="g3Sat">🛰️ ดาวเทียม</button><button type="button" id="g3Fit">🎯 มุมเริ่มต้น</button><button type="button" id="g3Orbit">🔄 หมุนรอบ</button><button type="button" id="g3Zin" aria-label="ซูมเข้า">➕</button><button type="button" id="g3Zout" aria-label="ซูมออก">➖</button><button type="button" id="g3Lab" class="on">🏷️ ป้ายทุกค่า</button><button type="button" id="g3Full">⛶ เต็มจอ</button></div>
     <div class="g3-badge" id="g3Badge"></div>
     <div class="g3-legend" id="g3Legend"></div>
     <div class="g3-key" id="g3Key"></div>
@@ -2777,7 +2778,7 @@ function g3AddLayers(){
 function g3Bind(){
  const m=g3.map;m.on('move',g3Layout);m.on('resize',g3Layout);
  const pick=(e,lay)=>{const f=e.features&&e.features[0];if(!f)return;
-  if(lay==='st'){g3PopSt(f.properties.k,e.lngLat)}else{const di=+f.properties.di;if(di>=0){g3.sel=di;g3PopD(di,e.lngLat);g3Draw();g3Info()}}};
+  if(lay==='st'){g3PopSt(f.properties.k,e.lngLat)}else{try{if(m.queryRenderedFeatures(e.point,{layers:['g3st']}).length)return}catch(_){}const di=+f.properties.di;if(di>=0){g3.sel=di;g3PopD(di,e.lngLat);g3Draw();g3Info()}}};
  ['g3d-m','g3d-e','g3d-fill'].forEach(l=>{m.on('click',l,e=>pick(e,'d'));m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')});
  m.on('click','g3st',e=>{e.originalEvent&&(e.originalEvent._g3=1);pick(e,'st')});
  m.on('mouseenter','g3st',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','g3st',()=>m.getCanvas().style.cursor='');
@@ -2949,6 +2950,7 @@ setTimeout(()=>{const pg=$('pagePM');if(pg&&!pg.hidden&&!g3.map&&!g3.failed)wind
 window.g3Refresh=function(){Promise.all([g3LoadPM1(true),g3LoadCams(true)]).then(g3Render)};
 (function g3Tools(){
  const b3=$('g3D3'),bs=$('g3Sat'),bf=$('g3Fit'),bo=$('g3Orbit'),zi=$('g3Zin'),zo=$('g3Zout'),fs=$('g3Full');
+ const bl=$('g3Lab');if(bl)bl.onclick=()=>{const w=$('g3Wrap');const off=!w.classList.toggle('nolab');bl.classList.toggle('on',!off);ga('g3_toggle_labels',{on:!off})};
  if(zi)zi.onclick=()=>g3.map&&g3.map.zoomIn();if(zo)zo.onclick=()=>g3.map&&g3.map.zoomOut();
  const g3Full=on=>{const w=$('g3Wrap'),fs=$('g3Full');if(!w)return;w.classList.toggle('full',on);if(fs){fs.classList.toggle('on',on)}document.body.style.overflow=on?'hidden':'';setTimeout(()=>{try{g3.map&&g3.map.resize();g3Layout()}catch(e){}},60)};
  if(fs)fs.onclick=()=>g3Full(!$('g3Wrap').classList.contains('full'));const ex=$('g3Exit');if(ex)ex.onclick=()=>g3Full(false);
