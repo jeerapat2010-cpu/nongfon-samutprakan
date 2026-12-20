@@ -2937,7 +2937,7 @@ window.g3Render=g3Render;
 window.g3Open=function(){
  const card=$('g3Card'),old=$('pmMapCardOld');
  g3Render();
- Promise.all([g3LoadPM1(false),g3LoadCams(false)]).then(g3Render);
+ g3LoadCams(false).then(g3Render);g3LoadPM1(false).then(g3Render);
  if(g3.failed){if(old)old.hidden=false;if(typeof initPMMap==='function')initPMMap();return}
  g3Init().then(()=>{if(g3.map)setTimeout(()=>{try{g3.map.resize()}catch(e){}},80)}).catch(e=>{
   g3.failed=true;
@@ -2945,6 +2945,7 @@ window.g3Open=function(){
   if(old)old.hidden=false;if(typeof initPMMap==='function')initPMMap();
  });
 };
+setTimeout(()=>{const pg=$('pagePM');if(pg&&!pg.hidden&&!g3.map&&!g3.failed)window.g3Open()},0);
 window.g3Refresh=function(){Promise.all([g3LoadPM1(true),g3LoadCams(true)]).then(g3Render)};
 (function g3Tools(){
  const b3=$('g3D3'),bs=$('g3Sat'),bf=$('g3Fit'),bo=$('g3Orbit'),zi=$('g3Zin'),zo=$('g3Zout'),fs=$('g3Full');
