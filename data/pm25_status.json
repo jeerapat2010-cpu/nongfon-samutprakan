@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-22T03:17:35.237221+07:00",
+  "generated_at": "2026-12-22T09:42:54.164175+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -16,33 +16,33 @@
     "ok": true,
     "count": 46
   },
-  "measured_count": 3,
+  "measured_count": 6,
   "air4thai": {
     "ok": true,
-    "stations_total": 182,
+    "stations_total": 181,
     "insecure_tls": true
   },
   "province": {
     "level": 1,
     "label": "ดี",
-    "max_district": "เมืองสมุทรปราการ",
-    "max_value": 15.2
+    "max_district": "บางพลี",
+    "max_value": 21.3
   },
   "districts": [
     {
       "name": "เมืองสมุทรปราการ",
       "short": "เมืองฯ",
-      "now": 15.2,
-      "avg3": 15.2,
-      "avg24": 12.9,
-      "max6": 22.7,
-      "model_now": 15.5,
+      "now": 15.6,
+      "avg3": 15.6,
+      "avg24": 14.5,
+      "max6": 23.3,
+      "model_now": 19.4,
       "source": "measured",
       "station": {
         "id": "16t",
         "name": "โรงไฟฟ้าพระนครใต้",
         "km": 4.8,
-        "time": "2026-12-22T03:00:00+07:00"
+        "time": "2026-12-22T09:00:00+07:00"
       },
       "level": 1,
       "label": "ดี"
@@ -50,39 +50,53 @@
     {
       "name": "บางพลี",
       "short": "บางพลี",
-      "now": 11.9,
-      "avg3": 11.8,
-      "avg24": 8.0,
-      "max6": 18.6,
-      "source": "model",
-      "level": 0,
-      "label": "ดีมาก"
+      "now": 21.3,
+      "avg3": 21.3,
+      "avg24": 8.3,
+      "max6": 12.5,
+      "model_now": 12.5,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 9.4,
+        "time": "2026-12-22T08:00:00+07:00"
+      },
+      "level": 1,
+      "label": "ดี"
     },
     {
       "name": "บางบ่อ",
       "short": "บางบ่อ",
-      "now": 11.9,
-      "avg3": 11.8,
-      "avg24": 8.0,
-      "max6": 18.6,
-      "source": "model",
-      "level": 0,
-      "label": "ดีมาก"
+      "now": 21.3,
+      "avg3": 21.3,
+      "avg24": 8.3,
+      "max6": 12.5,
+      "model_now": 12.5,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 8.6,
+        "time": "2026-12-22T08:00:00+07:00"
+      },
+      "level": 1,
+      "label": "ดี"
     },
     {
       "name": "พระประแดง",
       "short": "พระประแดง",
-      "now": 15.0,
-      "avg3": 15.0,
-      "avg24": 12.9,
-      "max6": 22.7,
-      "model_now": 15.5,
+      "now": 18.0,
+      "avg3": 18.0,
+      "avg24": 14.5,
+      "max6": 23.3,
+      "model_now": 19.4,
       "source": "measured",
       "station": {
         "id": "17t",
         "name": "บ้านพักกรมอุตสาหกรรมพื้นฐานและการเหมืองแร่",
         "km": 0.7,
-        "time": "2026-12-22T03:00:00+07:00"
+        "time": "2026-12-22T09:00:00+07:00"
       },
       "level": 1,
       "label": "ดี"
@@ -90,17 +104,17 @@
     {
       "name": "พระสมุทรเจดีย์",
       "short": "พระสมุทรเจดีย์",
-      "now": 15.2,
-      "avg3": 15.2,
-      "avg24": 12.9,
-      "max6": 22.7,
-      "model_now": 15.5,
+      "now": 15.6,
+      "avg3": 15.6,
+      "avg24": 14.5,
+      "max6": 23.3,
+      "model_now": 19.4,
       "source": "measured",
       "station": {
         "id": "16t",
         "name": "โรงไฟฟ้าพระนครใต้",
         "km": 5.5,
-        "time": "2026-12-22T03:00:00+07:00"
+        "time": "2026-12-22T09:00:00+07:00"
       },
       "level": 1,
       "label": "ดี"
@@ -108,18 +122,25 @@
     {
       "name": "บางเสาธง",
       "short": "บางเสาธง",
-      "now": 11.9,
-      "avg3": 11.8,
-      "avg24": 8.0,
-      "max6": 18.6,
-      "source": "model",
-      "level": 0,
-      "label": "ดีมาก"
+      "now": 21.3,
+      "avg3": 21.3,
+      "avg24": 8.3,
+      "max6": 12.5,
+      "model_now": 12.5,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 5.4,
+        "time": "2026-12-22T08:00:00+07:00"
+      },
+      "level": 1,
+      "label": "ดี"
     }
   ],
   "push": {
     "last_decision": {
-      "time": "2026-12-22T03:17:35.237221+07:00",
+      "time": "2026-12-22T09:42:54.164175+07:00",
       "action": "none",
       "reason": "ฝุ่นต่ำกว่าเกณฑ์แจ้งเตือน",
       "level": 1,
