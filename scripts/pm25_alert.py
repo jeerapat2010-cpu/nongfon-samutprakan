@@ -717,7 +717,16 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
                         entry["onesignal_note"] = json.dumps(rj.get("errors"), ensure_ascii=False)[:160]
                     if "recipients" in rj:
                         entry["recipients"] = rj.get("recipients")
-                if resp.ok:
+                no_rcpt = resp.ok and isinstance(rj, dict) and not rj.get("id")
+                if no_rcpt:
+                    # OneSignal ตอบ 200 แต่ไม่สร้างการแจ้งเตือน = ไม่มีเครื่องที่ลงทะเบียนรับ Push อยู่เลย
+                    decision.update({"action": "no_recipients", "auth_method": method,
+                                     "reason": "OneSignal ไม่พบเครื่องที่ลงทะเบียนรับ Push"})
+                    entry["status"] = "no_recipients"
+                    history.append(entry)
+                    if action == "send":
+                        state.update({"notified_level": prov_level, "last_push_at": now.isoformat()})
+                elif resp.ok:
                     decision.update({"action": "sent" if action == "send" else "test_sent", "auth_method": method})
                     entry["status"] = "sent" if action == "send" else "test"
                     history.append(entry)

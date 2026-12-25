@@ -1710,11 +1710,11 @@ function renderPMAlertStatus(s){
  }
  const p=s.province, d=s.push?.last_decision||{};
  const lvlTxt=p?`${p.level>=3?'⚠️':'✅'} ตอนนี้ระดับจังหวัด: <b>${p.label}</b> (สูงสุด ${p.max_district} ${Number(p.max_value).toFixed(1)} µg/ลบ.ม.)`:'ยังไม่มีค่าฝุ่นล่าสุด';
- const actionTxt={sent:'ส่งแจ้งเตือนแล้ว',skipped:'ไม่ต้องส่ง (เคยแจ้งระดับนี้แล้ว)',none:'ยังไม่เข้าเกณฑ์แจ้งเตือน',suppressed:'รอส่ง (ช่วงพัก/ครบโควตา)',failed:'ส่งไม่สำเร็จ จะลองใหม่รอบถัดไป',fetch_failed:'ดึงข้อมูลฝุ่นไม่สำเร็จ',no_data:'ไม่มีข้อมูล',test_sent:'ส่งข้อความทดสอบแล้ว',dry_run:'ซ้อมคำนวณ'}[d.action]||d.action||'—';
+ const actionTxt={sent:'ส่งแจ้งเตือนแล้ว',skipped:'ไม่ต้องส่ง (เคยแจ้งระดับนี้แล้ว)',none:'ยังไม่เข้าเกณฑ์แจ้งเตือน',suppressed:'รอส่ง (ช่วงพัก/ครบโควตา)',failed:'ส่งไม่สำเร็จ จะลองใหม่รอบถัดไป',fetch_failed:'ดึงข้อมูลฝุ่นไม่สำเร็จ',no_data:'ไม่มีข้อมูล',test_sent:'ส่งข้อความทดสอบแล้ว',dry_run:'ซ้อมคำนวณ',no_recipients:'ส่งแล้วแต่ไม่มีเครื่องที่ลงทะเบียนรับ Push'}[d.action]||d.action||'—';
  const last=s.push?.last_sent_at;
  stEl.innerHTML=`${lvlTxt}<br>สถานะรอบล่าสุด: ${actionTxt}${d.time?` • ตรวจเมื่อ ${formatThaiDateTime(d.time)}`:''}<br>แจ้งเตือนล่าสุด: ${last?formatThaiDateTime(last):'ยังไม่เคยส่ง'}`;
  const rows=(s.push?.history||[]).slice(-6).reverse();
- hist.innerHTML=rows.length?rows.map(h=>`<div class="row"><span class="t">${formatThaiDateTime(h.time)}</span><span>${h.status==='failed'?'<span class="st-failed">ส่งไม่สำเร็จ</span> ':''}${String(h.title||'').replace(/[<>&]/g,'')}<br><span style="color:#8a6a4a">${String(h.body||'').replace(/[<>&]/g,'')}</span></span></div>`).join(''):'<div class="pm-alert-empty">ยังไม่มีประวัติการส่งแจ้งเตือนฝุ่น</div>';
+ hist.innerHTML=rows.length?rows.map(h=>`<div class="row"><span class="t">${formatThaiDateTime(h.time)}</span><span>${h.status==='failed'?'<span class="st-failed">ส่งไม่สำเร็จ</span> ':h.status==='no_recipients'?'<span class="st-failed">ไม่มีเครื่องลงทะเบียนรับ</span> ':''}${String(h.title||'').replace(/[<>&]/g,'')}<br><span style="color:#8a6a4a">${String(h.body||'').replace(/[<>&]/g,'')}</span></span></div>`).join(''):'<div class="pm-alert-empty">ยังไม่มีประวัติการส่งแจ้งเตือนฝุ่น</div>';
 }
 
 /* ===== GA4 helper ===== */
