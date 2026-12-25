@@ -49,6 +49,10 @@ DISTRICTS = [
     {"name": "พระสมุทรเจดีย์", "short": "พระสมุทรเจดีย์", "lat": 13.56861, "lon": 100.56167},
     {"name": "บางเสาธง", "short": "บางเสาธง", "lat": 13.59472, "lon": 100.83000},
 ]
+# จุดเฝ้าพิเศษนอกจังหวัด (ไม่นับรวมในระดับจังหวัด/การนับอำเภอ) - v12.7
+WATCH_POINTS = [
+    {"id": "tni", "name": "สถาบันเทคโนโลยีไทย-ญี่ปุ่น", "short": "TNI", "lat": 13.73801, "lon": 100.62839},
+]
 
 # ระดับ 0..4 : ขอบบนของแต่ละระดับ (µg/m3) ตามเกณฑ์ PCD ค่าเฉลี่ย 24 ชม.
 LEVEL_MAX = [15.0, 25.0, 37.5, 75.0, float("inf")]
@@ -257,7 +261,7 @@ def pick_obs(stations, now):
         per.append(None if best is None else {**best[1], "km": round(best[2], 1)})
     nearby = []
     for p in parsed:
-        if p["in_province"] or any(km_between(d["lat"], d["lon"], p["lat"], p["lon"]) <= OBS_NEARBY_KM for d in DISTRICTS):
+        if p["in_province"] or any(km_between(d["lat"], d["lon"], p["lat"], p["lon"]) <= OBS_NEARBY_KM for d in DISTRICTS + WATCH_POINTS):
             if p["in_province"] or p["fresh"]:
                 nearby.append(p)
     return per, nearby
@@ -348,8 +352,9 @@ IQAIR_BASE = "https://api.airvisual.com/v2"
 IQAIR_EVERY_MIN = 14
 IQAIR_WINDOW_MIN = (5 * 60, 18 * 60 + 5)   # 05:00-18:05 เวลาไทย (เผื่อรอบ 18:00 ที่ช้าไม่กี่นาที)
 IQAIR_GAP_S = 13.0            # เว้นระยะระหว่างคำขอ ให้ไม่เกิน 5 ครั้ง/นาที
-IQAIR_MAX_DAY = 480           # กันชนต่ำกว่าเพดาน 500/วัน
-IQAIR_MAX_MONTH = 9900        # กันชนต่ำกว่าเพดาน 10,000/เดือน (เดือน 31 วันใช้ 9,858)
+IQAIR_MAX_DAY = 300           # 7 จุด x 40 รอบ = 280/วัน (เพดาน 500/วัน)
+IQAIR_MAX_MONTH = 9500        # เดือน 31 วันใช้ราว 8,680 (เพดาน 10,000/เดือน)
+IQAIR_SKIP_MINUTE = 45        # v12.7 ข้ามรอบที่ตกช่วงนาที 45-59 = ดึง 3 รอบ/ชม. (เฉลี่ยทุก 20 นาที)
 # ตาราง US AQI ของ PM2.5 (US EPA ปรับปรุง 2024) ใช้แปลง AQI ของ IQAir กลับเป็น µg/m³ โดยประมาณ
 US_AQI_PM25 = [(0.0, 9.0, 0, 50), (9.1, 35.4, 51, 100), (35.5, 55.4, 101, 150), (55.5, 125.4, 151, 200),
                (125.5, 225.4, 201, 300), (225.5, 325.4, 301, 500)]
@@ -423,7 +428,10 @@ def update_iqair(now, key=None, sleeper=None):
     mins = bkk.hour * 60 + bkk.minute
     if not (IQAIR_WINDOW_MIN[0] <= mins <= IQAIR_WINDOW_MIN[1]):
         return prev  # นอกช่วง 05:00-18:00 ไม่ดึง (หน้าเว็บจะซ่อนค่า IQAir ที่เก่าเกิน 3 ชม.เอง)
+    if bkk.minute >= IQAIR_SKIP_MINUTE and mins < IQAIR_WINDOW_MIN[1] - 5:
+        return prev  # รอบตรวจฝุ่นทุก 15 นาที -> ข้าม 1 ใน 4 รอบ เพื่อให้ 7 จุดอยู่ในโควตาฟรี
     calls = [("nearest_city", {"lat": d["lat"], "lon": d["lon"]}, d) for d in DISTRICTS]
+    calls += [("nearest_city", {"lat": w["lat"], "lon": w["lon"]}, {**w, "_watch": True}) for w in WATCH_POINTS]
     usage = dict(prev.get("usage") or {})
     day, month = bkk.strftime("%Y-%m-%d"), bkk.strftime("%Y-%m")
     if usage.get("day") != day:
@@ -439,8 +447,8 @@ def update_iqair(now, key=None, sleeper=None):
     sleeper = sleeper or time.sleep
     out = {"version": "1.1", "configured": True, "generated_at": now.isoformat(),
            "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
-           "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. ทุก 15 นาที",
-           "city": None, "districts": [], "errors": [], "usage": usage}
+           "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
+           "city": None, "districts": [], "watch": [], "errors": [], "usage": usage}
     for n, (path, params, d) in enumerate(calls):
         if n:
             sleeper(IQAIR_GAP_S)
@@ -453,10 +461,15 @@ def update_iqair(now, key=None, sleeper=None):
             else:
                 if row.get("lat") is not None and row.get("lon") is not None:
                     row["km"] = round(km_between(d["lat"], d["lon"], float(row["lat"]), float(row["lon"])), 1)
-                out["districts"].append({"name": d["name"], "short": d["short"], **row})
+                if d.get("_watch"):
+                    out["watch"].append({"id": d["id"], "name": d["name"], "short": d["short"], **row})
+                else:
+                    out["districts"].append({"name": d["name"], "short": d["short"], **row})
         except Exception as e:  # noqa: BLE001
             out["errors"].append({"call": path if d is None else d["short"], "error": str(e)[:80]})
-            if d is not None:
+            if d is not None and d.get("_watch"):
+                out["watch"].append({"id": d["id"], "name": d["name"], "short": d["short"], "error": str(e)[:80]})
+            elif d is not None:
                 out["districts"].append({"name": d["name"], "short": d["short"], "error": str(e)[:80]})
             if "limit" in str(e).lower() or "key" in str(e).lower():
                 break

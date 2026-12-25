@@ -741,6 +741,7 @@ body{background:
 .ref-pill b{font-weight:700}.ref-pill.iq{border-color:#7b4fc0;color:#4a2a80;background:#fbf8ff}.ref-pill.ag{border-color:#8a7a52;color:#5a4a26}
 .ref-pill small{font-weight:500;opacity:.8}
 .leaflet-ref{background:none;border:0}.leaflet-ref .ref-pill{transform:translate(-50%,-130%)}
+.ref-pill.w{border-color:#2a5db0;color:#1d3f7a;background:#f4f8ff}
 .ref-pill.cmp{font-size:10px;padding:1px 5px;border-radius:8px;opacity:.93}.ref-pill{cursor:pointer}
 .nf-ref-off .ref-pill{display:none!important}
 .ref-tg{border:1px solid #c9b98f;background:#fffaf0;color:#4a3c22;border-radius:999px;padding:1px 9px;font:600 11px 'IBM Plex Sans Thai',sans-serif;cursor:pointer;margin-left:4px;vertical-align:middle}
@@ -951,6 +952,15 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
     <div id="myPtRows" class="forecast"></div>
     <div class="province-note" id="myPtFoot" style="margin-top:6px"></div>
   </div>
+  <div class="card summary" id="watchRainCard" style="border:2px solid #2a5db0">
+    <div class="province-title">📍 จุดเฝ้าพิเศษ: สถาบันเทคโนโลยีไทย-ญี่ปุ่น</div>
+    <div class="province-note" id="wrNote">ถ.พัฒนาการ เขตสวนหลวง กทม. • กำลังโหลด…</div>
+    <div class="mp-grid">
+      <div class="metric"><div>⏰ ตอนนี้</div><div id="wrTemp" class="bigtemp">—</div><div id="wrRain">—</div></div>
+      <div class="metric"><div>☔ โอกาสฝน (1 ชม.)</div><b id="wrProb">—</b><div>ฝนสะสม 2 ชม. <span id="wrSum">—</span></div></div>
+    </div>
+    <div id="wrRows" class="forecast"></div>
+  </div>
 
   <div class="card summary">
     <div class="nowbox">
@@ -1151,7 +1161,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   <div id="pageHazard" class="page" hidden>
     <div class="card hz-head">
       <div class="province-title">🚨 ศูนย์แจ้งภัย 12 หมวด</div>
-      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด • หมวดแรกคือฝุ่น PM2.5 จากสถานีวัดจริง Air4Thai</div>
+      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด • หมวดแรกคือฝุ่น PM2.5 จากสถานีวัดจริง Air4Thai • การ์ดบนสุดคือจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น</div>
       <div class="pm-summary" id="hzSummary" style="margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f3d4d8;font-size:13px;font-weight:800;color:#5a1a24">กำลังโหลด…</div>
       <div class="hz-bar"><button type="button" id="hzAll">⟳ อัปเดตทั้งหมด</button></div>
     </div>
@@ -1168,7 +1178,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.6</b> • ปรับปรุงล่าสุด 25 ธันวาคม 2569 เวลา 09:40 น. (25 DEC 2026) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.7</b> • ปรับปรุงล่าสุด 25 ธันวาคม 2569 เวลา 10:25 น. (25 DEC 2026) • v12.7 เพิ่มจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (ถ.พัฒนาการ สวนหลวง) ในทุกหมวดภัย: การ์ดจุดเฝ้าในหน้าภาพรวมภัย ฝนรายจุดในหน้าฝน ค่าฝุ่นจากสถานี Air4Thai ใกล้สุดพร้อมป้ายบนแผนที่ฝุ่น และหมุดบนแผนที่ภัยรายหมวด • IQAir ดึง 7 จุด 3 รอบ/ชม. ช่วง 05:00–18:00 น. (ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1192,6 +1202,8 @@ const DISTRICTS=[
  {name:"พระสมุทรเจดีย์",short:"พระสมุทรเจดีย์",lat:13.56861,lon:100.56167},
  {name:"บางเสาธง",short:"บางเสาธง",lat:13.59472,lon:100.83000}
 ];
+/* v12.7 จุดเฝ้าพิเศษนอกจังหวัด (ไม่นับรวมระดับจังหวัด) */
+const WATCH=[{id:"tni",name:"สถาบันเทคโนโลยีไทย-ญี่ปุ่น",short:"TNI",area:"ถ.พัฒนาการ เขตสวนหลวง กทม.",lat:13.73801,lon:100.62839}];
 let selected=0,radarMode='latest',cache=[],radarIntel=null,oneSignalReady=null,swReg=null,deferredInstallPrompt=null,satMode='ir',satLatest=null;
 let radarAnimTimer=null,radarAnimIndex=0,radarAnimFrames=[];
 function appVersionText(){
@@ -1602,11 +1614,32 @@ function renderPM(){
    <div class="pm-meta"><span>เฉลี่ย 24 ชม. <b>${d.avg24==null?'—':d.avg24.toFixed(1)}</b></span><span>${trend}</span></div>
    ${ua!=null?`<div class="pm-src" title="ดัชนีแบบสหรัฐฯ ที่แอป IQAir/AirVisual แสดง">🇺🇸 เทียบ US AQI ≈ <b>${ua}</b> (แบบที่แอป IQAir แสดง)</div>`:''}
    ${srcLine}${iqLine}
-  </div>`}).join('');
+  </div>`}).join('')+(()=>{try{return WATCH.map(w=>{const pm=window.nfWatchPM?window.nfWatchPM(w,'PM25'):null;if(!pm)return'';
+   const tt=ms=>Number.isFinite(ms)?new Date(ms).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}):'—';
+   if(pm.v==null)return `<div class="pm-item" style="border:2px dashed #2a5db0"><div class="pm-name">📍 ${w.short} (จุดเฝ้าพิเศษ)</div><div class="pm-val">—</div><div class="pm-src">${w.name} • ยังไม่มีสถานีวัดสดในรัศมี 10 กม.</div></div>`;
+   const l=pmLevel(pm.v),ww=Math.max(3,Math.min(100,pm.v/75*100)),ua=window.nfUsAqi?window.nfUsAqi(pm.v):null;
+   return `<div class="pm-item" style="border:2px solid #2a5db0">
+   <div class="pm-name">📍 ${w.short} (จุดเฝ้าพิเศษ)</div>
+   <div class="pm-val" style="color:${l.color}">${pm.v.toFixed(1)}<span>µg/m³</span></div>
+   <span class="pm-lvl" style="background:${l.color};color:${l.fg||'#fff'}">${l.label}</span>
+   <div class="pm-bar"><div class="pm-fill" style="width:${ww}%;background:${l.color}"></div></div>
+   <div class="pm-meta"><span>${w.name}</span></div>
+   ${ua!=null?`<div class="pm-src">🇺🇸 เทียบ US AQI ≈ <b>${ua}</b></div>`:''}
+   <div class="pm-src ok">${pm.src==='measured'?`📍 วัดจริง: ${pm.name} (${pm.km} กม.)`:`🌐 ${pm.name}`} • ${tt(pm.ms)} น.</div>
+   ${pm.iq&&pm.src==='measured'?`<div class="pm-src">🌐 IQAir: US AQI <b>${Math.round(+pm.iq.aqius)}</b> (${String(pm.iq.city||'').replace(/[<>&]/g,'')})</div>`:''}
+   <div class="pm-src">ไม่นับรวมในระดับจังหวัดและการแจ้งเตือนรายอำเภอ</div>
+  </div>`}).join('')}catch(e){return''}})();
  if(typeof renderPMMap==='function')renderPMMap();
  try{if(window.renderPM01)window.renderPM01()}catch(e){}
 }
-async function refresh(){loadPM().finally(()=>{try{if(window.nfAirFetch)window.nfAirFetch(false)}catch(e){}});if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
+async function watchRainLoad(){try{const w=WATCH[0];if(!w||!document.getElementById('wrRows'))return;const r=await load(w);
+ document.getElementById('wrTemp').textContent=Math.round(r.temp)+'°C';document.getElementById('wrRain').textContent=r.current>=.1?`🌧️ มีฝนวัดได้ ${r.current.toFixed(1)} มม.`:'☁️ ยังไม่มีฝนตอนนี้';
+ document.getElementById('wrProb').textContent=(r.rows[0]?.p??r.maxP)+'%';document.getElementById('wrSum').textContent=r.sum.toFixed(1)+' มม.';
+ document.getElementById('wrRows').innerHTML=r.rows.map(x=>`<div class="hour"><div>${String(x.t).slice(11,16)} น.</div><div style="font-size:26px">🌧️</div><div class="p">${x.p}%</div><div style="font-size:11px">${x.mm.toFixed(1)} มม.</div></div>`).join('');
+ const lv=r.current>=.5||r.maxP>=70?'⚠️ มีโอกาสฝนสูง':r.maxP>=40?'🟡 เฝ้าระวังฝน':'🟢 ยังไม่น่ากังวล';
+ document.getElementById('wrNote').textContent=`${w.area} • ${lv} • พยากรณ์รายจุดจาก Open-Meteo • อัปเดต ${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})} น. • ไม่นับรวมในการแจ้งเตือนรายอำเภอ`;
+}catch(e){const n=document.getElementById('wrNote');if(n)n.textContent='ดึงพยากรณ์ฝนจุดนี้ไม่สำเร็จ ลองกด ตรวจใหม่'}}
+async function refresh(){watchRainLoad();loadPM().finally(()=>{try{if(window.nfAirFetch)window.nfAirFetch(false)}catch(e){}});if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
 function tierThai(t){return t==='severe'?'ฝนหนัก/รุนแรง':t==='imminent'?'ฝนใกล้ถึง':t==='prepare'?'เตรียมรับฝน':t==='early'?'เฝ้าระวัง':'แจ้งเตือน'}
 function pushStatusThai(s){return s==='sent'?'ส่งสำเร็จ ✅':'ส่งไม่สำเร็จ ⚠️'}
 function severityHistoryThai(s){return s==='very_heavy'?'หนักมาก':s==='heavy'?'หนัก':s==='moderate'?'ปานกลาง':s==='light'?'เบา':'ยังไม่ชัด'}
@@ -1806,7 +1839,7 @@ function initPMMap(){
 }
 function fitPMMap(){
  if(!pmMap)return;
- try{pmMap.fitBounds(L.latLngBounds(DISTRICTS.map(d=>[d.lat,d.lon])).pad(.12),{maxZoom:12})}catch(e){}
+ try{pmMap.fitBounds(L.latLngBounds([...DISTRICTS,...WATCH].map(d=>[d.lat,d.lon])).pad(.12),{maxZoom:12})}catch(e){}
 }
 function renderPMMap(){
  try{if(window.g3Render)window.g3Render()}catch(e){}
@@ -1843,7 +1876,13 @@ function renderPMMap(){
    if(r.kind==='iq')L.circleMarker([r.lat,r.lon],{radius:6,color:'#7b4fc0',weight:2,fillColor:'#fbf8ff',fillOpacity:1}).addTo(pmLayer);
    const h=window.nfRefPill(r,pmMapKey);L.marker([r.lat,r.lon],{icon:L.divIcon({className:'leaflet-ref',html:h,iconSize:[0,0]}),zIndexOffset:900}).addTo(pmLayer).bindPopup(`<div class="pm-pop">${esc(r.tip||'')}</div>`);
   });
-  const n=document.getElementById('pmMapRefNote');if(n)n.innerHTML=refs.length?'📌 ป้าย = จุดอ้างอิงของค่าพร้อมเวลา (แตะป้ายเพื่อดูชื่อเต็ม): 🏢 สถานี Air4Thai (คพ.) • เส้นประ = อำเภอที่ใช้ค่าจากสถานีนั้น'+(pmMapKey==='PM25'&&refs.some(r=>r.kind==='iq')?' • 🌐 วงม่วง = จุดวัด IQAir (US AQI)':'')+' '+window.nfRefBtn():'';
+  WATCH.forEach(w=>{const pm=window.nfWatchPM?window.nfWatchPM(w,pmMapKey==='PM10'?'PM10':'PM25'):null;
+   if(pm&&pm.src==='measured'&&Number.isFinite(pm.lat))L.polyline([[w.lat,w.lon],[pm.lat,pm.lon]],{color:'#2a5db0',weight:1.6,opacity:.8,dashArray:'4 5'}).addTo(pmLayer);
+   const l=pm&&pm.v!=null?(pmMapKey==='PM10'?pmLevel10(pm.v):pmLevel(pm.v)):null;
+   L.circleMarker([w.lat,w.lon],{radius:9,color:'#2a5db0',weight:2.5,fillColor:l?l.color:'#ffffff',fillOpacity:1}).addTo(pmLayer);
+   const h=window.nfWatchPill(w,pmMapKey);const tip=(h.match(/title="([^"]*)"/)||[])[1]||w.name;
+   L.marker([w.lat,w.lon],{icon:L.divIcon({className:'leaflet-ref',html:h,iconSize:[0,0]}),zIndexOffset:950}).addTo(pmLayer).bindPopup(`<div class="pm-pop">${tip}</div>`)});
+  const n=document.getElementById('pmMapRefNote');if(n)n.innerHTML=refs.length?'📌 ป้าย = จุดอ้างอิงของค่าพร้อมเวลา (แตะป้ายเพื่อดูชื่อเต็ม): 🏢 สถานี Air4Thai (คพ.) • เส้นประ = อำเภอที่ใช้ค่าจากสถานีนั้น'+(pmMapKey==='PM25'&&refs.some(r=>r.kind==='iq')?' • 🌐 วงม่วง = จุดวัด IQAir (US AQI)':'')+' • 📍 วงน้ำเงิน = จุดเฝ้าพิเศษ '+WATCH.map(w=>w.name).join(', ')+' '+window.nfRefBtn():'';
  }catch(e){}
 }
 
@@ -2312,10 +2351,10 @@ const HZ=[
  {id:'disease',n:11,i:'🦠',t:'โรคระบาดและโรคติดต่อ',live:[],src:['ddc','tmd'],tip:'ล้างมือ สวมหน้ากากเมื่อป่วย ฉีดวัคซีนตามกำหนด ไข้ขึ้นสูง/หายใจลำบากให้พบแพทย์ สอบถามกรมควบคุมโรค 1422',nolive:'ยังไม่มีฟีดสถานการณ์โรครายพื้นที่แบบสดที่เรียกอัตโนมัติได้ — ตรวจประกาศล่าสุดที่กรมควบคุมโรค'}
 ];
 const D={wx:null,marine:null,quake:null,fire:null,tox:null};
-const WX=()=>D.wx[D.wx.length-1];
+const WX=()=>D.wx[HZO?HZO.wxi:DISTRICTS.length];
 const T={};
-function hzPoint(){return refPoint()}
-async function fWx(){const p=hzPoint(),la=[...DISTRICTS.map(d=>d.lat),p.lat].join(','),lo=[...DISTRICTS.map(d=>d.lon),p.lon].join(',');const j0=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,precipitation,wind_gusts_10m&hourly=precipitation,wind_gusts_10m,apparent_temperature&forecast_days=2&timezone=Asia%2FBangkok`);D.wx=Array.isArray(j0)?j0:[j0];T.wx=new Date()}
+let HZO=null;function hzPoint(){return HZO?HZO.p:refPoint()}
+async function fWx(){const p=hzPoint(),la=[...DISTRICTS.map(d=>d.lat),p.lat,...WATCH.map(w=>w.lat)].join(','),lo=[...DISTRICTS.map(d=>d.lon),p.lon,...WATCH.map(w=>w.lon)].join(',');const j0=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,precipitation,wind_gusts_10m&hourly=precipitation,precipitation_probability,wind_gusts_10m,apparent_temperature&forecast_days=2&timezone=Asia%2FBangkok`);D.wx=Array.isArray(j0)?j0:[j0];T.wx=new Date()}
 async function fMarine(){const j=await jget('https://marine-api.open-meteo.com/v1/marine?latitude=13.40&longitude=100.60&hourly=wave_height,sea_level_height_msl&forecast_days=2&timezone=Asia%2FBangkok');D.marine=j;T.marine=new Date()}
 async function fQuake(){const j=await jget('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',15000);D.quake=j;T.quake=new Date()}
 async function fFire(){const p=hzPoint(),dd=1.0;const j=await jget(`https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=open&bbox=${(p.lon-dd).toFixed(2)},${(p.lat+dd).toFixed(2)},${(p.lon+dd).toFixed(2)},${(p.lat-dd).toFixed(2)}`,15000);D.fire=j;T.fire=new Date()}
@@ -2352,7 +2391,7 @@ function evalH(c){
  const p=hzPoint();
  if(c.id==='flood'){
   const h=WX().hourly,ix=nextHours(h,24),r=ix.map(i=>h.precipitation[i]||0),s=r.reduce((a,b)=>a+b,0),mx=Math.max(0,...r);
-  const dn=DISTRICTS[p.di],it=(typeof radarIntel!=='undefined'&&radarIntel&&radarIntel.districts||[]).find(x=>x.name===dn.name),p30=it&&it.p30!=null?it.p30:null;
+  const dn=p.di!=null?DISTRICTS[p.di]:null,it=dn?(typeof radarIntel!=='undefined'&&radarIntel&&radarIntel.districts||[]).find(x=>x.name===dn.name):null,p30=it&&it.p30!=null?it.p30:null;
   const lv=(s>=90||mx>=30)?3:(s>=35||mx>=15)?2:(s>=10||mx>=7||(p30!=null&&p30>=60))?1:0;
   return{lv,t:T.wx,text:`ฝนคาดการณ์ 24 ชม. ~${s.toFixed(0)} มม. (สูงสุด ${mx.toFixed(1)} มม./ชม.)${p30!=null?` • โอกาสฝนใน 30 นาที อ.${esc(dn.short)} ${p30}%`:''}<br><small>เป็นปริมาณฝนซึ่งเป็นปัจจัยน้ำท่วม ไม่ใช่ระดับน้ำจริงในคลอง/แม่น้ำ — ระดับน้ำดูที่ ThaiWater/เทศบาล</small>`};
  }
@@ -2399,7 +2438,7 @@ function dustVal(){
  const rp=hzPoint();let near=null;
  air.stations.forEach(s=>{if(!s.m.PM25||!Number.isFinite(s.ms)||Date.now()-s.ms>3*3600e3)return;const d=km(rp.lat,rp.lon,s.lat,s.lon);if(!near||d<near.d)near={s,d}});
  if(near&&near.d<=25)return near.s.m.PM25.v;
- const r=(typeof pmCache!=='undefined'&&pmCache||[])[rp.di];return r&&r.now!=null?r.now:null;
+ if(rp.di==null)return null;const r=(typeof pmCache!=='undefined'&&pmCache||[])[rp.di];return r&&r.now!=null?r.now:null;
 }
 /* v12.6 หมวดเตือนฝุ่น PM2.5 แยกเป็นการ์ดแรกของหน้าภาพรวมภัย (ค่าหลัก Air4Thai, IQAir ประกอบ) */
 const PMHZ={id:'pm25',n:1,i:'😷',t:'ฝุ่น PM2.5',src:['a4t'],tip:'ดูค่าฝุ่นก่อนออกนอกบ้าน ค่าเกิน 37.5 µg/m³ กลุ่มเสี่ยง (เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหัวใจ/ปอด/หอบหืด) ควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก N95 เกิน 75 µg/m³ ทุกคนควรลดกิจกรรมกลางแจ้ง ปิดประตูหน้าต่าง ใช้เครื่องฟอกอากาศ มีอาการแน่นหน้าอก หายใจลำบาก โทร 1669'};
@@ -2435,6 +2474,40 @@ function pmHzCard(r){
   <details data-hz="${c.id}"><summary>วิธีรับมือ / เบอร์ฉุกเฉิน</summary><div>${esc(c.tip)}<br>ฉุกเฉินทั่วไป: 191 ตำรวจ • 199 ดับเพลิง • 1669 การแพทย์ฉุกเฉิน • 1784 ปภ.<br><a href="${AREA_READY}" target="_blank" rel="noopener">📘 แผนเตรียมพร้อมฉบับเต็ม (Area Ready)</a></div></details>
   <div class="hz-act"><button type="button" class="hz-b" data-pmopen="1" style="background:#ff8a3d;box-shadow:0 3px 0 #c9621c">เปิดหน้าฝุ่นและมลพิษ →</button><button type="button" class="hz-b" data-upd="pm25">⟳ อัปเดตข้อมูล</button></div></div>`;
 }
+/* v12.7 จุดเฝ้าพิเศษ (TNI) ในทุกหมวดภัย */
+function watchPM(w,key){
+ key=key||'PM25';const now=Date.now();let b=null;
+ (air.stations||[]).forEach(x=>{const m=x.m&&x.m[key];if(!m||!Number.isFinite(m.v)||!Number.isFinite(x.ms)||now-x.ms>PM_FRESH_MS||x.ms-now>3600e3||!Number.isFinite(x.lat))return;const d=km(w.lat,w.lon,x.lat,x.lon);if(d<=10&&(!b||d<b.d))b={x,d,v:m.v}});
+ const q=air.iq,iw=q&&q.configured&&Array.isArray(q.watch)?q.watch.find(z=>z&&z.id===w.id&&Number.isFinite(+z.aqius)):null,iqms=iw?Date.parse(iw.ts):NaN,iq=iw&&Number.isFinite(iqms)&&now-iqms<=IQ_FRESH_MS?{...iw,ms:iqms}:null;
+ if(b)return{v:b.v,src:'measured',name:String(b.x.name||'').trim(),km:+b.d.toFixed(1),ms:b.x.ms,lat:b.x.lat,lon:b.x.lon,iq};
+ if(key==='PM25'&&iq&&Number.isFinite(+iq.pm25_est))return{v:+iq.pm25_est,src:'iqair',name:'IQAir • '+String(iq.city||''),km:iq.km,ms:iq.ms,iq};
+ return{v:null,iq};
+}
+window.nfWatch=WATCH;window.nfWatchPM=watchPM;
+function watchRain(w,k){
+ const x=D.wx&&D.wx[DISTRICTS.length+1+k];if(!x||!x.hourly)return null;
+ const h=x.hourly,ix=nextHours(h,3),pp=ix.map(i=>(h.precipitation_probability||[])[i]||0),mm=ix.map(i=>h.precipitation[i]||0);
+ const mp=Math.max(0,...pp),sm=mm.reduce((a,b)=>a+b,0),cur=x.current&&x.current.precipitation;
+ const lv=(sm>=10||(mp>=80&&sm>=3))?2:(mp>=60||sm>=2||(cur!=null&&cur>=.5))?1:0;
+ return{lv,text:`${cur!=null&&cur>=.1?`ตอนนี้มีฝน ${cur.toFixed(1)} มม. • `:'ตอนนี้ยังไม่มีฝน • '}3 ชม. ข้างหน้า โอกาสฝนสูงสุด ${mp}% รวม ~${sm.toFixed(1)} มม.`};
+}
+const firstSeg=t=>String(t||'').split('<br>')[0].replace(/<small[\s\S]*?<\/small>/g,'');
+function watchCard(w,k){
+ const rows=[];
+ const pm=watchPM(w);const tt=ms=>Number.isFinite(ms)?hhmm(new Date(ms))+' น.':'—';
+ if(pm.v!=null)rows.push({i:'😷',t:'ฝุ่น PM2.5',lv:pmHzLv(pm.v),text:`<b>${pm.v.toFixed(1)} µg/m³</b> • ${pm.src==='measured'?`📍 Air4Thai: ${esc(pm.name)} (${pm.km} กม.)`:`🌐 ค่าประมาณจาก ${esc(pm.name)}`} • ค่า ณ ${tt(pm.ms)}${pm.iq&&pm.src==='measured'?` • 🌐 IQAir US AQI ${Math.round(+pm.iq.aqius)} (${tt(pm.iq.ms)})`:''}`});
+ else rows.push({i:'😷',t:'ฝุ่น PM2.5',lv:null,text:air.t?'ไม่มีสถานีวัดสดในรัศมี 10 กม. ตอนนี้':'กำลังโหลด…'});
+ const rn=watchRain(w,k);rows.push(rn?{i:'🌧️',t:'ฝน',...rn}:{i:'🌧️',t:'ฝน',lv:null,text:'กำลังโหลด…'});
+ HZO={p:{lat:w.lat,lon:w.lon,di:null,label:w.name,user:false},wxi:DISTRICTS.length+1+k};
+ try{HZ.filter(c=>c.live.length).forEach(c=>{let r;try{r=evalH(c)}catch(e){r={lv:null,text:'กำลังโหลด…'}}rows.push({i:c.i,t:c.t.replace(/\s*\(.*\)$/,''),lv:r.lv,text:firstSeg(r.text)})})}finally{HZO=null}
+ const na=HZ.filter(c=>!c.live.length).map(c=>c.i+' '+esc(c.t.split(/และ|\s/)[0])).join(' • ');
+ const worst=Math.max(-1,...rows.map(r=>r.lv==null?-1:r.lv)),warn=rows.filter(r=>r.lv>=2).length,watchN=rows.filter(r=>r.lv===1).length;
+ const chip=worst<0?'<span class="hz-chip">⏳ กำลังโหลด</span>':`<span class="hz-chip lv${worst}">${L_[worst]}</span>`;
+ return `<div class="hz lv${Math.max(0,worst)}" id="hzw-${w.id}" style="grid-column:1/-1"><div class="hz-h"><span class="hz-n">📍</span><b>จุดเฝ้าพิเศษ: ${esc(w.name)}</b>${chip}</div>
+  <div class="hz-t"><small style="display:inline">${esc(w.area)} • ${warn?`${warn} หมวดต้องเตือน`:'ยังไม่มีหมวดที่ต้องเตือน'}${watchN?` • ${watchN} หมวดเฝ้าระวัง`:''}</small>
+  <div style="margin-top:6px;display:grid;gap:4px">${rows.map(r=>`<div style="display:flex;gap:6px;align-items:flex-start;font-size:12.5px"><span style="min-width:22px">${r.i}</span><span style="flex:1"><b>${esc(r.t)}</b> ${r.lv==null?'':`<span class="hz-chip lv${r.lv}" style="font-size:10.5px">${L_[r.lv]}</span>`}<br>${r.text}</span></div>`).join('')}</div>
+  <small>ไม่มีข้อมูลสดอัตโนมัติ: ${na} • ค่าฝุ่นใช้สถานี Air4Thai ที่ใกล้ที่สุดภายใน 10 กม. • จุดนี้ไม่นับรวมในระดับจังหวัด</small></div></div>`;
+}
 function hzRender(){
  const g=$('hzGrid');if(!g)return;
  const rp=hzPoint(),res=HZ.map(c=>({c,r:evalH(c)}));
@@ -2442,7 +2515,8 @@ function hzRender(){
  const w=res.filter(x=>x.r.lv>=2).length,wt=res.filter(x=>x.r.lv===1).length,live=res.filter(x=>x.r.lv!=null).length;
  const times=Object.values(T).filter(Boolean).map(d=>d.getTime());
  $('hzSummary').innerHTML=`📍 จุดอ้างอิง: <b>${esc(rp.label)}</b>${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}<br>${live} หมวดมีข้อมูลสด • <b style="color:${w?'#c2410c':'#13693a'}">${w?`${w} หมวดต้องเตือน`:'ยังไม่มีหมวดที่ต้องเตือน'}</b>${wt?` • ${wt} หมวดเฝ้าระวัง`:''}<br><small>อัปเดตล่าสุด ${times.length?hhmm(new Date(Math.max(...times)))+' น.':'—'} • ข้อมูลนี้ช่วยประกอบการตัดสินใจ ไม่ใช่ประกาศทางการ — ยึดประกาศ ปภ./TMD เป็นหลัก</small>`;
- g.innerHTML=res.map(({c,r,pm})=>{
+ let wHTML='';try{wHTML=WATCH.map((w,k)=>watchCard(w,k)).join('')}catch(e){}
+ g.innerHTML=wHTML+res.map(({c,r,pm})=>{
   if(pm)return pmHzCard(r);
   const cls=r.na||r.lv==null?'na':'lv'+r.lv;
   const chip=r.na?'<span class="hz-chip">⚪ ไม่มีข้อมูลสดอัตโนมัติ</span>':r.lv==null?`<span class="hz-chip">${r.loading?'⏳ กำลังโหลด':'⚠️ ดึงไม่สำเร็จ'}</span>`:`<span class="hz-chip lv${r.lv}">${L_[r.lv]}</span>`;
@@ -2507,6 +2581,9 @@ function buildHz(c){
    out.pins.push({lat:d.lat,lon:d.lon,txt:Math.round(v),lv,name:d.name,sub:`${v.toFixed(0)} ${u}`});
    out.tiles+=tile(d.short,v.toFixed(0),u,lv,bar,c.id==='flood'?`สูงสุด ${m.r1.toFixed(1)} มม./ชม.`:c.id==='storm'?'กระโชกสูงสุด 24 ชม.':'ที่รู้สึกได้สูงสุด 24 ชม.');
   });
+  WATCH.forEach((w,k)=>{const m=wxM(arr[DISTRICTS.length+1+k]);if(!m)return;const lv=c.id==='flood'?lvFlood(m):c.id==='storm'?lvStorm(m):lvHeat(m),v=c.id==='flood'?m.rain:c.id==='storm'?m.gust:m.app,u=c.id==='flood'?'มม.':c.id==='storm'?'กม./ชม.':'°C';
+   out.pins.push({lat:w.lat,lon:w.lon,txt:Math.round(v),lv,name:'📍 '+w.name,sub:`${v.toFixed(0)} ${u} (จุดเฝ้าพิเศษ)`});
+   out.tiles+=tile('📍 '+w.short,v.toFixed(0),u,lv,null,'จุดเฝ้าพิเศษ '+w.name)});
  }else if(c.id==='dust'){
   const tx=toxNear(p),A=tx.all;if(!A.length)return out;
   const cnt=toxCount(A),tl=(k,v,col,meta)=>`<div class="pm-item"><div class="pm-name">${k}</div><div class="pm-val" style="color:${col}">${v}<span>เหตุการณ์</span></div><div class="pm-meta"><span>${meta}</span></div></div>`;
@@ -2822,6 +2899,7 @@ function g3Polys(){
   if(ring.length&&(ring[0][0]!==ring[ring.length-1][0]||ring[0][1]!==ring[ring.length-1][1]))ring.push(ring[0].slice());
   const name=DPN_G3[+kv[0].slice(1)],di=DISTRICTS.findIndex(d=>d.name===name);
   F.push({type:'Feature',properties:{di,name},geometry:{type:'Polygon',coordinates:[ring]}})});
+ WATCH.forEach(w=>{x0=Math.min(x0,w.lon);x1=Math.max(x1,w.lon);y0=Math.min(y0,w.lat);y1=Math.max(y1,w.lat)});
  g3.bounds=[[x0,y0],[x1,y1]];g3.fc=F;return F;
 }
 function lvIdx(key,v){
@@ -2865,6 +2943,13 @@ function refPillHTML(r,key){
  return `<span class="ref-pill ${r.kind}" title="${esc(tip)}">${ic} ${esc(nm)}${v} <small>${t}</small></span>`;
 }
 window.nfDustRefs=dustRefs;window.nfRefPill=refPillHTML;
+function watchPillHTML(w,key){
+ const dk=key==='PM25'||key==='PM10'?key:null,pm=dk&&window.nfWatchPM?window.nfWatchPM(w,dk):null;
+ const t=pm&&Number.isFinite(pm.ms)?new Date(pm.ms).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'}):'';
+ const tip=pm&&pm.v!=null?`จุดเฝ้าพิเศษ ${w.name}: ${dk==='PM10'?'PM10':'PM2.5'} ${pm.v.toFixed(1)} µg/m³ จาก${pm.src==='measured'?'สถานี Air4Thai '+pm.name+' ('+pm.km+' กม.)':' '+pm.name} • ค่า ณ ${t} น.`:`จุดเฝ้าพิเศษ ${w.name} (${w.area})`;
+ return `<span class="ref-pill w" title="${esc(tip)}">📍 ${esc(w.short)}${pm&&pm.v!=null?` <b>${Math.round(pm.v)}</b>`:''}${t?` <small>${t}</small>`:''}</span>`;
+}
+window.nfWatchPill=watchPillHTML;
 function refOn(){try{return localStorage.getItem('nfRefOff')!=='1'}catch(e){return true}}
 function refApply(){document.documentElement.classList.toggle('nf-ref-off',!refOn());document.querySelectorAll('.ref-tg').forEach(b=>b.textContent=refOn()?'🙈 ซ่อนป้าย':'📌 แสดงป้าย')}
 window.nfRefToggle=function(){try{localStorage.setItem('nfRefOff',refOn()?'1':'0')}catch(e){}refApply()};
@@ -3028,6 +3113,7 @@ function g3Draw(){
   (g3.refMk||[]).forEach(x=>{try{x.remove()}catch(e){}});g3.refMk=[];
  dustRefs(key).forEach(r=>{const el=document.createElement('div');el.innerHTML=refPillHTML(r,key);const e=el.firstChild;
   const mk=new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-10]}).setLngLat([r.lon,r.lat]);try{mk.setPopup(new maplibregl.Popup({offset:18,closeButton:false}).setText(r.tip||''))}catch(_){}g3.refMk.push(mk.addTo(m))});
+ try{WATCH.forEach(w=>{const el=document.createElement('div');el.innerHTML=watchPillHTML(w,key);const e=el.firstChild;const mk=new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-4]}).setLngLat([w.lon,w.lat]);try{mk.setPopup(new maplibregl.Popup({offset:18,closeButton:false}).setText(e.title||w.name))}catch(_){}g3.refMk.push(mk.addTo(m))})}catch(_){}
  g3Badge(rows);
 }
 function g3Badge(rows){
