@@ -2405,8 +2405,13 @@ function dustVal(){
 const PMHZ={id:'pm25',n:1,i:'😷',t:'ฝุ่น PM2.5',src:['a4t'],tip:'ดูค่าฝุ่นก่อนออกนอกบ้าน ค่าเกิน 37.5 µg/m³ กลุ่มเสี่ยง (เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหัวใจ/ปอด/หอบหืด) ควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก N95 เกิน 75 µg/m³ ทุกคนควรลดกิจกรรมกลางแจ้ง ปิดประตูหน้าต่าง ใช้เครื่องฟอกอากาศ มีอาการแน่นหน้าอก หายใจลำบาก โทร 1669'};
 const pmHzLv=v=>v==null?null:v>75?3:v>37.5?2:v>25?1:0;
 function evalPM(){
- const rows=(typeof pmCache!=='undefined'&&pmCache)||null;
- if(!rows||!rows.some(r=>r&&r.now!=null))return{lv:null,loading:!errs.air,err:!!errs.air,text:errs.air?'ดึงค่าฝุ่นไม่สำเร็จ — กด “อัปเดตข้อมูล” เพื่อลองใหม่':'กำลังโหลด…',t:null};
+ const pc=(typeof pmCache!=='undefined'&&pmCache)||[],now=Date.now();
+ const fresh=(air.stations||[]).filter(x=>Number.isFinite(x.ms)&&now-x.ms<=PM_FRESH_MS&&x.ms-now<3600e3&&x.m&&x.m.PM25&&Number.isFinite(x.lat)&&Number.isFinite(x.lon));
+ const rows=DISTRICTS.map((D,i)=>{let b=null;fresh.forEach(x=>{const d=km(D.lat,D.lon,x.lat,x.lon);if(d<=PM_RADIUS&&(!b||d<b.d))b={x,d}});
+  if(b)return{short:D.short,now:b.x.m.PM25.v,src:'measured',station:{name:String(b.x.name||'').trim(),km:+b.d.toFixed(1),time:new Date(b.x.ms).toISOString()}};
+  const q=iqFor(i);if(q&&q.fresh&&Number.isFinite(+q.pm25_est))return{short:D.short,now:+q.pm25_est,src:'iqair',station:{name:'IQAir • '+String(q.city||'').trim(),time:new Date(q.ms).toISOString()}};
+  const r=pc[i];const v=r?(r.src==='model'?r.now:(r.modelNow!=null?r.modelNow:null)):null;return{short:D.short,now:v,src:'model'}});
+ if(!rows.some(r=>r&&r.now!=null))return{lv:null,loading:!errs.air,err:!!errs.air,text:errs.air?'ดึงค่าฝุ่นไม่สำเร็จ — กด “อัปเดตข้อมูล” เพื่อลองใหม่':'กำลังโหลด…',t:null};
  const rp=hzPoint(),me=rows[rp.di]||rows[0];
  let mi=-1;rows.forEach((r,i)=>{if(r&&r.now!=null&&(mi<0||r.now>rows[mi].now))mi=i});
  const mx=rows[mi],lv=pmHzLv(mx.now),lvMe=pmHzLv(me.now);
