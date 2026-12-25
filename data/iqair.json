@@ -1,18 +1,18 @@
 {
   "version": "1.1",
   "configured": true,
-  "generated_at": "2026-12-26T05:44:02.146258+07:00",
+  "generated_at": "2026-12-26T06:14:01.913617+07:00",
   "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
   "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
   "city": {
-    "city": "Bang Phli Yai",
+    "city": "Phra Pradaeng",
     "state": "Samut Prakan",
-    "lat": 13.61564,
-    "lon": 100.69844,
-    "aqius": 66,
+    "lat": 13.652156925663,
+    "lon": 100.53183964688,
+    "aqius": 71,
     "mainus": "p2",
     "ts": "2026-12-25T22:00:00.000Z",
-    "pm25_est": 17.2
+    "pm25_est": 19.8
   },
   "districts": [
     {
@@ -61,10 +61,10 @@
       "state": "Samut Prakan",
       "lat": 13.652156925663,
       "lon": 100.53183964688,
-      "aqius": 64,
+      "aqius": 71,
       "mainus": "p2",
       "ts": "2026-12-25T22:00:00.000Z",
-      "pm25_est": 16.1,
+      "pm25_est": 19.8,
       "km": 0.7
     },
     {
@@ -87,10 +87,10 @@
       "state": "Samut Prakan",
       "lat": 13.595,
       "lon": 100.83042,
-      "aqius": 64,
+      "aqius": 65,
       "mainus": "p2",
-      "ts": "2026-12-25T22:00:00.000Z",
-      "pm25_est": 16.1,
+      "ts": "2026-12-25T23:00:00.000Z",
+      "pm25_est": 16.6,
       "km": 0.1
     }
   ],
@@ -113,9 +113,9 @@
   "errors": [],
   "usage": {
     "day": "2026-12-26",
-    "day_calls": 21,
+    "day_calls": 28,
     "month": "2026-12",
-    "month_calls": 213
+    "month_calls": 220
   },
   "ok": true
 }
