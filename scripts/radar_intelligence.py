@@ -56,6 +56,10 @@ DISTRICTS=[
  {"name":"พระสมุทรเจดีย์","short":"พระสมุทรเจดีย์","lat":13.56861,"lon":100.56167},
  {"name":"บางเสาธง","short":"บางเสาธง","lat":13.59472,"lon":100.83000},
 ]
+# v12.8 จุดเฝ้าพิเศษ (นอกจังหวัด) ส่ง Push ตามเกณฑ์เดียวกับอำเภอ แต่ไม่นับรวมในภาพรวมจังหวัด/การวัดผล
+WATCH_POINTS=[
+ {"name":"สถาบันเทคโนโลยีไทย-ญี่ปุ่น","short":"TNI","lat":13.73801,"lon":100.62839,"watch":True,"push_label":"จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)"},
+]
 PLOT={"x0_frac":66/816,"x1_frac":675/816,"y0_frac":42/1000,"y1_frac":936/1000,"lon0":94.0,"lon1":108.0,"lat0":3.0,"lat1":23.0}
 
 def get(url,timeout=25):
@@ -675,7 +679,7 @@ def push_decision(status,state):
     app=os.getenv("ONESIGNAL_APP_ID","").strip();key=_onesignal_key();site=os.getenv("SITE_URL","").strip() or "https://jeerapat2010-cpu.github.io/nongfon-samutprakan/"
     now=datetime.now(timezone.utc);engine=state.setdefault("alert_engine",{});district_state=engine.setdefault("districts",{})
     candidates=[]
-    for d in status.get("districts",[]):
+    for d in list(status.get("districts",[]))+list(status.get("watch",[])):
         tier,reason=candidate_tier(d);d["alert_candidate"]=tier;d["alert_reason"]=reason
         ds=district_state.setdefault(d["name"],{"active_tier":None,"below_count":0})
         prev=ds.get("active_tier")
@@ -699,10 +703,10 @@ def push_decision(status,state):
     if not escalated and last_at and elapsed<cooldown and not (meaningful and elapsed>=15):
         decision.update({"action":"suppressed","reason":f"ผ่านเกณฑ์ แต่ยังอยู่ใน cooldown อีกประมาณ {max(1,round(cooldown-elapsed))} นาที","cooldown_remaining_min":max(0,round(cooldown-elapsed))})
         status["push_engine"]={"configured":True,"decision":decision,"policy":"v10 probabilistic + consensus + hysteresis"};append_json_log(DECISION_LOG_PATH,decision);return False,state
-    icon={"early":"🌦️","prepare":"☔","imminent":"🌧️","severe":"🚨"}[tier];title=f"{icon} น้องมายด์เฝ้าฝน: {tier_label(tier)} • {d['short']}"
+    icon={"early":"🌦️","prepare":"☔","imminent":"🌧️","severe":"🚨"}[tier];title=f"{icon} น้องมายด์เฝ้าฝน: {tier_label(tier)} • {d.get('push_label') or d['short']}"
     eta_txt="มีฝนแล้ว" if eta==0 else (f"~{eta} นาที" if eta is not None else "ภายใน 60 นาที")
     body=f"P15 {d['p15']}% • P30 {d['p30']}% • P60 {d['p60']}% • {eta_txt} • เชื่อมั่น {d['model_confidence']}%"
-    payload={"app_id":app,"target_channel":"push","included_segments":["Subscribed Users"],"headings":{"en":title,"th":title},"contents":{"en":body,"th":body},"url":site,"data":{"event_key":status.get("event_key"),"tier":tier,"district":d["name"]}}
+    payload={"app_id":app,"target_channel":"push","included_segments":["Subscribed Users"],"headings":{"en":title,"th":title},"contents":{"en":body,"th":body},"url":site,"data":{"event_key":status.get("event_key"),"tier":tier,"district":d["name"],"watch":bool(d.get("watch"))}}
     try:
         r=requests.post("https://api.onesignal.com/notifications",headers={"Authorization":f"Key {key}","Content-Type":"application/json"},json=payload,timeout=20)
         if r.ok:
@@ -788,6 +792,15 @@ def main():
         if radar_age>60:
             row["risk"]=max(0,row["risk"]-10);row["level"]=risk_level(row["risk"])
         districts.append(row)
+    watch=[]
+    for w in WATCH_POINTS:
+        try:
+            meteo=open_meteo(w);row=analyze_district(images[-1],masks,motion,w,meteo);sat=sat_score_for_district(sframes,w,sat_health);row=fuse(row,sat)
+            q,parts=quality_score(radar_age,sat_health,motion,multi_meta,meteo);row=probability_model(row,sat,motion,q,parts,offsets)
+            if radar_age>60:
+                row["risk"]=max(0,row["risk"]-10);row["level"]=risk_level(row["risk"])
+            row.update({"watch":True,"push_label":w["push_label"],"lat":w["lat"],"lon":w["lon"]});watch.append(row)
+        except Exception as e:print("watch point failed:",w["short"],type(e).__name__,str(e)[:120])
     now=datetime.now(timezone.utc);verification=update_verification(verification,districts,now);vsummary=verification_summary(verification)
     # Recompute alert candidate after verification/calibration state update (probabilities remain from previous offsets by design, preventing feedback jumps within a run).
     for d in districts:
@@ -809,6 +822,7 @@ def main():
         "verification":vsummary,
         "time_reference":{"display_timezone":"Asia/Bangkok","display_utc_offset":"+07:00","radar_composite_source_timezone":"Asia/Bangkok","radar_composite_add_hours":0,"bma_radar_image_clock":"TST","bma_radar_image_to_thailand_hours":0,"tmd_station_image_clock":"UTC","tmd_station_image_to_thailand_hours":7,"jma_himawari_source_timezone":"UTC","jma_himawari_to_thailand_hours":7},
         "districts":districts,
+        "watch":watch,
         "sources":{"tmd_satda":SATDA,"tmd_radar_frame":urls[-1],"tmd_suvarnabhumi":"https://weather.tmd.go.th/svp120.php","tmd_satellite":"https://satda.tmd.go.th/tmd_satellite.php","jma_himawari":"https://www.jma.go.jp/bosai/map.html#contents=himawari","open_meteo":"https://open-meteo.com/"},
         "note":"Automated nowcast aid. Probabilities are continuously verified against a radar-observed proxy; official warnings should be checked with TMD."
     }

@@ -51,8 +51,10 @@ DISTRICTS = [
 ]
 # จุดเฝ้าพิเศษนอกจังหวัด (ไม่นับรวมในระดับจังหวัด/การนับอำเภอ) - v12.7
 WATCH_POINTS = [
-    {"id": "tni", "name": "สถาบันเทคโนโลยีไทย-ญี่ปุ่น", "short": "TNI", "lat": 13.73801, "lon": 100.62839},
+    {"id": "tni", "name": "สถาบันเทคโนโลยีไทย-ญี่ปุ่น", "short": "TNI", "lat": 13.73801, "lon": 100.62839,
+     "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)"},
 ]
+WATCH_MAX_KM = 10.0          # v12.8 จุดเฝ้าใช้สถานีวัดจริงที่สดและใกล้ที่สุดภายในรัศมีนี้ (เหมือนหน้าเว็บ)
 
 # ระดับ 0..4 : ขอบบนของแต่ละระดับ (µg/m3) ตามเกณฑ์ PCD ค่าเฉลี่ย 24 ชม.
 LEVEL_MAX = [15.0, 25.0, 37.5, 75.0, float("inf")]
@@ -265,6 +267,22 @@ def pick_obs(stations, now):
             if p["in_province"] or p["fresh"]:
                 nearby.append(p)
     return per, nearby
+
+
+def pick_watch_obs(stations, now):
+    """v12.8 ต่อจุดเฝ้าพิเศษ: สถานี Air4Thai ที่สดและใกล้ที่สุดภายใน WATCH_MAX_KM หรือ None"""
+    parsed = [p for p in (parse_station(s) for s in stations or []) if p]
+    out = []
+    for w in WATCH_POINTS:
+        best = None
+        for p in parsed:
+            if not (timedelta(0) <= now - p["time"] <= timedelta(hours=OBS_MAX_AGE_H)):
+                continue
+            km = km_between(w["lat"], w["lon"], p["lat"], p["lon"])
+            if km <= WATCH_MAX_KM and (best is None or km < best[1]):
+                best = (p, km)
+        out.append(None if best is None else {**best[0], "km": round(best[1], 1)})
+    return out
 
 
 def obs_public(p):
@@ -553,18 +571,28 @@ def decide(province_level, state, now):
     return "send", "ระดับสูงขึ้น" if kind == "escalation" else f"ยังสูงต่อเนื่องครบ {REMIND_HOURS} ชม.", kind
 
 
-def build_message(rows, kind):
-    lvl = max(r["level"] for r in rows)
+def build_message(rows, kind, watch_rows=None):
+    watch_rows = [w for w in (watch_rows or []) if w.get("level") is not None]
+    allr = list(rows) + watch_rows
+    lvl = max(r["level"] for r in allr)
     alerting = [r for r in rows if r["level"] >= ALERT_MIN_LEVEL]
-    top = max(rows, key=lambda r: r["avg3"])
+    w_alert = [w for w in watch_rows if w["level"] >= ALERT_MIN_LEVEL]
+    top = max(allr, key=lambda r: r["avg3"])
     icon = "🚨" if lvl >= 4 else "😷"
     title = f"{icon} น้องมายด์เตือนฝุ่น PM2.5: {LEVEL_LABEL[lvl]}"
     if kind == "reminder":
         title += " (ยังสูงต่อเนื่อง)"
-    where = "ทั้ง 6 อำเภอ" if len(alerting) == len(DISTRICTS) else f"{len(alerting)}/6 อำเภอ ({', '.join(r['short'] for r in alerting)})"
+    parts = []
+    if alerting:
+        parts.append("ทั้ง 6 อำเภอ" if len(alerting) == len(DISTRICTS) else f"{len(alerting)}/6 อำเภอ ({', '.join(r['short'] for r in alerting)})")
+    parts += [w["push_label"] for w in w_alert]
+    where = " และ ".join(parts) or "—"
     advice = "ทุกคนควรลดกิจกรรมกลางแจ้ง สวมหน้ากาก N95" if lvl >= 4 else "กลุ่มเสี่ยงควรลดกิจกรรมกลางแจ้ง สวมหน้ากาก N95"
     src = " (ค่าวัดจริง)" if top.get("source") == "measured" else ""
-    body = f"สูงสุด {top['short']} {top['avg3']:.0f} µg/ลบ.ม.{src} • เกินเกณฑ์ {where} • {advice}"
+    top_name = top.get("push_label") or top["short"]
+    if w_alert and not alerting:
+        title += f" • {w_alert[0]['push_label']}"
+    body = f"สูงสุด {top_name} {top['avg3']:.0f} µg/ลบ.ม.{src} • เกินเกณฑ์ {where} • {advice}"
     return title, body, lvl
 
 
@@ -638,6 +666,7 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
         model_err = f"{type(e).__name__}"
         print("model fetch failed:", type(e).__name__, str(e)[:160])
     picks, nearby, obs_err, obs_diag = [None] * len(DISTRICTS), [], None, {}
+    watch_picks = [None] * len(WATCH_POINTS)
     pm1_list, pm1_err = [], None
     try:
         pm1_list = fetch_pm1_fn(now) if fetch_pm1_fn else []
@@ -649,6 +678,7 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
         raw_obs = fetch_obs()
         obs_diag["stations_total"] = len(raw_obs)
         picks, nearby = pick_obs(raw_obs, now)
+        watch_picks = pick_watch_obs(raw_obs, now)
         write_json(OBS_FILE, {
             "version": "1.0", "generated_at": now.isoformat(),
             "source": "Air4Thai - กรมควบคุมมลพิษ (ค่าวัดจริงรายชั่วโมง)",
@@ -722,9 +752,38 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
                           "max_district": top["name"], "max_value": top["avg3"]}
     status["districts"] = rows
 
-    # 3) ตัดสินใจ
-    action, reason, kind = decide(prov_level, state, now)
-    decision = {"time": now.isoformat(), "action": action, "reason": reason, "level": prov_level, "kind": kind}
+    # 2b) v12.8 จุดเฝ้าพิเศษ (TNI): ใช้เกณฑ์เดียวกับอำเภอ ร่วมตัดสิน Push แต่ไม่นับในระดับจังหวัด
+    watch_rows = []
+    wstate = state.setdefault("watch", {})
+    for w, o in zip(WATCH_POINTS, watch_picks):
+        ws = wstate.setdefault(w["id"], {})
+        hist = list(ws.get("obs_hist") or [])
+        if not o:
+            ws["obs_hist"] = []
+            ws.pop("level", None)
+            watch_rows.append({"id": w["id"], "name": w["name"], "short": w["short"], "push_label": w["push_label"],
+                               "watch": True, "now": None, "avg3": None, "level": None, "label": None, "source": None})
+            continue
+        t_iso = o["time"].isoformat()
+        if not hist or hist[-1][0] != t_iso:
+            hist.append([t_iso, o["pm25"]])
+        hist = [h for h in hist if (parse_iso(h[0]) or now) >= now - timedelta(hours=OBS_MAX_AGE_H + OBS_HIST_KEEP)][-OBS_HIST_KEEP:]
+        vals = [h[1] for h in hist]
+        avg3 = round(sum(vals) / len(vals), 1)
+        lv = level_with_hysteresis(avg3, ws.get("level"))
+        ws.update({"obs_hist": hist, "level": lv})
+        watch_rows.append({"id": w["id"], "name": w["name"], "short": w["short"], "push_label": w["push_label"],
+                           "watch": True, "now": o["pm25"], "avg3": avg3, "level": lv, "label": LEVEL_LABEL[lv],
+                           "source": "measured",
+                           "station": {"id": o["id"], "name": o["name"], "km": o["km"], "time": t_iso}})
+    status["watch"] = watch_rows
+    w_levels = [w["level"] for w in watch_rows if w["level"] is not None]
+    alert_level = max([prov_level] + w_levels)
+    status["alert_level"] = alert_level
+
+    # 3) ตัดสินใจ (ใช้ระดับสูงสุดของ 6 อำเภอและจุดเฝ้าพิเศษ)
+    action, reason, kind = decide(alert_level, state, now)
+    decision = {"time": now.isoformat(), "action": action, "reason": reason, "level": alert_level, "kind": kind}
 
     if test_push:
         title = "🧪 ทดสอบ: น้องมายด์เตือนฝุ่น PM2.5"
@@ -732,11 +791,11 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
         action, kind = "test", "test"
         decision.update({"action": "test", "reason": "ส่งข้อความทดสอบตามที่สั่ง", "kind": "test"})
     elif action == "send":
-        title, body, _ = build_message(rows, kind)
+        title, body, _ = build_message(rows, kind, watch_rows)
 
     if action in ("send", "test"):
         src, key = credential()
-        entry = {"time": now.isoformat(), "level": prov_level, "kind": kind, "title": title, "body": body}
+        entry = {"time": now.isoformat(), "level": alert_level, "kind": kind, "title": title, "body": body}
         if dry_run:
             decision.update({"action": "dry_run", "reason": "dry-run: ไม่ได้ส่งจริง"})
             print("[DRY RUN]", title, "|", body)
@@ -746,7 +805,7 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
             history.append(entry)
         else:
             try:
-                resp, method = sender(title, body, url, {"type": "pm25", "level": prov_level, "kind": kind}, key)
+                resp, method = sender(title, body, url, {"type": "pm25", "level": alert_level, "kind": kind}, key)
                 try:
                     rj = resp.json() if resp.content else {}
                 except Exception:  # noqa: BLE001
@@ -766,7 +825,7 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
                     entry["status"] = "no_recipients"
                     history.append(entry)
                     if action == "send":
-                        state.update({"notified_level": prov_level, "last_push_at": now.isoformat()})
+                        state.update({"notified_level": alert_level, "last_push_at": now.isoformat()})
                 elif resp.ok:
                     decision.update({"action": "sent" if action == "send" else "test_sent", "auth_method": method})
                     entry["status"] = "sent" if action == "send" else "test"
@@ -775,7 +834,7 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
                         day = now.strftime("%Y-%m-%d")
                         daily = state.get("daily") or {}
                         cnt = int(daily.get("count", 0)) + 1 if daily.get("date") == day else 1
-                        state.update({"notified_level": prov_level, "last_push_at": now.isoformat(),
+                        state.update({"notified_level": alert_level, "last_push_at": now.isoformat(),
                                       "daily": {"date": day, "count": cnt}})
                 else:
                     err = f"HTTP {resp.status_code}: {resp.text[:160]}"
@@ -788,10 +847,10 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
                 history.append(entry)
     else:
         # ไม่ส่ง: ปรับ notified_level ตามความเป็นจริง (ลดระดับ/กลับสู่ปกติ) -- ยกเว้นช่วงถูกระงับ ให้คงไว้เพื่อส่งทีหลัง
-        if prov_level < ALERT_MIN_LEVEL:
+        if alert_level < ALERT_MIN_LEVEL:
             state["notified_level"] = 0
-        elif action == "skipped" and prov_level < int(state.get("notified_level", 0) or 0):
-            state["notified_level"] = prov_level
+        elif action == "skipped" and alert_level < int(state.get("notified_level", 0) or 0):
+            state["notified_level"] = alert_level
 
     status["push"] = {"last_decision": decision, "last_sent_at": state.get("last_push_at"),
                       "history": history[-HISTORY_KEEP:]}
