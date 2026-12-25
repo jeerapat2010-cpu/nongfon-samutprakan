@@ -964,15 +964,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
     <div id="myPtRows" class="forecast"></div>
     <div class="province-note" id="myPtFoot" style="margin-top:6px"></div>
   </div>
-  <div class="card summary" id="watchRainCard" style="border:2px solid #2a5db0">
-    <div class="province-title">📍 จุดเฝ้าพิเศษ: สถาบันเทคโนโลยีไทย-ญี่ปุ่น</div>
-    <div class="province-note" id="wrNote">ถ.พัฒนาการ เขตสวนหลวง กทม. • กำลังโหลด…</div>
-    <div class="mp-grid">
-      <div class="metric"><div>⏰ ตอนนี้</div><div id="wrTemp" class="bigtemp">—</div><div id="wrRain">—</div></div>
-      <div class="metric"><div>☔ โอกาสฝน (1 ชม.)</div><b id="wrProb">—</b><div>ฝนสะสม 2 ชม. <span id="wrSum">—</span></div></div>
-    </div>
-    <div id="wrRows" class="forecast"></div>
-  </div>
+  <div id="watchRainWrap"></div>
 
   <div class="card summary">
     <div class="nowbox">
@@ -1173,7 +1165,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   <div id="pageHazard" class="page" hidden>
     <div class="card hz-head">
       <div class="province-title">🚨 ศูนย์แจ้งภัย 12 หมวด</div>
-      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด • หมวดแรกคือฝุ่น PM2.5 จากสถานีวัดจริง Air4Thai • การ์ดบนสุดคือจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น</div>
+      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด • หมวดแรกคือฝุ่น PM2.5 จากสถานีวัดจริง Air4Thai • การ์ดบนสุดคือจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น และ สสจ.สมุทรปราการ</div>
       <div class="pm-summary" id="hzSummary" style="margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f3d4d8;font-size:13px;font-weight:800;color:#5a1a24">กำลังโหลด…</div>
       <div class="hz-bar"><button type="button" id="hzAll">⟳ อัปเดตทั้งหมด</button></div>
     </div>
@@ -1190,7 +1182,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.8</b> • ปรับปรุงล่าสุด 25 ธันวาคม 2569 เวลา 10:20 น. (25 DEC 2026) • v12.8 จุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (TNI) เข้าเงื่อนไขแจ้งเตือน Push แล้ว ทั้งฝุ่น PM2.5 (เกิน 37.5 µg/m³) และฝน (เกณฑ์เดียวกับอำเภอ) ข้อความเตือนระบุชื่อจุดชัดเจน • เพิ่มแท่งเรืองแสงวิบวับที่จุด TNI บนแผนที่ฝุ่นและแผนที่ภัยทุกหมวด ทั้ง 2 มิติและ 3 มิติ สีตามระดับ • v12.7.1 แก้แผนที่ฝุ่น 2 มิติให้แสดงป้ายสถานีครบทุกจุดและป้ายจุดเฝ้า TNI (วงน้ำเงิน) • v12.7 เพิ่มจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (ถ.พัฒนาการ สวนหลวง) ในทุกหมวดภัย: การ์ดจุดเฝ้าในหน้าภาพรวมภัย ฝนรายจุดในหน้าฝน ค่าฝุ่นจากสถานี Air4Thai ใกล้สุดพร้อมป้ายบนแผนที่ฝุ่น และหมุดบนแผนที่ภัยรายหมวด • IQAir ดึง 7 จุด 3 รอบ/ชม. ช่วง 05:00–18:00 น. (ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.9</b> • ปรับปรุงล่าสุด 25 ธันวาคม 2569 เวลา 10:25 น. (25 DEC 2026) • v12.9 เพิ่มจุดเฝ้าพิเศษที่ 2 สำนักงานสาธารณสุขจังหวัดสมุทรปราการ (ซ.อัศวนนท์ 35 ต.ปากน้ำ) ครบทุกหมวดเหมือน TNI: การ์ดหน้าภาพรวมภัย ฝนรายจุด ค่าฝุ่นจากสถานีใกล้สุดพร้อมป้ายและเวลา แท่งวิบวับบนแผนที่ และแจ้งเตือน Push ฝุ่นและฝน • IQAir ของจุดนี้ใช้ค่าร่วมกับอำเภอเมืองฯ (ห่างกันราว 1.2 กม.) จึงยังดึง 7 จุดเท่าเดิม ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี • v12.8 จุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (TNI) เข้าเงื่อนไขแจ้งเตือน Push แล้ว ทั้งฝุ่น PM2.5 (เกิน 37.5 µg/m³) และฝน (เกณฑ์เดียวกับอำเภอ) ข้อความเตือนระบุชื่อจุดชัดเจน • เพิ่มแท่งเรืองแสงวิบวับที่จุด TNI บนแผนที่ฝุ่นและแผนที่ภัยทุกหมวด ทั้ง 2 มิติและ 3 มิติ สีตามระดับ • v12.7.1 แก้แผนที่ฝุ่น 2 มิติให้แสดงป้ายสถานีครบทุกจุดและป้ายจุดเฝ้า TNI (วงน้ำเงิน) • v12.7 เพิ่มจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (ถ.พัฒนาการ สวนหลวง) ในทุกหมวดภัย: การ์ดจุดเฝ้าในหน้าภาพรวมภัย ฝนรายจุดในหน้าฝน ค่าฝุ่นจากสถานี Air4Thai ใกล้สุดพร้อมป้ายบนแผนที่ฝุ่น และหมุดบนแผนที่ภัยรายหมวด • IQAir ดึง 7 จุด 3 รอบ/ชม. ช่วง 05:00–18:00 น. (ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -1217,7 +1209,7 @@ const DISTRICTS=[
 /* v12.7 จุดเฝ้าพิเศษนอกจังหวัด (ไม่นับรวมระดับจังหวัด) */
 function nfBeamHTML(col){return `<div class="nf-beam" style="--c:${col||'#2a5db0'}"><span class="g"></span><span class="b"></span><i></i><i></i><i></i></div>`}
 window.nfBeamHTML=nfBeamHTML;
-const WATCH=[{id:"tni",name:"สถาบันเทคโนโลยีไทย-ญี่ปุ่น",short:"TNI",area:"ถ.พัฒนาการ เขตสวนหลวง กทม.",lat:13.73801,lon:100.62839}];
+const WATCH=[{id:"tni",name:"สถาบันเทคโนโลยีไทย-ญี่ปุ่น",short:"TNI",area:"ถ.พัฒนาการ เขตสวนหลวง กทม.",lat:13.73801,lon:100.62839},{id:"ssj",name:"สำนักงานสาธารณสุขจังหวัดสมุทรปราการ",short:"สสจ.",area:"ซ.อัศวนนท์ 35 ต.ปากน้ำ อ.เมืองสมุทรปราการ",lat:13.59928,lon:100.60734,iqd:0}];
 let selected=0,radarMode='latest',cache=[],radarIntel=null,oneSignalReady=null,swReg=null,deferredInstallPrompt=null,satMode='ir',satLatest=null;
 let radarAnimTimer=null,radarAnimIndex=0,radarAnimFrames=[];
 function appVersionText(){
@@ -1646,13 +1638,16 @@ function renderPM(){
  if(typeof renderPMMap==='function')renderPMMap();
  try{if(window.renderPM01)window.renderPM01()}catch(e){}
 }
-async function watchRainLoad(){try{const w=WATCH[0];if(!w||!document.getElementById('wrRows'))return;const r=await load(w);
- document.getElementById('wrTemp').textContent=Math.round(r.temp)+'°C';document.getElementById('wrRain').textContent=r.current>=.1?`🌧️ มีฝนวัดได้ ${r.current.toFixed(1)} มม.`:'☁️ ยังไม่มีฝนตอนนี้';
- document.getElementById('wrProb').textContent=(r.rows[0]?.p??r.maxP)+'%';document.getElementById('wrSum').textContent=r.sum.toFixed(1)+' มม.';
- document.getElementById('wrRows').innerHTML=r.rows.map(x=>`<div class="hour"><div>${String(x.t).slice(11,16)} น.</div><div style="font-size:26px">🌧️</div><div class="p">${x.p}%</div><div style="font-size:11px">${x.mm.toFixed(1)} มม.</div></div>`).join('');
- const lv=r.current>=.5||r.maxP>=70?'⚠️ มีโอกาสฝนสูง':r.maxP>=40?'🟡 เฝ้าระวังฝน':'🟢 ยังไม่น่ากังวล';
- document.getElementById('wrNote').textContent=`${w.area} • ${lv} • พยากรณ์รายจุดจาก Open-Meteo • อัปเดต ${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})} น. • แจ้งเตือน Push ตามเกณฑ์เดียวกับอำเภอ`;
-}catch(e){const n=document.getElementById('wrNote');if(n)n.textContent='ดึงพยากรณ์ฝนจุดนี้ไม่สำเร็จ ลองกด ตรวจใหม่'}}
+async function watchRainLoad(){const wrap=document.getElementById('watchRainWrap');if(!wrap)return;
+ if(!wrap.dataset.ok){wrap.innerHTML=WATCH.map((w,k)=>`<div class="card summary" style="border:2px solid #2a5db0"><div class="province-title">📍 จุดเฝ้าพิเศษ: ${w.name}</div><div class="province-note" id="wrNote${k}">${w.area} • กำลังโหลด…</div><div class="mp-grid"><div class="metric"><div>⏰ ตอนนี้</div><div id="wrTemp${k}" class="bigtemp">—</div><div id="wrRain${k}">—</div></div><div class="metric"><div>☔ โอกาสฝน (1 ชม.)</div><b id="wrProb${k}">—</b><div>ฝนสะสม 2 ชม. <span id="wrSum${k}">—</span></div></div></div><div id="wrRows${k}" class="forecast"></div></div>`).join('');wrap.dataset.ok='1'}
+ const g=(id,k)=>document.getElementById(id+k);
+ await Promise.all(WATCH.map(async(w,k)=>{try{const r=await load(w);
+  g('wrTemp',k).textContent=Math.round(r.temp)+'°C';g('wrRain',k).textContent=r.current>=.1?`🌧️ มีฝนวัดได้ ${r.current.toFixed(1)} มม.`:'☁️ ยังไม่มีฝนตอนนี้';
+  g('wrProb',k).textContent=(r.rows[0]?.p??r.maxP)+'%';g('wrSum',k).textContent=r.sum.toFixed(1)+' มม.';
+  g('wrRows',k).innerHTML=r.rows.map(x=>`<div class="hour"><div>${String(x.t).slice(11,16)} น.</div><div style="font-size:26px">🌧️</div><div class="p">${x.p}%</div><div style="font-size:11px">${x.mm.toFixed(1)} มม.</div></div>`).join('');
+  const lv=r.current>=.5||r.maxP>=70?'⚠️ มีโอกาสฝนสูง':r.maxP>=40?'🟡 เฝ้าระวังฝน':'🟢 ยังไม่น่ากังวล';
+  g('wrNote',k).textContent=`${w.area} • ${lv} • พยากรณ์รายจุดจาก Open-Meteo • อัปเดต ${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})} น. • แจ้งเตือน Push ตามเกณฑ์เดียวกับอำเภอ`;
+ }catch(e){const n=g('wrNote',k);if(n)n.textContent='ดึงพยากรณ์ฝนจุดนี้ไม่สำเร็จ ลองกด ตรวจใหม่'}}));}
 async function refresh(){watchRainLoad();loadPM().finally(()=>{try{if(window.nfAirFetch)window.nfAirFetch(false)}catch(e){}});if(!document.getElementById('pagePM').hidden)loadPMAlertStatus();refreshBtn.disabled=true;if(radarMode!=='loop')radarImg.src=radarUrl();try{const r=await Promise.all([Promise.all(DISTRICTS.map(load)),loadRadarIntelligence(),loadSatellite()]);cache=r[0];renderSelected();renderProvince()}catch(e){}finally{refreshBtn.disabled=false;refreshBtn.innerHTML='<span>📡</span>ตรวจใหม่'}}
 function tierThai(t){return t==='severe'?'ฝนหนัก/รุนแรง':t==='imminent'?'ฝนใกล้ถึง':t==='prepare'?'เตรียมรับฝน':t==='early'?'เฝ้าระวัง':'แจ้งเตือน'}
 function pushStatusThai(s){return s==='sent'?'ส่งสำเร็จ ✅':'ส่งไม่สำเร็จ ⚠️'}
@@ -2493,7 +2488,7 @@ function pmHzCard(r){
 function watchPM(w,key){
  key=key||'PM25';const now=Date.now();let b=null;
  (air.stations||[]).forEach(x=>{const m=x.m&&x.m[key];if(!m||!Number.isFinite(m.v)||!Number.isFinite(x.ms)||now-x.ms>PM_FRESH_MS||x.ms-now>3600e3||!Number.isFinite(x.lat))return;const d=km(w.lat,w.lon,x.lat,x.lon);if(d<=10&&(!b||d<b.d))b={x,d,v:m.v}});
- const q=air.iq,iw=q&&q.configured&&Array.isArray(q.watch)?q.watch.find(z=>z&&z.id===w.id&&Number.isFinite(+z.aqius)):null,iqms=iw?Date.parse(iw.ts):NaN,iq=iw&&Number.isFinite(iqms)&&now-iqms<=IQ_FRESH_MS?{...iw,ms:iqms}:null;
+ const q=air.iq,iw=q&&q.configured?((Array.isArray(q.watch)?q.watch.find(z=>z&&z.id===w.id&&Number.isFinite(+z.aqius)):null)||(w.iqd!=null&&Array.isArray(q.districts)&&q.districts[w.iqd]&&Number.isFinite(+q.districts[w.iqd].aqius)?q.districts[w.iqd]:null)):null,iqms=iw?Date.parse(iw.ts):NaN,iq=iw&&Number.isFinite(iqms)&&now-iqms<=IQ_FRESH_MS?{...iw,ms:iqms}:null;
  if(b)return{v:b.v,src:'measured',name:String(b.x.name||'').trim(),km:+b.d.toFixed(1),ms:b.x.ms,lat:b.x.lat,lon:b.x.lon,iq};
  if(key==='PM25'&&iq&&Number.isFinite(+iq.pm25_est))return{v:+iq.pm25_est,src:'iqair',name:'IQAir • '+String(iq.city||''),km:iq.km,ms:iq.ms,iq};
  return{v:null,iq};

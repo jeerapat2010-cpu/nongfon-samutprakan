@@ -53,6 +53,9 @@ DISTRICTS = [
 WATCH_POINTS = [
     {"id": "tni", "name": "สถาบันเทคโนโลยีไทย-ญี่ปุ่น", "short": "TNI", "lat": 13.73801, "lon": 100.62839,
      "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)"},
+    # v12.8 สสจ.สมุทรปราการ ห่างจุดอำเภอเมืองฯ ~1.2 กม. ใช้ค่า IQAir ร่วมกับอำเภอเมืองฯ (ไม่เพิ่มโควตา)
+    {"id": "ssj", "name": "สำนักงานสาธารณสุขจังหวัดสมุทรปราการ", "short": "สสจ.", "lat": 13.59928, "lon": 100.60734,
+     "push_label": "จุดเฝ้า สสจ.สมุทรปราการ", "iq_share_district": 0},
 ]
 WATCH_MAX_KM = 10.0          # v12.8 จุดเฝ้าใช้สถานีวัดจริงที่สดและใกล้ที่สุดภายในรัศมีนี้ (เหมือนหน้าเว็บ)
 
@@ -449,7 +452,8 @@ def update_iqair(now, key=None, sleeper=None):
     if bkk.minute >= IQAIR_SKIP_MINUTE and mins < IQAIR_WINDOW_MIN[1] - 5:
         return prev  # รอบตรวจฝุ่นทุก 15 นาที -> ข้าม 1 ใน 4 รอบ เพื่อให้ 7 จุดอยู่ในโควตาฟรี
     calls = [("nearest_city", {"lat": d["lat"], "lon": d["lon"]}, d) for d in DISTRICTS]
-    calls += [("nearest_city", {"lat": w["lat"], "lon": w["lon"]}, {**w, "_watch": True}) for w in WATCH_POINTS]
+    calls += [("nearest_city", {"lat": w["lat"], "lon": w["lon"]}, {**w, "_watch": True}) for w in WATCH_POINTS
+              if w.get("iq_share_district") is None]
     usage = dict(prev.get("usage") or {})
     day, month = bkk.strftime("%Y-%m-%d"), bkk.strftime("%Y-%m")
     if usage.get("day") != day:
