@@ -342,8 +342,14 @@ def summarize(payload, d, now):
 
 # ----------------------------------------------------------------------------- IQAir (AirVisual)
 IQAIR_BASE = "https://api.airvisual.com/v2"
-IQAIR_EVERY_MIN = 55          # แผน Community ฟรี: 10,000 ครั้ง/เดือน และ 5 ครั้ง/นาที -> ดึงชั่วโมงละรอบ (7 ครั้ง)
+# แผน Community ฟรี: 5 ครั้ง/นาที, 500 ครั้ง/วัน, 10,000 ครั้ง/เดือน
+# ตามที่พี่จีกำหนด: ดึงเฉพาะกลางวัน 05:00-18:00 น. (เวลาไทย) ทุก 15 นาที = 53 รอบ/วัน
+# รอบละ 6 ครั้ง (จุดที่ใกล้แต่ละอำเภอ) = 318 ครั้ง/วัน ~9,858 ครั้ง/เดือน 31 วัน (ไม่เกินโควตา)
+IQAIR_EVERY_MIN = 14
+IQAIR_WINDOW_MIN = (5 * 60, 18 * 60 + 5)   # 05:00-18:05 เวลาไทย (เผื่อรอบ 18:00 ที่ช้าไม่กี่นาที)
 IQAIR_GAP_S = 13.0            # เว้นระยะระหว่างคำขอ ให้ไม่เกิน 5 ครั้ง/นาที
+IQAIR_MAX_DAY = 480           # กันชนต่ำกว่าเพดาน 500/วัน
+IQAIR_MAX_MONTH = 9900        # กันชนต่ำกว่าเพดาน 10,000/เดือน (เดือน 31 วันใช้ 9,858)
 # ตาราง US AQI ของ PM2.5 (US EPA ปรับปรุง 2024) ใช้แปลง AQI ของ IQAir กลับเป็น µg/m³ โดยประมาณ
 US_AQI_PM25 = [(0.0, 9.0, 0, 50), (9.1, 35.4, 51, 100), (35.5, 55.4, 101, 150), (55.5, 125.4, 151, 200),
                (125.5, 225.4, 201, 300), (225.5, 325.4, 301, 500)]
@@ -412,16 +418,33 @@ def update_iqair(now, key=None, sleeper=None):
     last = parse_iso(prev.get("generated_at") or "") if prev.get("configured") else None
     if last and (now - last) < timedelta(minutes=IQAIR_EVERY_MIN):
         return prev
+    bkk = now.astimezone(BKK)
+    mins = bkk.hour * 60 + bkk.minute
+    if not (IQAIR_WINDOW_MIN[0] <= mins <= IQAIR_WINDOW_MIN[1]):
+        return prev  # นอกช่วง 05:00-18:00 ไม่ดึง (หน้าเว็บจะซ่อนค่า IQAir ที่เก่าเกิน 3 ชม.เอง)
+    calls = [("nearest_city", {"lat": d["lat"], "lon": d["lon"]}, d) for d in DISTRICTS]
+    usage = dict(prev.get("usage") or {})
+    day, month = bkk.strftime("%Y-%m-%d"), bkk.strftime("%Y-%m")
+    if usage.get("day") != day:
+        usage.update({"day": day, "day_calls": 0})
+    if usage.get("month") != month:
+        usage.update({"month": month, "month_calls": 0})
+    if usage["day_calls"] + len(calls) > IQAIR_MAX_DAY or usage["month_calls"] + len(calls) > IQAIR_MAX_MONTH:
+        if prev.get("configured"):
+            prev["usage"] = usage
+            prev["paused"] = "ใกล้ครบโควตาฟรีของ IQAir จึงพักการดึงไว้ก่อน"
+            write_json(IQAIR_FILE, prev)
+        return prev
     sleeper = sleeper or time.sleep
-    out = {"version": "1.0", "configured": True, "generated_at": now.isoformat(),
-           "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้ที่สุด",
-           "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024)",
-           "city": None, "districts": [], "errors": []}
-    calls = [("city", {"city": "Samut Prakan", "state": "Samut Prakan", "country": "Thailand"}, None)]
-    calls += [("nearest_city", {"lat": d["lat"], "lon": d["lon"]}, d) for d in DISTRICTS]
+    out = {"version": "1.1", "configured": True, "generated_at": now.isoformat(),
+           "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
+           "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. ทุก 15 นาที",
+           "city": None, "districts": [], "errors": [], "usage": usage}
     for n, (path, params, d) in enumerate(calls):
         if n:
             sleeper(IQAIR_GAP_S)
+        usage["day_calls"] += 1
+        usage["month_calls"] += 1
         try:
             row = _iqair_row(_iqair_get(path, params, key))
             if d is None:
@@ -436,7 +459,11 @@ def update_iqair(now, key=None, sleeper=None):
                 out["districts"].append({"name": d["name"], "short": d["short"], "error": str(e)[:80]})
             if "limit" in str(e).lower() or "key" in str(e).lower():
                 break
-    out["ok"] = bool(out["city"] or any("aqius" in x for x in out["districts"]))
+    ok_rows = [x for x in out["districts"] if isinstance(x.get("aqius"), (int, float))]
+    if ok_rows:  # ภาพรวมจังหวัด = จุดที่ค่าสูงสุด (ไม่เสียโควตาเพิ่ม)
+        top = max(ok_rows, key=lambda x: x["aqius"])
+        out["city"] = {k: top.get(k) for k in ("city", "state", "lat", "lon", "aqius", "mainus", "ts", "pm25_est")}
+    out["ok"] = bool(ok_rows)
     write_json(IQAIR_FILE, out)
     return out
 
