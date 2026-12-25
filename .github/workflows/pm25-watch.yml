@@ -22,8 +22,7 @@ on:
     paths:
       - 'scripts/pm25_alert.py'
       - '.github/workflows/pm25-watch.yml'
-  schedule:
-    - cron: '17 * * * *'
+  # schedule ย้ายไปอยู่ใน nongfon-engine-loop.yml (v12.4) เพราะ GitHub ข้าม cron บ่อย - workflow นี้ยังกดรันเองได้
 
 permissions:
   contents: write
@@ -41,6 +40,7 @@ jobs:
       ONESIGNAL_APP_API_KEY: ${{ secrets.ONESIGNAL_APP_API_KEY }}
       ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
       ONESIGNAL_LEGACY_REST_API_KEY: ${{ secrets.ONESIGNAL_LEGACY_REST_API_KEY }}
+      IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
       SITE_URL: https://${{ github.repository_owner }}.github.io/nongfon-samutprakan/
       PM25_TEST_PUSH: ${{ github.event.inputs.test_push || 'false' }}
       PM25_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
@@ -66,7 +66,7 @@ jobs:
         run: |
           git config user.name "nongfon-pm25-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/pm25_state.json data/pm25_status.json data/air4thai.json; do
+          for f in data/pm25_state.json data/pm25_status.json data/air4thai.json data/iqair.json data/push_diag.json; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then

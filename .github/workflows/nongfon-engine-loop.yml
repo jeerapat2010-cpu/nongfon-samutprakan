@@ -1,0 +1,61 @@
+name: NongFon Engine Loop
+
+# ระบบหลักของน้องมายด์เฝ้าภัย (v12.4): วนตรวจฝนทุก 5 นาที และฝุ่นทุก 15 นาที ต่อเนื่องใน job เดียว
+# เหตุผล: GitHub เลื่อน/ข้าม schedule ของ workflow บ่อยมาก (ตั้งทุก 5 นาที แต่รันจริงราว 4-6 ชม.ครั้ง)
+# รอบหนึ่งยาว ~5.5 ชม. แล้วสั่งรันรอบใหม่ต่อเอง (workflow_dispatch) ; cron ด้านล่างเป็นตัวปลุกสำรองถ้าสายต่อขาด
+# หยุดระบบ: กด Cancel run ที่กำลังทำงาน (จะไม่สั่งรอบใหม่) แล้ว Disable workflow นี้
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11,41 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/nongfon-engine-loop.yml'
+      - 'scripts/engine_loop.sh'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nongfon-engine-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+      ONESIGNAL_APP_API_KEY: ${{ secrets.ONESIGNAL_APP_API_KEY }}
+      ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+      ONESIGNAL_LEGACY_REST_API_KEY: ${{ secrets.ONESIGNAL_LEGACY_REST_API_KEY }}
+      IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/nongfon-samutprakan/
+      AIR4THAI_INSECURE_TLS: ${{ vars.AIR4THAI_INSECURE_TLS || 'true' }}
+      PYTHONUNBUFFERED: '1'
+      LOOP_MINUTES: '330'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install engine
+        run: pip install -r requirements.txt
+
+      - name: Run rain + PM2.5 loop
+        run: bash scripts/engine_loop.sh
+
+      - name: Start the next loop
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run nongfon-engine-loop.yml --ref main || echo "dispatch failed - the schedule will restart the loop"

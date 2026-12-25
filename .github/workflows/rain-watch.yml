@@ -9,8 +9,7 @@ on:
       - 'scripts/radar_intelligence.py'
       - '.github/workflows/rain-watch.yml'
       - 'requirements.txt'
-  schedule:
-    - cron: '*/5 * * * *'
+  # schedule ย้ายไปอยู่ใน nongfon-engine-loop.yml (v12.4) เพราะ GitHub ข้าม cron บ่อย - workflow นี้ยังกดรันเองได้
 
 permissions:
   contents: write

@@ -14,7 +14,8 @@
   * จำกัดไม่เกิน MAX_PUSH_PER_DAY ครั้งต่อวัน
   * ถ้าส่งไม่สำเร็จ จะไม่บันทึกว่า "เตือนแล้ว" เพื่อให้ลองใหม่รอบถัดไป
 
-ไฟล์ที่เขียน: data/pm25_state.json (ภายใน), data/pm25_status.json และ data/air4thai.json (สาธารณะ ให้หน้าเว็บอ่าน)
+ไฟล์ที่เขียน: data/pm25_state.json (ภายใน), data/pm25_status.json, data/air4thai.json, data/iqair.json และ data/push_diag.json (สาธารณะ ให้หน้าเว็บอ่าน)
+  IQAIR_API_KEY       (ไม่บังคับ) คีย์ IQAir Community API - ถ้ามีจะดึง US AQI จาก IQAir ชั่วโมงละครั้ง
 
 ตัวแปรสภาพแวดล้อม:
   ONESIGNAL_APP_ID, ONESIGNAL_APP_API_KEY / ONESIGNAL_REST_API_KEY / ONESIGNAL_LEGACY_REST_API_KEY, SITE_URL
@@ -35,6 +36,8 @@ DATA = Path("data")
 STATE_FILE = DATA / "pm25_state.json"
 STATUS_FILE = DATA / "pm25_status.json"
 OBS_FILE = DATA / "air4thai.json"
+IQAIR_FILE = DATA / "iqair.json"          # ค่าจาก IQAir (AirVisual) - ทำงานเมื่อมี secret IQAIR_API_KEY
+PUSH_DIAG_FILE = DATA / "push_diag.json"  # สถิติการส่ง Push ล่าสุดจาก OneSignal (จำนวนเครื่องที่ส่งถึง)
 UA = {"User-Agent": "NongFon-SamutPrakan-PM25/1.0"}
 DEFAULT_SITE = "https://jeerapat2010-cpu.github.io/nongfon-samutprakan/"
 
@@ -336,6 +339,153 @@ def summarize(payload, d, now):
     }
 
 
+
+# ----------------------------------------------------------------------------- IQAir (AirVisual)
+IQAIR_BASE = "https://api.airvisual.com/v2"
+IQAIR_EVERY_MIN = 55          # แผน Community ฟรี: 10,000 ครั้ง/เดือน และ 5 ครั้ง/นาที -> ดึงชั่วโมงละรอบ (7 ครั้ง)
+IQAIR_GAP_S = 13.0            # เว้นระยะระหว่างคำขอ ให้ไม่เกิน 5 ครั้ง/นาที
+# ตาราง US AQI ของ PM2.5 (US EPA ปรับปรุง 2024) ใช้แปลง AQI ของ IQAir กลับเป็น µg/m³ โดยประมาณ
+US_AQI_PM25 = [(0.0, 9.0, 0, 50), (9.1, 35.4, 51, 100), (35.5, 55.4, 101, 150), (55.5, 125.4, 151, 200),
+               (125.5, 225.4, 201, 300), (225.5, 325.4, 301, 500)]
+
+
+def pm25_to_usaqi(c):
+    try:
+        c = float(c)
+    except Exception:  # noqa: BLE001
+        return None
+    if c < 0:
+        return None
+    c = int(c * 10) / 10.0
+    for lo, hi, alo, ahi in US_AQI_PM25:
+        if c <= hi:
+            return round((ahi - alo) / (hi - lo) * (max(c, lo) - lo) + alo)
+    return 500
+
+
+def usaqi_to_pm25(a):
+    try:
+        a = float(a)
+    except Exception:  # noqa: BLE001
+        return None
+    if a < 0:
+        return None
+    for lo, hi, alo, ahi in US_AQI_PM25:
+        if a <= ahi:
+            return round((hi - lo) / (ahi - alo) * (max(a, alo) - alo) + lo, 1)
+    return 325.4
+
+
+def _iqair_get(path, params, key):
+    r = requests.get(f"{IQAIR_BASE}/{path}", params={**params, "key": key}, headers=UA, timeout=25)
+    try:
+        j = r.json()
+    except Exception:  # noqa: BLE001
+        j = {}
+    if r.status_code != 200 or j.get("status") != "success":
+        msg = ((j.get("data") or {}).get("message") if isinstance(j.get("data"), dict) else None) or f"HTTP {r.status_code}"
+        raise RuntimeError(str(msg)[:80])
+    return j["data"]
+
+
+def _iqair_row(data):
+    pol = ((data.get("current") or {}).get("pollution") or {})
+    coords = ((data.get("location") or {}).get("coordinates") or [None, None])
+    aqi = pol.get("aqius")
+    main = pol.get("mainus")
+    return {"city": data.get("city"), "state": data.get("state"),
+            "lat": coords[1] if len(coords) > 1 else None, "lon": coords[0] if coords else None,
+            "aqius": aqi, "mainus": main, "ts": pol.get("ts"),
+            "pm25_est": usaqi_to_pm25(aqi) if main in ("p2", None) else None}
+
+
+def update_iqair(now, key=None, sleeper=None):
+    """ดึง IQAir ชั่วโมงละครั้ง -> data/iqair.json ; ไม่มี key = บันทึกว่ายังไม่ได้ตั้งค่า"""
+    import time
+    key = (key if key is not None else os.getenv("IQAIR_API_KEY", "")).strip()
+    prev = read_json(IQAIR_FILE, {})
+    if not key:
+        if prev.get("configured") is not False:
+            write_json(IQAIR_FILE, {"version": "1.0", "configured": False, "checked_at": now.isoformat(),
+                                    "note": "ยังไม่ได้ใส่ IQAIR_API_KEY ใน GitHub Secrets"})
+        return None
+    last = parse_iso(prev.get("generated_at") or "") if prev.get("configured") else None
+    if last and (now - last) < timedelta(minutes=IQAIR_EVERY_MIN):
+        return prev
+    sleeper = sleeper or time.sleep
+    out = {"version": "1.0", "configured": True, "generated_at": now.isoformat(),
+           "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้ที่สุด",
+           "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024)",
+           "city": None, "districts": [], "errors": []}
+    calls = [("city", {"city": "Samut Prakan", "state": "Samut Prakan", "country": "Thailand"}, None)]
+    calls += [("nearest_city", {"lat": d["lat"], "lon": d["lon"]}, d) for d in DISTRICTS]
+    for n, (path, params, d) in enumerate(calls):
+        if n:
+            sleeper(IQAIR_GAP_S)
+        try:
+            row = _iqair_row(_iqair_get(path, params, key))
+            if d is None:
+                out["city"] = row
+            else:
+                if row.get("lat") is not None and row.get("lon") is not None:
+                    row["km"] = round(km_between(d["lat"], d["lon"], float(row["lat"]), float(row["lon"])), 1)
+                out["districts"].append({"name": d["name"], "short": d["short"], **row})
+        except Exception as e:  # noqa: BLE001
+            out["errors"].append({"call": path if d is None else d["short"], "error": str(e)[:80]})
+            if d is not None:
+                out["districts"].append({"name": d["name"], "short": d["short"], "error": str(e)[:80]})
+            if "limit" in str(e).lower() or "key" in str(e).lower():
+                break
+    out["ok"] = bool(out["city"] or any("aqius" in x for x in out["districts"]))
+    write_json(IQAIR_FILE, out)
+    return out
+
+
+# ----------------------------------------------------------------------------- OneSignal delivery stats
+PUSH_DIAG_EVERY_MIN = 55
+
+
+def update_push_diag(now, key=None, app=None):
+    """อ่านสถิติ Push 10 รายการล่าสุดจาก OneSignal (อ่านอย่างเดียว ไม่ส่งอะไร) -> data/push_diag.json"""
+    app = (app if app is not None else os.getenv("ONESIGNAL_APP_ID", "")).strip()
+    if key is None:
+        _, key = credential()
+    if not app or not key:
+        return None
+    prev = read_json(PUSH_DIAG_FILE, {})
+    last = parse_iso(prev.get("generated_at") or "")
+    if last and (now - last) < timedelta(minutes=PUSH_DIAG_EVERY_MIN) and prev.get("ok"):
+        return prev
+    out = {"version": "1.0", "generated_at": now.isoformat(), "ok": False, "notifications": []}
+    try:
+        r = requests.get("https://api.onesignal.com/notifications", params={"app_id": app, "limit": 10},
+                         headers={"Authorization": f"Key {key}", "Accept": "application/json"}, timeout=20)
+        if r.status_code in (401, 403):
+            r = requests.get("https://onesignal.com/api/v1/notifications", params={"app_id": app, "limit": 10},
+                             headers={"Authorization": f"Basic {key}", "Accept": "application/json"}, timeout=20)
+        r.raise_for_status()
+        j = r.json()
+        for x in (j.get("notifications") or [])[:10]:
+            def n(k):
+                try:
+                    return int(x.get(k) or 0)
+                except Exception:  # noqa: BLE001
+                    return 0
+            ts = x.get("completed_at") or x.get("queued_at") or x.get("send_after")
+            try:
+                ts = datetime.fromtimestamp(int(ts), timezone.utc).astimezone(BKK).isoformat()
+            except Exception:  # noqa: BLE001
+                ts = None
+            title = ((x.get("headings") or {}).get("th") or (x.get("headings") or {}).get("en") or "")[:90]
+            out["notifications"].append({"time": ts, "title": title, "successful": n("successful"), "failed": n("failed"),
+                                         "errored": n("errored"), "clicked": n("converted"), "remaining": n("remaining")})
+        out["total_count"] = j.get("total_count")
+        out["ok"] = True
+    except Exception as e:  # noqa: BLE001
+        out["error"] = f"{type(e).__name__}: {str(e)[:120]}"
+    write_json(PUSH_DIAG_FILE, out)
+    return out
+
 # ----------------------------------------------------------------------------- decision
 def decide(province_level, state, now):
     """คืน (action, reason, kind) : action = send | skipped | suppressed | none"""
@@ -556,6 +706,17 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
         else:
             try:
                 resp, method = sender(title, body, url, {"type": "pm25", "level": prov_level, "kind": kind}, key)
+                try:
+                    rj = resp.json() if resp.content else {}
+                except Exception:  # noqa: BLE001
+                    rj = {}
+                if resp.ok and isinstance(rj, dict):
+                    if rj.get("id"):
+                        entry["notification_id"] = str(rj.get("id"))[:64]
+                    if rj.get("errors"):
+                        entry["onesignal_note"] = json.dumps(rj.get("errors"), ensure_ascii=False)[:160]
+                    if "recipients" in rj:
+                        entry["recipients"] = rj.get("recipients")
                 if resp.ok:
                     decision.update({"action": "sent" if action == "send" else "test_sent", "auth_method": method})
                     entry["status"] = "sent" if action == "send" else "test"
@@ -584,6 +745,15 @@ def run(now=None, fetch=fetch_aq, sender=send_push, dry_run=False, test_push=Fal
 
     status["push"] = {"last_decision": decision, "last_sent_at": state.get("last_push_at"),
                       "history": history[-HISTORY_KEEP:]}
+    if not dry_run and data_dir is None:
+        for fn in (update_iqair, update_push_diag):
+            try:
+                fn(now)
+            except Exception as e:  # noqa: BLE001 - ข้อมูลเสริม ล้มเหลวได้โดยไม่กระทบการเตือน
+                print(fn.__name__, "failed:", type(e).__name__, str(e)[:120])
+        iq = read_json(IQAIR_FILE, {})
+        status["iqair"] = {"configured": bool(iq.get("configured")), "ok": bool(iq.get("ok")),
+                           "generated_at": iq.get("generated_at")}
     state["updated_at"] = now.isoformat()
     if not dry_run:
         write_json(STATE_FILE, state)
