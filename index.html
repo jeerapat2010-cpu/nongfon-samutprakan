@@ -1150,8 +1150,8 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 
   <div id="pageHazard" class="page" hidden>
     <div class="card hz-head">
-      <div class="province-title">🚨 ศูนย์แจ้งภัย 11 หมวด</div>
-      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด</div>
+      <div class="province-title">🚨 ศูนย์แจ้งภัย 12 หมวด</div>
+      <div class="province-note">สถานะตามพื้นที่ของคุณ พร้อมแหล่งที่มา เวลาอัปเดต และปุ่มอัปเดตทุกหมวด • หมวดแรกคือฝุ่น PM2.5 จากสถานีวัดจริง Air4Thai</div>
       <div class="pm-summary" id="hzSummary" style="margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #f3d4d8;font-size:13px;font-weight:800;color:#5a1a24">กำลังโหลด…</div>
       <div class="hz-bar"><button type="button" id="hzAll">⟳ อัปเดตทั้งหมด</button></div>
     </div>
@@ -1168,7 +1168,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.5.1</b> • ปรับปรุงล่าสุด 25 ธันวาคม 2569 เวลา 09:25 น. (25 DEC 2026) • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 12.6</b> • ปรับปรุงล่าสุด 25 ธันวาคม 2569 เวลา 09:40 น. (25 DEC 2026) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -2401,24 +2401,56 @@ function dustVal(){
  if(near&&near.d<=25)return near.s.m.PM25.v;
  const r=(typeof pmCache!=='undefined'&&pmCache||[])[rp.di];return r&&r.now!=null?r.now:null;
 }
+/* v12.6 หมวดเตือนฝุ่น PM2.5 แยกเป็นการ์ดแรกของหน้าภาพรวมภัย (ค่าหลัก Air4Thai, IQAir ประกอบ) */
+const PMHZ={id:'pm25',n:1,i:'😷',t:'ฝุ่น PM2.5',src:['a4t'],tip:'ดูค่าฝุ่นก่อนออกนอกบ้าน ค่าเกิน 37.5 µg/m³ กลุ่มเสี่ยง (เด็ก ผู้สูงอายุ หญิงตั้งครรภ์ ผู้ป่วยโรคหัวใจ/ปอด/หอบหืด) ควรลดกิจกรรมกลางแจ้งและสวมหน้ากาก N95 เกิน 75 µg/m³ ทุกคนควรลดกิจกรรมกลางแจ้ง ปิดประตูหน้าต่าง ใช้เครื่องฟอกอากาศ มีอาการแน่นหน้าอก หายใจลำบาก โทร 1669'};
+const pmHzLv=v=>v==null?null:v>75?3:v>37.5?2:v>25?1:0;
+function evalPM(){
+ const rows=(typeof pmCache!=='undefined'&&pmCache)||null;
+ if(!rows||!rows.some(r=>r&&r.now!=null))return{lv:null,loading:!errs.air,err:!!errs.air,text:errs.air?'ดึงค่าฝุ่นไม่สำเร็จ — กด “อัปเดตข้อมูล” เพื่อลองใหม่':'กำลังโหลด…',t:null};
+ const rp=hzPoint(),me=rows[rp.di]||rows[0];
+ let mi=-1;rows.forEach((r,i)=>{if(r&&r.now!=null&&(mi<0||r.now>rows[mi].now))mi=i});
+ const mx=rows[mi],lv=pmHzLv(mx.now),lvMe=pmHzLv(me.now);
+ const nMeas=rows.filter(r=>r.src==='measured').length,nOver=rows.filter(r=>r.now!=null&&r.now>37.5).length;
+ const tt=st=>{const ms=st&&Date.parse(st.time);return Number.isFinite(ms)?hhmm(new Date(ms))+' น.':'—'};
+ const srcOf=r=>r.src==='measured'?`📍 Air4Thai: ${esc(r.station.name)}${r.station.km!=null?` (${r.station.km} กม.)`:''} • ค่า ณ ${tt(r.station)}`:r.src==='iqair'?`🌐 ค่าประมาณจาก IQAir (${esc(String(r.station&&r.station.name||'').replace(/^IQAir • /,''))}) • ${tt(r.station)}`:'ค่าประมาณจากแบบจำลอง CAMS';
+ const col=v=>{const l=v==null?null:pmLevel(v);return l?l.color:'#9aa7b0'};
+ const list=rows.map(r=>`<span style="display:inline-block;margin:2px 3px 0 0;padding:1px 7px;border-radius:9px;background:#fff;border:1px solid #eadfcd;font-size:12px">${esc(r.short)} <b style="color:${col(r.now)}">${r.now==null?'—':r.now.toFixed(0)}</b>${r.src==='measured'?'':r.src==='iqair'?'≈':'*'}</span>`).join('');
+ const q=air.iq,iqc=q&&q.configured&&q.city&&Number.isFinite(+q.city.aqius)?q.city:null,iqms=iqc&&Date.parse(iqc.ts);
+ const iqLine=iqc&&Number.isFinite(iqms)&&Date.now()-iqms<=IQ_FRESH_MS?`<br>🌐 IQAir (ประกอบ): US AQI สูงสุด ${Math.round(+iqc.aqius)} ที่ ${esc(iqc.city||'')} • ${hhmm(new Date(iqms))} น. <small style="display:inline">(US AQI คนละสเกลกับ AQI ไทย)</small>`:'';
+ const meT=me.now==null?'':`อ.${esc(me.short)} (จุดอ้างอิงของคุณ) <b style="color:${col(me.now)}">${me.now.toFixed(1)} µg/m³</b> — ${L_[lvMe]}<br>${srcOf(me)}<br>`;
+ return{lv,t:air.t?new Date(air.t):null,text:`${meT}สูงสุดในจังหวัด: <b style="color:${col(mx.now)}">อ.${esc(mx.short)} ${mx.now.toFixed(1)} µg/m³</b>${nOver?` • เกิน 37.5 แล้ว ${nOver}/6 อำเภอ`:''}<br><small style="display:inline">${srcOf(mx)}</small><br>${list}${iqLine}`,
+  extra:`<small>เกณฑ์: เกิน 25 เฝ้าระวัง • เกิน 37.5 เตือน (Push อัตโนมัติ) • เกิน 75 อันตราย • ค่าวัดจริง ${nMeas}/6 อำเภอ (≈ = ค่าประมาณ IQAir, * = แบบจำลอง)</small>`};
+}
+function pmHzCard(r){
+ const c=PMHZ,cls=r.lv==null?'na':'lv'+r.lv;
+ const chip=r.lv==null?`<span class="hz-chip">${r.loading?'⏳ กำลังโหลด':'⚠️ ดึงไม่สำเร็จ'}</span>`:`<span class="hz-chip lv${r.lv}">${L_[r.lv]}</span>`;
+ return `<div class="hz ${cls}" id="hz-${c.id}"><div class="hz-h"><span class="hz-n">${c.n}</span><span>${c.i}</span><b>${esc(c.t)}</b>${chip}</div>
+  <div class="hz-t">${r.text}${r.extra?'<br>'+r.extra:''}</div>
+  <div class="hz-m">🕒 ${r.t?`ดึงข้อมูลเมื่อ ${hhmm(r.t)} น.`:'—'}<br>📚 ที่มา: <a href="${S.a4t[1]}" target="_blank" rel="noopener" data-hz="pm25" data-host="${S.a4t[1].split('/')[2]}">Air4Thai (กรมควบคุมมลพิษ)</a> • <a href="https://www.iqair.com/thailand/samut-prakan" target="_blank" rel="noopener" data-hz="pm25" data-host="www.iqair.com">IQAir</a></div>
+  <details data-hz="${c.id}"><summary>วิธีรับมือ / เบอร์ฉุกเฉิน</summary><div>${esc(c.tip)}<br>ฉุกเฉินทั่วไป: 191 ตำรวจ • 199 ดับเพลิง • 1669 การแพทย์ฉุกเฉิน • 1784 ปภ.<br><a href="${AREA_READY}" target="_blank" rel="noopener">📘 แผนเตรียมพร้อมฉบับเต็ม (Area Ready)</a></div></details>
+  <div class="hz-act"><button type="button" class="hz-b" data-pmopen="1" style="background:#ff8a3d;box-shadow:0 3px 0 #c9621c">เปิดหน้าฝุ่นและมลพิษ →</button><button type="button" class="hz-b" data-upd="pm25">⟳ อัปเดตข้อมูล</button></div></div>`;
+}
 function hzRender(){
  const g=$('hzGrid');if(!g)return;
  const rp=hzPoint(),res=HZ.map(c=>({c,r:evalH(c)}));
+ const pmR=evalPM();res.unshift({c:PMHZ,r:pmR,pm:true});
  const w=res.filter(x=>x.r.lv>=2).length,wt=res.filter(x=>x.r.lv===1).length,live=res.filter(x=>x.r.lv!=null).length;
  const times=Object.values(T).filter(Boolean).map(d=>d.getTime());
  $('hzSummary').innerHTML=`📍 จุดอ้างอิง: <b>${esc(rp.label)}</b>${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}<br>${live} หมวดมีข้อมูลสด • <b style="color:${w?'#c2410c':'#13693a'}">${w?`${w} หมวดต้องเตือน`:'ยังไม่มีหมวดที่ต้องเตือน'}</b>${wt?` • ${wt} หมวดเฝ้าระวัง`:''}<br><small>อัปเดตล่าสุด ${times.length?hhmm(new Date(Math.max(...times)))+' น.':'—'} • ข้อมูลนี้ช่วยประกอบการตัดสินใจ ไม่ใช่ประกาศทางการ — ยึดประกาศ ปภ./TMD เป็นหลัก</small>`;
- g.innerHTML=res.map(({c,r})=>{
+ g.innerHTML=res.map(({c,r,pm})=>{
+  if(pm)return pmHzCard(r);
   const cls=r.na||r.lv==null?'na':'lv'+r.lv;
   const chip=r.na?'<span class="hz-chip">⚪ ไม่มีข้อมูลสดอัตโนมัติ</span>':r.lv==null?`<span class="hz-chip">${r.loading?'⏳ กำลังโหลด':'⚠️ ดึงไม่สำเร็จ'}</span>`:`<span class="hz-chip lv${r.lv}">${L_[r.lv]}</span>`;
   const t=r.na?'ไม่มี (ตรวจที่แหล่งทางการ)':r.t?`ดึงข้อมูลเมื่อ ${hhmm(r.t)} น.`:'—';
   const links=c.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[k][1].split('/')[2]}">${esc(S[k][0])}</a>`).join(' • ');
-  return `<div class="hz ${cls}" id="hz-${c.id}"><div class="hz-h"><span class="hz-n">${c.n}</span><span>${c.i}</span><b>${esc(c.t)}</b>${chip}</div>
+  return `<div class="hz ${cls}" id="hz-${c.id}"><div class="hz-h"><span class="hz-n">${c.n+1}</span><span>${c.i}</span><b>${esc(c.t)}</b>${chip}</div>
   <div class="hz-t">${r.text}${r.extra?'<br>'+r.extra:''}</div>
   <div class="hz-m">🕒 ${t}<br>📚 ที่มา: ${links}</div>
   <details data-hz="${c.id}"><summary>วิธีรับมือ / เบอร์ฉุกเฉิน</summary><div>${esc(c.tip)}<br>ฉุกเฉินทั่วไป: 191 ตำรวจ • 199 ดับเพลิง • 1669 การแพทย์ฉุกเฉิน • 1784 ปภ.<br><a href="${AREA_READY}" target="_blank" rel="noopener">📘 แผนเตรียมพร้อมฉบับเต็ม (Area Ready)</a></div></details>
   <div class="hz-act"><button type="button" class="hz-b" data-open="${c.id}" style="background:#238ff3;box-shadow:0 3px 0 #1668b3">เปิดหน้า${esc(c.t.length>14?"ภัยนี้":c.t)} →</button>${c.live.length?`<button type="button" class="hz-b" data-upd="${c.id}">⟳ อัปเดตข้อมูล</button>`:`<a href="${S[c.src[0]][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[c.src[0]][1].split('/')[2]}">🔗 ตรวจจากแหล่งทางการ</a>`}</div></div>`}).join('');
  g.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showPage('hz-'+b.dataset.open));
- g.querySelectorAll('[data-upd]').forEach(b=>b.onclick=async()=>{const c=HZ.find(x=>x.id===b.dataset.upd);b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh',{hazard:c.id});await runKeys(c.live)});
+ g.querySelectorAll('[data-pmopen]').forEach(b=>b.onclick=()=>{ga('hazard_open_pm',{});showPage('pm')});
+ g.querySelectorAll('[data-upd]').forEach(b=>b.onclick=async()=>{const c=b.dataset.upd==='pm25'?{id:'pm25',live:['air']}:HZ.find(x=>x.id===b.dataset.upd);b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh',{hazard:c.id});await runKeys(c.live)});
  g.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ga('hazard_open',{hazard:d.dataset.hz})}));
  g.querySelectorAll('a[data-hz]').forEach(a=>a.addEventListener('click',()=>ga('source_click',{hazard:a.dataset.hz,host:a.dataset.host})));
 }
