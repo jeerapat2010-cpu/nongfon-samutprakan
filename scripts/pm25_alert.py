@@ -411,7 +411,8 @@ def update_iqair(now, key=None, sleeper=None):
     key = (key if key is not None else os.getenv("IQAIR_API_KEY", "")).strip()
     prev = read_json(IQAIR_FILE, {})
     if not key:
-        if prev.get("configured") is not False:
+        # รอบที่เริ่มก่อนใส่คีย์ (secrets อ่านตอนเริ่ม job) ต้องไม่ลบข้อมูล IQAir ที่รอบอื่นดึงมาได้
+        if not prev:
             write_json(IQAIR_FILE, {"version": "1.0", "configured": False, "checked_at": now.isoformat(),
                                     "note": "ยังไม่ได้ใส่ IQAIR_API_KEY ใน GitHub Secrets"})
         return None
