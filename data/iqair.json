@@ -1,6 +1,105 @@
 {
-  "version": "1.0",
-  "configured": false,
-  "checked_at": "2026-12-25T07:55:04.929867+07:00",
-  "note": "ยังไม่ได้ใส่ IQAIR_API_KEY ใน GitHub Secrets"
+  "version": "1.1",
+  "configured": true,
+  "generated_at": "2026-12-25T09:08:28.763668+07:00",
+  "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
+  "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. ทุก 15 นาที",
+  "city": {
+    "city": "Bang Sao Thong",
+    "state": "Samut Prakan",
+    "lat": 13.595,
+    "lon": 100.83042,
+    "aqius": 145,
+    "mainus": "p2",
+    "ts": "2026-12-25T01:00:00.000Z",
+    "pm25_est": 53.4
+  },
+  "districts": [
+    {
+      "name": "เมืองสมุทรปราการ",
+      "short": "เมืองฯ",
+      "city": "Phra Samut Chedi",
+      "state": "Samut Prakan",
+      "lat": 13.596314064923,
+      "lon": 100.60046446423,
+      "aqius": 82,
+      "mainus": "p2",
+      "ts": "2026-12-25T00:00:00.000Z",
+      "pm25_est": 25.7,
+      "km": 0.6
+    },
+    {
+      "name": "บางพลี",
+      "short": "บางพลี",
+      "city": "Bang Phli Yai",
+      "state": "Samut Prakan",
+      "lat": 13.61564,
+      "lon": 100.69844,
+      "aqius": 134,
+      "mainus": "p2",
+      "ts": "2026-12-25T01:00:00.000Z",
+      "pm25_est": 48.9,
+      "km": 1.4
+    },
+    {
+      "name": "บางบ่อ",
+      "short": "บางบ่อ",
+      "city": "Bang Bo",
+      "state": "Samut Prakan",
+      "lat": 13.57428,
+      "lon": 100.83533,
+      "aqius": 70,
+      "mainus": "p2",
+      "ts": "2026-12-25T00:00:00.000Z",
+      "pm25_est": 19.3,
+      "km": 3.4
+    },
+    {
+      "name": "พระประแดง",
+      "short": "พระประแดง",
+      "city": "Phra Pradaeng",
+      "state": "Samut Prakan",
+      "lat": 13.652156925663,
+      "lon": 100.53183964688,
+      "aqius": 111,
+      "mainus": "p2",
+      "ts": "2026-12-25T01:00:00.000Z",
+      "pm25_est": 39.6,
+      "km": 0.7
+    },
+    {
+      "name": "พระสมุทรเจดีย์",
+      "short": "พระสมุทรเจดีย์",
+      "city": "Thai Ban",
+      "state": "Samut Prakan",
+      "lat": 13.55779,
+      "lon": 100.59712,
+      "aqius": 80,
+      "mainus": "p2",
+      "ts": "2026-12-25T00:00:00.000Z",
+      "pm25_est": 24.7,
+      "km": 4.0
+    },
+    {
+      "name": "บางเสาธง",
+      "short": "บางเสาธง",
+      "city": "Bang Sao Thong",
+      "state": "Samut Prakan",
+      "lat": 13.595,
+      "lon": 100.83042,
+      "aqius": 145,
+      "mainus": "p2",
+      "ts": "2026-12-25T01:00:00.000Z",
+      "pm25_est": 53.4,
+      "km": 0.1
+    }
+  ],
+  "errors": [],
+  "usage": {
+    "day": "2026-12-25",
+    "day_calls": 6,
+    "month": "2026-12",
+    "month_calls": 6
+  },
+  "ok": true
 }
