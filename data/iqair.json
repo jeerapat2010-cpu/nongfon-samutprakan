@@ -1,18 +1,18 @@
 {
   "version": "1.1",
   "configured": true,
-  "generated_at": "2026-12-25T13:41:33.020470+07:00",
+  "generated_at": "2026-12-25T14:11:34.022591+07:00",
   "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
   "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
   "city": {
-    "city": "Phra Samut Chedi",
+    "city": "Phra Pradaeng",
     "state": "Samut Prakan",
-    "lat": 13.596314064923,
-    "lon": 100.60046446423,
-    "aqius": 74,
+    "lat": 13.652156925663,
+    "lon": 100.53183964688,
+    "aqius": 84,
     "mainus": "p2",
     "ts": "2026-12-25T06:00:00.000Z",
-    "pm25_est": 21.4
+    "pm25_est": 26.8
   },
   "districts": [
     {
@@ -61,10 +61,10 @@
       "state": "Samut Prakan",
       "lat": 13.652156925663,
       "lon": 100.53183964688,
-      "aqius": 69,
+      "aqius": 84,
       "mainus": "p2",
       "ts": "2026-12-25T06:00:00.000Z",
-      "pm25_est": 18.8,
+      "pm25_est": 26.8,
       "km": 0.7
     },
     {
@@ -87,10 +87,10 @@
       "state": "Samut Prakan",
       "lat": 13.595,
       "lon": 100.83042,
-      "aqius": 66,
+      "aqius": 67,
       "mainus": "p2",
       "ts": "2026-12-25T06:00:00.000Z",
-      "pm25_est": 17.2,
+      "pm25_est": 17.7,
       "km": 0.1
     }
   ],
@@ -113,9 +113,9 @@
   "errors": [],
   "usage": {
     "day": "2026-12-25",
-    "day_calls": 108,
+    "day_calls": 115,
     "month": "2026-12",
-    "month_calls": 108
+    "month_calls": 115
   },
   "ok": true
 }
