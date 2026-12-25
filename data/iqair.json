@@ -1,9 +1,9 @@
 {
   "version": "1.1",
   "configured": true,
-  "generated_at": "2026-12-25T09:56:32.569600+07:00",
+  "generated_at": "2026-12-25T10:11:32.673758+07:00",
   "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
-  "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. ทุก 15 นาที",
+  "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
   "city": {
     "city": "Bang Sao Thong",
     "state": "Samut Prakan",
@@ -94,12 +94,28 @@
       "km": 0.1
     }
   ],
+  "watch": [
+    {
+      "id": "tni",
+      "name": "สถาบันเทคโนโลยีไทย-ญี่ปุ่น",
+      "short": "TNI",
+      "city": "Suan Luang",
+      "state": "Bangkok",
+      "lat": 13.73383539,
+      "lon": 100.62867165,
+      "aqius": 85,
+      "mainus": "p2",
+      "ts": "2026-12-25T00:00:00.000Z",
+      "pm25_est": 27.3,
+      "km": 0.5
+    }
+  ],
   "errors": [],
   "usage": {
     "day": "2026-12-25",
-    "day_calls": 24,
+    "day_calls": 31,
     "month": "2026-12",
-    "month_calls": 24
+    "month_calls": 31
   },
   "ok": true
 }
