@@ -1,18 +1,18 @@
 {
   "version": "1.1",
   "configured": true,
-  "generated_at": "2026-12-25T10:11:32.673758+07:00",
+  "generated_at": "2026-12-25T10:26:33.145919+07:00",
   "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
   "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
   "city": {
-    "city": "Bang Sao Thong",
+    "city": "Bang Phli Yai",
     "state": "Samut Prakan",
-    "lat": 13.595,
-    "lon": 100.83042,
-    "aqius": 143,
+    "lat": 13.61564,
+    "lon": 100.69844,
+    "aqius": 127,
     "mainus": "p2",
     "ts": "2026-12-25T02:00:00.000Z",
-    "pm25_est": 52.6
+    "pm25_est": 46.1
   },
   "districts": [
     {
@@ -61,10 +61,10 @@
       "state": "Samut Prakan",
       "lat": 13.652156925663,
       "lon": 100.53183964688,
-      "aqius": 121,
+      "aqius": 99,
       "mainus": "p2",
-      "ts": "2026-12-25T02:00:00.000Z",
-      "pm25_est": 43.6,
+      "ts": "2026-12-25T03:00:00.000Z",
+      "pm25_est": 34.9,
       "km": 0.7
     },
     {
@@ -87,10 +87,10 @@
       "state": "Samut Prakan",
       "lat": 13.595,
       "lon": 100.83042,
-      "aqius": 143,
+      "aqius": 102,
       "mainus": "p2",
-      "ts": "2026-12-25T02:00:00.000Z",
-      "pm25_est": 52.6,
+      "ts": "2026-12-25T03:00:00.000Z",
+      "pm25_est": 35.9,
       "km": 0.1
     }
   ],
@@ -113,9 +113,9 @@
   "errors": [],
   "usage": {
     "day": "2026-12-25",
-    "day_calls": 31,
+    "day_calls": 38,
     "month": "2026-12",
-    "month_calls": 31
+    "month_calls": 38
   },
   "ok": true
 }
