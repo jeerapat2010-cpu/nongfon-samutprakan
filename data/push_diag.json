@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-25T07:55:04.929867+07:00",
+  "ok": true,
+  "notifications": [
+    {
+      "time": "2026-08-25T14:51:23+07:00",
+      "title": "☔ ทดสอบเฝ้าน้องฝน",
+      "successful": 1,
+      "failed": 0,
+      "errored": 0,
+      "clicked": 0,
+      "remaining": 0
+    }
+  ],
+  "total_count": 1
+}
