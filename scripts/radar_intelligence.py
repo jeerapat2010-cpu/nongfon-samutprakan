@@ -725,7 +725,8 @@ def maybe_write_status(status):
         return {"version":x.get("version"),"province":x.get("province"),"push_engine":x.get("push_engine"),"system_health":x.get("system_health"),
                 "verification":x.get("verification"),"station_radar":x.get("station_radar"),
                 "satellite":{k:x.get("satellite",{}).get(k) for k in ("status","age_min","time","top_score","trend")},
-                "districts":[{k:d.get(k) for k in ("name","risk","p15","p30","p60","data_quality","model_confidence","alert_candidate","eta_min","severity") } for d in x.get("districts",[])]}
+                "districts":[{k:d.get(k) for k in ("name","risk","p15","p30","p60","data_quality","model_confidence","alert_candidate","eta_min","severity") } for d in x.get("districts",[])],
+                "watch":[{k:d.get(k) for k in ("name","p15","p30","p60","alert_candidate","eta_min","severity")} for d in x.get("watch",[])]}
     changed=sig(status)!=sig(old)
     try:heartbeat=(datetime.now(timezone.utc)-datetime.fromisoformat(old.get("generated_at",""))).total_seconds()>=600
     except Exception:heartbeat=True
