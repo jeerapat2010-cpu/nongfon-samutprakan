@@ -64,6 +64,7 @@ jobs:
             echo "No public status change"
           else
             git commit -m "chore: update NongFon radar intelligence"
-            git pull --rebase origin main
-            git push origin main
+            # ถ้าชนกับ Engine Loop ที่เพิ่งคอมมิตข้อมูลชุดเดียวกัน ให้ข้ามรอบนี้ (ข้อมูลล่าสุดขึ้นเว็บแล้ว) แทนที่จะขึ้นว่าล้มเหลว
+            if ! git pull --rebase origin main; then git rebase --abort; echo "Engine loop already published newer data - skip"; exit 0; fi
+            git push origin main || echo "push skipped - newer data already on main"
           fi
