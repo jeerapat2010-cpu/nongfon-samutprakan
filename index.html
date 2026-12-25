@@ -2460,6 +2460,8 @@ window.hazOpen=function(){
  hzRender();
  if(stale)runKeys(['wx','marine','quake','fire','air','tox']);
 };
+/* v12.6 เปิดจากลิงก์ตรง #hazard (เช่นการ์ดพอร์ทัล) ให้แสดงทันที */
+try{const pg=$('pageHazard');if(pg&&!pg.hidden)setTimeout(()=>window.hazOpen(),0)}catch(e){}
 if($('hzAll'))$('hzAll').onclick=async()=>{const b=$('hzAll');b.disabled=true;b.textContent='⏳ กำลังอัปเดต…';ga('hazard_refresh_all',{});await runKeys(['wx','marine','quake','fire','air','tox']);b.disabled=false;b.textContent='⟳ อัปเดตทั้งหมด'};
 setInterval(()=>{const pg=$('pageHazard');if(pg&&!pg.hidden&&!document.hidden)runKeys(['wx','marine','quake','fire','air','tox'])},15*60*1000);
 document.addEventListener('userloc',()=>{const pg=$('pageHazard');if(pg&&!pg.hidden){runKeys(['wx','marine','quake','fire','air','tox'])}else{T.wx=null}});
