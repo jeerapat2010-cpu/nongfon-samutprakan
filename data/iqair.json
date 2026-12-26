@@ -1,7 +1,7 @@
 {
   "version": "1.1",
   "configured": true,
-  "generated_at": "2026-12-26T08:29:40.806313+07:00",
+  "generated_at": "2026-12-26T08:44:40.585940+07:00",
   "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
   "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
   "city": {
@@ -113,9 +113,9 @@
   "errors": [],
   "usage": {
     "day": "2026-12-26",
-    "day_calls": 77,
+    "day_calls": 84,
     "month": "2026-12",
-    "month_calls": 269
+    "month_calls": 276
   },
   "ok": true
 }
