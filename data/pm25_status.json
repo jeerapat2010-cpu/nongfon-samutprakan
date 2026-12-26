@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-26T22:46:13.915234+07:00",
+  "generated_at": "2026-12-26T23:01:13.936817+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 28.0,
       "avg3": 28.2,
-      "avg24": 13.6,
-      "max6": 17.4,
-      "model_now": 17.2,
+      "avg24": 13.2,
+      "max6": 17.6,
+      "model_now": 17.0,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -53,8 +53,8 @@
       "now": 19.4,
       "avg3": 20.2,
       "avg24": 9.0,
-      "max6": 14.5,
-      "model_now": 12.9,
+      "max6": 14.6,
+      "model_now": 13.3,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -71,8 +71,8 @@
       "now": 19.4,
       "avg3": 20.2,
       "avg24": 9.0,
-      "max6": 14.5,
-      "model_now": 12.9,
+      "max6": 14.6,
+      "model_now": 13.3,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 24.7,
       "avg3": 24.9,
-      "avg24": 13.6,
-      "max6": 17.4,
-      "model_now": 17.2,
+      "avg24": 13.2,
+      "max6": 17.6,
+      "model_now": 17.0,
       "source": "measured",
       "station": {
         "id": "08t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 28.0,
       "avg3": 28.2,
-      "avg24": 13.6,
-      "max6": 17.4,
-      "model_now": 17.2,
+      "avg24": 13.2,
+      "max6": 17.6,
+      "model_now": 17.0,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -125,8 +125,8 @@
       "now": 19.4,
       "avg3": 20.2,
       "avg24": 9.0,
-      "max6": 14.5,
-      "model_now": 12.9,
+      "max6": 14.6,
+      "model_now": 13.3,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -179,7 +179,7 @@
   "alert_level": 2,
   "push": {
     "last_decision": {
-      "time": "2026-12-26T22:46:13.915234+07:00",
+      "time": "2026-12-26T23:01:13.936817+07:00",
       "action": "none",
       "reason": "ฝุ่นต่ำกว่าเกณฑ์แจ้งเตือน",
       "level": 2,
