@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-27T04:46:58.490733+07:00",
+  "generated_at": "2026-12-27T05:01:58.161364+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 27.8,
       "avg3": 27.9,
-      "avg24": 13.9,
-      "max6": 23.0,
-      "model_now": 17.4,
+      "avg24": 11.2,
+      "max6": 20.3,
+      "model_now": 11.9,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -52,9 +52,9 @@
       "short": "บางพลี",
       "now": 27.8,
       "avg3": 27.9,
-      "avg24": 10.4,
-      "max6": 20.4,
-      "model_now": 14.5,
+      "avg24": 7.8,
+      "max6": 14.9,
+      "model_now": 11.6,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -68,22 +68,22 @@
     {
       "name": "บางบ่อ",
       "short": "บางบ่อ",
-      "now": 14.5,
-      "avg3": 14.4,
-      "avg24": 10.4,
-      "max6": 20.4,
+      "now": 11.6,
+      "avg3": 10.2,
+      "avg24": 7.8,
+      "max6": 14.9,
       "source": "model",
-      "level": 1,
-      "label": "ดี"
+      "level": 0,
+      "label": "ดีมาก"
     },
     {
       "name": "พระประแดง",
       "short": "พระประแดง",
       "now": 21.6,
       "avg3": 21.9,
-      "avg24": 13.9,
-      "max6": 23.0,
-      "model_now": 17.4,
+      "avg24": 11.2,
+      "max6": 20.3,
+      "model_now": 11.9,
       "source": "measured",
       "station": {
         "id": "08t",
@@ -99,9 +99,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 27.8,
       "avg3": 27.9,
-      "avg24": 13.9,
-      "max6": 23.0,
-      "model_now": 17.4,
+      "avg24": 11.2,
+      "max6": 20.3,
+      "model_now": 11.9,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -115,13 +115,13 @@
     {
       "name": "บางเสาธง",
       "short": "บางเสาธง",
-      "now": 14.5,
-      "avg3": 14.4,
-      "avg24": 10.4,
-      "max6": 20.4,
+      "now": 11.6,
+      "avg3": 10.2,
+      "avg24": 7.8,
+      "max6": 14.9,
       "source": "model",
-      "level": 1,
-      "label": "ดี"
+      "level": 0,
+      "label": "ดีมาก"
     }
   ],
   "watch": [
@@ -165,7 +165,7 @@
   "alert_level": 2,
   "push": {
     "last_decision": {
-      "time": "2026-12-27T04:46:58.490733+07:00",
+      "time": "2026-12-27T05:01:58.161364+07:00",
       "action": "none",
       "reason": "ฝุ่นต่ำกว่าเกณฑ์แจ้งเตือน",
       "level": 2,
@@ -322,6 +322,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2026-12-26T18:00:39.076911+07:00"
+    "generated_at": "2026-12-27T05:01:58.161364+07:00"
   }
 }
