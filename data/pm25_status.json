@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-28T08:50:53.629154+07:00",
+  "generated_at": "2026-12-28T09:05:53.388666+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -35,8 +35,8 @@
       "now": 44.6,
       "avg3": 44.0,
       "avg24": 14.5,
-      "max6": 27.0,
-      "model_now": 14.8,
+      "max6": 28.2,
+      "model_now": 16.5,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -53,8 +53,8 @@
       "now": 26.9,
       "avg3": 26.3,
       "avg24": 9.3,
-      "max6": 15.3,
-      "model_now": 10.7,
+      "max6": 15.5,
+      "model_now": 11.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -71,8 +71,8 @@
       "now": 26.9,
       "avg3": 26.3,
       "avg24": 9.3,
-      "max6": 15.3,
-      "model_now": 10.7,
+      "max6": 15.5,
+      "model_now": 11.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -89,8 +89,8 @@
       "now": 30.9,
       "avg3": 30.4,
       "avg24": 14.5,
-      "max6": 27.0,
-      "model_now": 14.8,
+      "max6": 28.2,
+      "model_now": 16.5,
       "source": "measured",
       "station": {
         "id": "08t",
@@ -107,8 +107,8 @@
       "now": 44.6,
       "avg3": 44.0,
       "avg24": 14.5,
-      "max6": 27.0,
-      "model_now": 14.8,
+      "max6": 28.2,
+      "model_now": 16.5,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -125,8 +125,8 @@
       "now": 26.9,
       "avg3": 26.3,
       "avg24": 9.3,
-      "max6": 15.3,
-      "model_now": 10.7,
+      "max6": 15.5,
+      "model_now": 11.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -145,8 +145,8 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 22.0,
-      "avg3": 21.4,
+      "now": 22.4,
+      "avg3": 22.0,
       "level": 1,
       "label": "ดี",
       "source": "measured",
@@ -154,7 +154,7 @@
         "id": "bkp71t",
         "name": "สำนักงานเขตสวนหลวง",
         "km": 2.6,
-        "time": "2026-12-28T08:00:00+07:00"
+        "time": "2026-12-28T09:00:00+07:00"
       }
     },
     {
@@ -179,7 +179,7 @@
   "alert_level": 3,
   "push": {
     "last_decision": {
-      "time": "2026-12-28T08:50:53.629154+07:00",
+      "time": "2026-12-28T09:05:53.388666+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 3,
@@ -345,6 +345,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2026-12-28T08:35:34.159649+07:00"
+    "generated_at": "2026-12-28T09:05:53.388666+07:00"
   }
 }
