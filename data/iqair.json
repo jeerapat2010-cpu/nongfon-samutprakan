@@ -1,7 +1,7 @@
 {
   "version": "1.1",
   "configured": true,
-  "generated_at": "2026-12-29T08:23:49.046245+07:00",
+  "generated_at": "2026-12-29T08:38:53.569886+07:00",
   "source": "IQAir (AirVisual) Community API - ค่า AQI แบบสหรัฐฯ (US AQI) ของเมือง/สถานีที่ใกล้แต่ละอำเภอ",
   "note": "pm25_est = แปลง US AQI กลับเป็น µg/m³ โดยประมาณ (ตาราง US EPA 2024) • ดึงเฉพาะ 05:00-18:00 น. 3 รอบ/ชม. (6 อำเภอ + จุดเฝ้า TNI)",
   "city": {
@@ -35,10 +35,10 @@
       "state": "Samut Prakan",
       "lat": 13.61564,
       "lon": 100.69844,
-      "aqius": 122,
+      "aqius": 137,
       "mainus": "p2",
-      "ts": "2026-12-28T22:00:00.000Z",
-      "pm25_est": 44.0,
+      "ts": "2026-12-29T01:00:00.000Z",
+      "pm25_est": 50.1,
       "km": 1.4
     },
     {
@@ -113,9 +113,9 @@
   "errors": [],
   "usage": {
     "day": "2026-12-29",
-    "day_calls": 77,
+    "day_calls": 84,
     "month": "2026-12",
-    "month_calls": 1102
+    "month_calls": 1109
   },
   "ok": true
 }
