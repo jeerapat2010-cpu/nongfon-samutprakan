@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-30T06:12:18.188258+07:00",
+  "generated_at": "2026-12-30T06:27:18.951102+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -179,12 +179,11 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2026-12-30T06:12:18.188258+07:00",
-      "action": "no_recipients",
-      "reason": "OneSignal ไม่พบเครื่องที่ลงทะเบียนรับ Push",
+      "time": "2026-12-30T06:27:18.951102+07:00",
+      "action": "skipped",
+      "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
-      "kind": "escalation",
-      "auth_method": "app-key"
+      "kind": null
     },
     "last_sent_at": "2026-12-30T06:12:18.188258+07:00",
     "history": [
@@ -358,6 +357,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2026-12-30T06:12:18.188258+07:00"
+    "generated_at": "2026-12-30T06:27:18.951102+07:00"
   }
 }
