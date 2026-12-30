@@ -1,9 +1,9 @@
 {
   "version": "10.0 FinalAccuracy",
-  "generated_at": "2026-12-30T13:24:10.703867+00:00",
-  "run_started_at": "2026-12-30T13:24:10.624195+00:00",
+  "generated_at": "2026-12-30T13:29:11.373046+00:00",
+  "run_started_at": "2026-12-30T13:29:10.850235+00:00",
   "radar_time": "2026-11-25T03:15:00+00:00",
-  "radar_age_min": 51009.2,
+  "radar_age_min": 51014.2,
   "event_key": "4f76c42acb9988",
   "province": {
     "risk": 25,
@@ -19,7 +19,7 @@
   "system_health": {
     "state": "stale",
     "radar_fresh": false,
-    "radar_age_min": 51009.2,
+    "radar_age_min": 51014.2,
     "satellite_state": "online",
     "satellite_age_min": 5.8,
     "workflow_expected_minutes": 5,
