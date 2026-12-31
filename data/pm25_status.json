@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T17:47:11.428826+07:00",
+  "generated_at": "2026-12-31T18:02:12.520687+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 95.6,
       "avg3": 80.3,
-      "avg24": 58.4,
+      "avg24": 59.2,
       "max6": 83.4,
-      "model_now": 60.1,
+      "model_now": 69.2,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -52,9 +52,9 @@
       "short": "บางพลี",
       "now": 63.5,
       "avg3": 62.8,
-      "avg24": 55.3,
+      "avg24": 56.1,
       "max6": 65.0,
-      "model_now": 42.5,
+      "model_now": 52.6,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -70,9 +70,9 @@
       "short": "บางบ่อ",
       "now": 63.5,
       "avg3": 62.8,
-      "avg24": 55.3,
+      "avg24": 56.1,
       "max6": 65.0,
-      "model_now": 42.5,
+      "model_now": 52.6,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 50.8,
       "avg3": 51.3,
-      "avg24": 58.4,
+      "avg24": 59.2,
       "max6": 83.4,
-      "model_now": 60.1,
+      "model_now": 69.2,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 95.6,
       "avg3": 80.3,
-      "avg24": 58.4,
+      "avg24": 59.2,
       "max6": 83.4,
-      "model_now": 60.1,
+      "model_now": 69.2,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -124,9 +124,9 @@
       "short": "บางเสาธง",
       "now": 63.5,
       "avg3": 62.8,
-      "avg24": 55.3,
+      "avg24": 56.1,
       "max6": 65.0,
-      "model_now": 42.5,
+      "model_now": 52.6,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -179,7 +179,7 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2026-12-31T17:47:11.428826+07:00",
+      "time": "2026-12-31T18:02:12.520687+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
@@ -359,6 +359,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2026-12-31T17:32:11.895064+07:00"
+    "generated_at": "2026-12-31T18:02:12.520687+07:00"
   }
 }
