@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T16:47:11.974880+07:00",
+  "generated_at": "2026-12-31T17:02:11.676786+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 95.1,
       "avg3": 80.3,
-      "avg24": 65.6,
-      "max6": 104.8,
-      "model_now": 77.1,
+      "avg24": 58.4,
+      "max6": 83.4,
+      "model_now": 60.1,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -52,9 +52,9 @@
       "short": "บางพลี",
       "now": 62.5,
       "avg3": 62.4,
-      "avg24": 58.7,
-      "max6": 78.5,
-      "model_now": 49.7,
+      "avg24": 55.3,
+      "max6": 65.0,
+      "model_now": 42.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -70,9 +70,9 @@
       "short": "บางบ่อ",
       "now": 62.5,
       "avg3": 62.4,
-      "avg24": 58.7,
-      "max6": 78.5,
-      "model_now": 49.7,
+      "avg24": 55.3,
+      "max6": 65.0,
+      "model_now": 42.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 51.3,
       "avg3": 51.9,
-      "avg24": 65.6,
-      "max6": 104.8,
-      "model_now": 77.1,
+      "avg24": 58.4,
+      "max6": 83.4,
+      "model_now": 60.1,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 95.1,
       "avg3": 80.3,
-      "avg24": 65.6,
-      "max6": 104.8,
-      "model_now": 77.1,
+      "avg24": 58.4,
+      "max6": 83.4,
+      "model_now": 60.1,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -124,9 +124,9 @@
       "short": "บางเสาธง",
       "now": 62.5,
       "avg3": 62.4,
-      "avg24": 58.7,
-      "max6": 78.5,
-      "model_now": 49.7,
+      "avg24": 55.3,
+      "max6": 65.0,
+      "model_now": 42.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -145,7 +145,7 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 51.2,
+      "now": 51.7,
       "avg3": 51.5,
       "level": 3,
       "label": "เริ่มมีผลกระทบต่อสุขภาพ",
@@ -179,7 +179,7 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2026-12-31T16:47:11.974880+07:00",
+      "time": "2026-12-31T17:02:11.676786+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
@@ -359,6 +359,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2026-12-31T16:32:11.990210+07:00"
+    "generated_at": "2026-12-31T17:02:11.676786+07:00"
   }
 }
