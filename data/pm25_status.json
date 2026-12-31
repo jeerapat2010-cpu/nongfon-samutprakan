@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T14:47:12.972193+07:00",
+  "generated_at": "2026-12-31T15:02:11.866605+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 95.5,
       "avg3": 96.2,
-      "avg24": 63.6,
+      "avg24": 64.5,
       "max6": 104.8,
-      "model_now": 66.6,
+      "model_now": 70.8,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -52,9 +52,9 @@
       "short": "บางพลี",
       "now": 62.2,
       "avg3": 61.8,
-      "avg24": 57.3,
+      "avg24": 57.9,
       "max6": 77.8,
-      "model_now": 41.7,
+      "model_now": 45.1,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -70,9 +70,9 @@
       "short": "บางบ่อ",
       "now": 62.2,
       "avg3": 61.8,
-      "avg24": 57.3,
+      "avg24": 57.9,
       "max6": 77.8,
-      "model_now": 41.7,
+      "model_now": 45.1,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 52.4,
       "avg3": 52.7,
-      "avg24": 63.6,
+      "avg24": 64.5,
       "max6": 104.8,
-      "model_now": 66.6,
+      "model_now": 70.8,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 95.5,
       "avg3": 96.2,
-      "avg24": 63.6,
+      "avg24": 64.5,
       "max6": 104.8,
-      "model_now": 66.6,
+      "model_now": 70.8,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -124,9 +124,9 @@
       "short": "บางเสาธง",
       "now": 62.2,
       "avg3": 61.8,
-      "avg24": 57.3,
+      "avg24": 57.9,
       "max6": 77.8,
-      "model_now": 41.7,
+      "model_now": 45.1,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -145,8 +145,8 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 51.4,
-      "avg3": 51.6,
+      "now": 52.0,
+      "avg3": 51.7,
       "level": 3,
       "label": "เริ่มมีผลกระทบต่อสุขภาพ",
       "source": "measured",
@@ -154,7 +154,7 @@
         "id": "bkp71t",
         "name": "สำนักงานเขตสวนหลวง",
         "km": 2.6,
-        "time": "2026-12-31T14:00:00+07:00"
+        "time": "2026-12-31T15:00:00+07:00"
       }
     },
     {
@@ -179,7 +179,7 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2026-12-31T14:47:12.972193+07:00",
+      "time": "2026-12-31T15:02:11.866605+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
@@ -359,6 +359,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2026-12-31T14:32:11.056076+07:00"
+    "generated_at": "2026-12-31T15:02:11.866605+07:00"
   }
 }
