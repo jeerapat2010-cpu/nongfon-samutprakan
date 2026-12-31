@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-01T01:48:30.976775+07:00",
+  "generated_at": "2027-01-01T02:03:30.641986+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 97.4,
       "avg3": 97.4,
-      "avg24": 62.8,
-      "max6": 67.8,
-      "model_now": 68.2,
+      "avg24": 62.7,
+      "max6": 65.4,
+      "model_now": 67.8,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -52,8 +52,8 @@
       "short": "บางพลี",
       "now": 75.7,
       "avg3": 74.3,
-      "avg24": 54.7,
-      "max6": 61.7,
+      "avg24": 53.7,
+      "max6": 59.5,
       "model_now": 61.7,
       "source": "measured",
       "station": {
@@ -70,8 +70,8 @@
       "short": "บางบ่อ",
       "now": 75.7,
       "avg3": 74.3,
-      "avg24": 54.7,
-      "max6": 61.7,
+      "avg24": 53.7,
+      "max6": 59.5,
       "model_now": 61.7,
       "source": "measured",
       "station": {
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 51.4,
       "avg3": 50.8,
-      "avg24": 62.8,
-      "max6": 67.8,
-      "model_now": 68.2,
+      "avg24": 62.7,
+      "max6": 65.4,
+      "model_now": 67.8,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 97.4,
       "avg3": 97.4,
-      "avg24": 62.8,
-      "max6": 67.8,
-      "model_now": 68.2,
+      "avg24": 62.7,
+      "max6": 65.4,
+      "model_now": 67.8,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -124,8 +124,8 @@
       "short": "บางเสาธง",
       "now": 75.7,
       "avg3": 74.3,
-      "avg24": 54.7,
-      "max6": 61.7,
+      "avg24": 53.7,
+      "max6": 59.5,
       "model_now": 61.7,
       "source": "measured",
       "station": {
@@ -145,8 +145,8 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 54.2,
-      "avg3": 53.6,
+      "now": 53.9,
+      "avg3": 53.7,
       "level": 3,
       "label": "เริ่มมีผลกระทบต่อสุขภาพ",
       "source": "measured",
@@ -154,7 +154,7 @@
         "id": "bkp71t",
         "name": "สำนักงานเขตสวนหลวง",
         "km": 2.6,
-        "time": "2027-01-01T01:00:00+07:00"
+        "time": "2027-01-01T02:00:00+07:00"
       }
     },
     {
@@ -179,7 +179,7 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2027-01-01T01:48:30.976775+07:00",
+      "time": "2027-01-01T02:03:30.641986+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
