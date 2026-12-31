@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T19:47:58.560023+07:00",
+  "generated_at": "2026-12-31T20:02:57.229942+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 97.5,
       "avg3": 96.5,
-      "avg24": 60.5,
+      "avg24": 61.6,
       "max6": 82.7,
-      "model_now": 83.4,
+      "model_now": 82.4,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -52,9 +52,9 @@
       "short": "บางพลี",
       "now": 65.7,
       "avg3": 64.5,
-      "avg24": 56.7,
+      "avg24": 57.1,
       "max6": 65.0,
-      "model_now": 63.1,
+      "model_now": 64.3,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -70,9 +70,9 @@
       "short": "บางบ่อ",
       "now": 65.7,
       "avg3": 64.5,
-      "avg24": 56.7,
+      "avg24": 57.1,
       "max6": 65.0,
-      "model_now": 63.1,
+      "model_now": 64.3,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 50.1,
       "avg3": 50.4,
-      "avg24": 60.5,
+      "avg24": 61.6,
       "max6": 82.7,
-      "model_now": 83.4,
+      "model_now": 82.4,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 97.5,
       "avg3": 96.5,
-      "avg24": 60.5,
+      "avg24": 61.6,
       "max6": 82.7,
-      "model_now": 83.4,
+      "model_now": 82.4,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -124,9 +124,9 @@
       "short": "บางเสาธง",
       "now": 65.7,
       "avg3": 64.5,
-      "avg24": 56.7,
+      "avg24": 57.1,
       "max6": 65.0,
-      "model_now": 63.1,
+      "model_now": 64.3,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -179,7 +179,7 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2026-12-31T19:47:58.560023+07:00",
+      "time": "2026-12-31T20:02:57.229942+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
