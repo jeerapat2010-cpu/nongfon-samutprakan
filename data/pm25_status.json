@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-02T05:52:23.329726+07:00",
+  "generated_at": "2027-01-02T06:07:24.734216+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -16,17 +16,17 @@
     "ok": true,
     "count": 46
   },
-  "measured_count": 6,
+  "measured_count": 3,
   "air4thai": {
     "ok": true,
     "stations_total": 182,
     "insecure_tls": true
   },
   "province": {
-    "level": 4,
-    "label": "มีผลกระทบต่อสุขภาพ",
-    "max_district": "บางพลี",
-    "max_value": 81.7
+    "level": 3,
+    "label": "เริ่มมีผลกระทบต่อสุขภาพ",
+    "max_district": "พระประแดง",
+    "max_value": 69.1
   },
   "districts": [
     {
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 58.8,
       "avg3": 61.9,
-      "avg24": 55.1,
-      "max6": 18.9,
-      "model_now": 17.9,
+      "avg24": 54.0,
+      "max6": 19.8,
+      "model_now": 16.8,
       "source": "measured",
       "station": {
         "id": "16t",
@@ -50,47 +50,33 @@
     {
       "name": "บางพลี",
       "short": "บางพลี",
-      "now": 78.2,
-      "avg3": 81.7,
-      "avg24": 32.6,
-      "max6": 12.7,
-      "model_now": 9.8,
-      "source": "measured",
-      "station": {
-        "id": "19t",
-        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
-        "km": 9.4,
-        "time": "2027-01-02T03:00:00+07:00"
-      },
-      "level": 4,
-      "label": "มีผลกระทบต่อสุขภาพ"
+      "now": 9.5,
+      "avg3": 9.8,
+      "avg24": 30.7,
+      "max6": 13.0,
+      "source": "model",
+      "level": 0,
+      "label": "ดีมาก"
     },
     {
       "name": "บางบ่อ",
       "short": "บางบ่อ",
-      "now": 78.2,
-      "avg3": 81.7,
-      "avg24": 32.6,
-      "max6": 12.7,
-      "model_now": 9.8,
-      "source": "measured",
-      "station": {
-        "id": "19t",
-        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
-        "km": 8.6,
-        "time": "2027-01-02T03:00:00+07:00"
-      },
-      "level": 4,
-      "label": "มีผลกระทบต่อสุขภาพ"
+      "now": 9.5,
+      "avg3": 9.8,
+      "avg24": 30.7,
+      "max6": 13.0,
+      "source": "model",
+      "level": 0,
+      "label": "ดีมาก"
     },
     {
       "name": "พระประแดง",
       "short": "พระประแดง",
       "now": 68.2,
       "avg3": 69.1,
-      "avg24": 55.1,
-      "max6": 18.9,
-      "model_now": 17.9,
+      "avg24": 54.0,
+      "max6": 19.8,
+      "model_now": 16.8,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +92,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 58.8,
       "avg3": 61.9,
-      "avg24": 55.1,
-      "max6": 18.9,
-      "model_now": 17.9,
+      "avg24": 54.0,
+      "max6": 19.8,
+      "model_now": 16.8,
       "source": "measured",
       "station": {
         "id": "16t",
@@ -122,20 +108,13 @@
     {
       "name": "บางเสาธง",
       "short": "บางเสาธง",
-      "now": 78.2,
-      "avg3": 81.7,
-      "avg24": 32.6,
-      "max6": 12.7,
-      "model_now": 9.8,
-      "source": "measured",
-      "station": {
-        "id": "19t",
-        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
-        "km": 5.4,
-        "time": "2027-01-02T03:00:00+07:00"
-      },
-      "level": 4,
-      "label": "มีผลกระทบต่อสุขภาพ"
+      "now": 9.5,
+      "avg3": 9.8,
+      "avg24": 30.7,
+      "max6": 13.0,
+      "source": "model",
+      "level": 0,
+      "label": "ดีมาก"
     }
   ],
   "watch": [
@@ -145,8 +124,8 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 56.5,
-      "avg3": 60.2,
+      "now": 54.1,
+      "avg3": 57.0,
       "level": 3,
       "label": "เริ่มมีผลกระทบต่อสุขภาพ",
       "source": "measured",
@@ -154,7 +133,7 @@
         "id": "bkp71t",
         "name": "สำนักงานเขตสวนหลวง",
         "km": 2.6,
-        "time": "2027-01-02T05:00:00+07:00"
+        "time": "2027-01-02T06:00:00+07:00"
       }
     },
     {
@@ -176,13 +155,13 @@
       }
     }
   ],
-  "alert_level": 4,
+  "alert_level": 3,
   "push": {
     "last_decision": {
-      "time": "2027-01-02T05:52:23.329726+07:00",
+      "time": "2027-01-02T06:07:24.734216+07:00",
       "action": "skipped",
-      "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
-      "level": 4,
+      "reason": "ระดับลดลงจากที่เคยแจ้ง ปรับสถานะเงียบ ๆ",
+      "level": 3,
       "kind": null
     },
     "last_sent_at": "2027-01-01T18:21:51.935085+07:00",
@@ -362,6 +341,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2027-01-02T05:37:24.783986+07:00"
+    "generated_at": "2027-01-02T06:07:24.734216+07:00"
   }
 }
