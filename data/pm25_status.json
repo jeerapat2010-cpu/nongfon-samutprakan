@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-03T00:39:02.284522+07:00",
+  "generated_at": "2027-01-03T00:54:00.742387+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -14,7 +14,7 @@
   },
   "airgradient": {
     "ok": true,
-    "count": 46
+    "count": 45
   },
   "measured_count": 6,
   "air4thai": {
@@ -179,7 +179,7 @@
   "alert_level": 3,
   "push": {
     "last_decision": {
-      "time": "2027-01-03T00:39:02.284522+07:00",
+      "time": "2027-01-03T00:54:00.742387+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 3,
