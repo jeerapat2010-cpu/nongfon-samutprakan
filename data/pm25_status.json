@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-02T06:52:24.686308+07:00",
+  "generated_at": "2027-01-02T07:07:23.745534+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -16,7 +16,7 @@
     "ok": true,
     "count": 46
   },
-  "measured_count": 4,
+  "measured_count": 6,
   "air4thai": {
     "ok": true,
     "stations_total": 182,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 110.0,
       "avg3": 58.9,
-      "avg24": 54.0,
+      "avg24": 51.6,
       "max6": 19.8,
-      "model_now": 16.8,
+      "model_now": 17.3,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -50,16 +50,16 @@
     {
       "name": "บางพลี",
       "short": "บางพลี",
-      "now": 110.0,
+      "now": 70.4,
       "avg3": 110.0,
-      "avg24": 30.7,
+      "avg24": 27.9,
       "max6": 13.0,
-      "model_now": 9.5,
+      "model_now": 10.1,
       "source": "measured",
       "station": {
-        "id": "18t",
-        "name": "ศาลากลางจังหวัดสมุทรปราการ",
-        "km": 12.0,
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 9.4,
         "time": "2027-01-02T06:00:00+07:00"
       },
       "level": 4,
@@ -68,22 +68,29 @@
     {
       "name": "บางบ่อ",
       "short": "บางบ่อ",
-      "now": 9.5,
-      "avg3": 9.8,
-      "avg24": 30.7,
+      "now": 70.4,
+      "avg3": 70.4,
+      "avg24": 27.9,
       "max6": 13.0,
-      "source": "model",
-      "level": 0,
-      "label": "ดีมาก"
+      "model_now": 10.1,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 8.6,
+        "time": "2027-01-02T06:00:00+07:00"
+      },
+      "level": 3,
+      "label": "เริ่มมีผลกระทบต่อสุขภาพ"
     },
     {
       "name": "พระประแดง",
       "short": "พระประแดง",
       "now": 66.7,
       "avg3": 68.0,
-      "avg24": 54.0,
+      "avg24": 51.6,
       "max6": 19.8,
-      "model_now": 16.8,
+      "model_now": 17.3,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -99,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 110.0,
       "avg3": 58.9,
-      "avg24": 54.0,
+      "avg24": 51.6,
       "max6": 19.8,
-      "model_now": 16.8,
+      "model_now": 17.3,
       "source": "measured",
       "station": {
         "id": "18t",
@@ -115,13 +122,20 @@
     {
       "name": "บางเสาธง",
       "short": "บางเสาธง",
-      "now": 9.5,
-      "avg3": 9.8,
-      "avg24": 30.7,
+      "now": 70.4,
+      "avg3": 70.4,
+      "avg24": 27.9,
       "max6": 13.0,
-      "source": "model",
-      "level": 0,
-      "label": "ดีมาก"
+      "model_now": 10.1,
+      "source": "measured",
+      "station": {
+        "id": "19t",
+        "name": "การเคหะชุมชนเมืองใหม่บางพลี",
+        "km": 5.4,
+        "time": "2027-01-02T06:00:00+07:00"
+      },
+      "level": 3,
+      "label": "เริ่มมีผลกระทบต่อสุขภาพ"
     }
   ],
   "watch": [
@@ -131,8 +145,8 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 53.6,
-      "avg3": 57.0,
+      "now": 50.7,
+      "avg3": 53.8,
       "level": 3,
       "label": "เริ่มมีผลกระทบต่อสุขภาพ",
       "source": "measured",
@@ -140,7 +154,7 @@
         "id": "bkp71t",
         "name": "สำนักงานเขตสวนหลวง",
         "km": 2.6,
-        "time": "2027-01-02T06:00:00+07:00"
+        "time": "2027-01-02T07:00:00+07:00"
       }
     },
     {
@@ -165,12 +179,11 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2027-01-02T06:52:24.686308+07:00",
-      "action": "no_recipients",
-      "reason": "OneSignal ไม่พบเครื่องที่ลงทะเบียนรับ Push",
+      "time": "2027-01-02T07:07:23.745534+07:00",
+      "action": "skipped",
+      "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
-      "kind": "escalation",
-      "auth_method": "app-key"
+      "kind": null
     },
     "last_sent_at": "2027-01-02T06:52:24.686308+07:00",
     "history": [
@@ -351,6 +364,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2027-01-02T06:37:24.380893+07:00"
+    "generated_at": "2027-01-02T07:07:23.745534+07:00"
   }
 }
