@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-02T21:07:04.895828+07:00",
+  "generated_at": "2027-01-02T21:07:41.404272+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -32,11 +32,11 @@
     {
       "name": "เมืองสมุทรปราการ",
       "short": "เมืองฯ",
-      "avg24": null,
-      "max6": null,
-      "model_now": null,
       "now": 30.4,
       "avg3": 31.5,
+      "avg24": 28.6,
+      "max6": 31.9,
+      "model_now": 33.4,
       "source": "measured",
       "station": {
         "id": "16t",
@@ -50,11 +50,11 @@
     {
       "name": "บางพลี",
       "short": "บางพลี",
-      "avg24": null,
-      "max6": null,
-      "model_now": null,
       "now": 41.5,
       "avg3": 43.0,
+      "avg24": 16.2,
+      "max6": 20.1,
+      "model_now": 21.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -68,11 +68,11 @@
     {
       "name": "บางบ่อ",
       "short": "บางบ่อ",
-      "avg24": null,
-      "max6": null,
-      "model_now": null,
       "now": 41.5,
       "avg3": 43.0,
+      "avg24": 16.2,
+      "max6": 20.1,
+      "model_now": 21.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -86,11 +86,11 @@
     {
       "name": "พระประแดง",
       "short": "พระประแดง",
-      "avg24": null,
-      "max6": null,
-      "model_now": null,
       "now": 44.3,
       "avg3": 46.2,
+      "avg24": 28.6,
+      "max6": 31.9,
+      "model_now": 33.4,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -104,11 +104,11 @@
     {
       "name": "พระสมุทรเจดีย์",
       "short": "พระสมุทรเจดีย์",
-      "avg24": null,
-      "max6": null,
-      "model_now": null,
       "now": 30.4,
       "avg3": 31.5,
+      "avg24": 28.6,
+      "max6": 31.9,
+      "model_now": 33.4,
       "source": "measured",
       "station": {
         "id": "16t",
@@ -122,11 +122,11 @@
     {
       "name": "บางเสาธง",
       "short": "บางเสาธง",
-      "avg24": null,
-      "max6": null,
-      "model_now": null,
       "now": 41.5,
       "avg3": 43.0,
+      "avg24": 16.2,
+      "max6": 20.1,
+      "model_now": 21.5,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -179,7 +179,7 @@
   "alert_level": 3,
   "push": {
     "last_decision": {
-      "time": "2027-01-02T21:07:04.895828+07:00",
+      "time": "2027-01-02T21:07:41.404272+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 3,
