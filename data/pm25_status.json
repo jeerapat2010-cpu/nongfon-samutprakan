@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-02T22:54:00.698716+07:00",
+  "generated_at": "2027-01-02T23:09:01.305198+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -34,9 +34,9 @@
       "short": "เมืองฯ",
       "now": 29.4,
       "avg3": 30.4,
-      "avg24": 27.7,
-      "max6": 31.1,
-      "model_now": 31.9,
+      "avg24": 27.1,
+      "max6": 29.9,
+      "model_now": 31.1,
       "source": "measured",
       "station": {
         "id": "16t",
@@ -52,9 +52,9 @@
       "short": "บางพลี",
       "now": 39.9,
       "avg3": 41.5,
-      "avg24": 16.4,
-      "max6": 19.6,
-      "model_now": 20.1,
+      "avg24": 16.6,
+      "max6": 18.8,
+      "model_now": 19.6,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -70,9 +70,9 @@
       "short": "บางบ่อ",
       "now": 39.9,
       "avg3": 41.5,
-      "avg24": 16.4,
-      "max6": 19.6,
-      "model_now": 20.1,
+      "avg24": 16.6,
+      "max6": 18.8,
+      "model_now": 19.6,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -88,9 +88,9 @@
       "short": "พระประแดง",
       "now": 42.7,
       "avg3": 44.4,
-      "avg24": 27.7,
-      "max6": 31.1,
-      "model_now": 31.9,
+      "avg24": 27.1,
+      "max6": 29.9,
+      "model_now": 31.1,
       "source": "measured",
       "station": {
         "id": "17t",
@@ -106,9 +106,9 @@
       "short": "พระสมุทรเจดีย์",
       "now": 29.4,
       "avg3": 30.4,
-      "avg24": 27.7,
-      "max6": 31.1,
-      "model_now": 31.9,
+      "avg24": 27.1,
+      "max6": 29.9,
+      "model_now": 31.1,
       "source": "measured",
       "station": {
         "id": "16t",
@@ -124,9 +124,9 @@
       "short": "บางเสาธง",
       "now": 39.9,
       "avg3": 41.5,
-      "avg24": 16.4,
-      "max6": 19.6,
-      "model_now": 20.1,
+      "avg24": 16.6,
+      "max6": 18.8,
+      "model_now": 19.6,
       "source": "measured",
       "station": {
         "id": "19t",
@@ -145,8 +145,8 @@
       "short": "TNI",
       "push_label": "จุดเฝ้า TNI (สถาบันเทคโนโลยีไทย-ญี่ปุ่น)",
       "watch": true,
-      "now": 29.9,
-      "avg3": 31.2,
+      "now": 29.1,
+      "avg3": 30.1,
       "level": 2,
       "label": "ปานกลาง",
       "source": "measured",
@@ -154,7 +154,7 @@
         "id": "bkp71t",
         "name": "สำนักงานเขตสวนหลวง",
         "km": 2.6,
-        "time": "2027-01-02T22:00:00+07:00"
+        "time": "2027-01-02T23:00:00+07:00"
       }
     },
     {
@@ -179,7 +179,7 @@
   "alert_level": 3,
   "push": {
     "last_decision": {
-      "time": "2027-01-02T22:54:00.698716+07:00",
+      "time": "2027-01-02T23:09:01.305198+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 3,
