@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-02T09:22:23.910913+07:00",
+  "generated_at": "2027-01-02T09:37:23.306790+07:00",
   "source": "Air4Thai (ค่าวัดจริง คพ.) เมื่อมีสถานีใกล้และข้อมูลสด มิฉะนั้นใช้ Open-Meteo CAMS (แบบจำลอง)",
   "thresholds": {
     "alert_min_level": 3,
@@ -179,7 +179,7 @@
   "alert_level": 4,
   "push": {
     "last_decision": {
-      "time": "2027-01-02T09:22:23.910913+07:00",
+      "time": "2027-01-02T09:37:23.306790+07:00",
       "action": "skipped",
       "reason": "แจ้งเตือนระดับนี้ไปแล้ว",
       "level": 4,
@@ -364,6 +364,6 @@
   "iqair": {
     "configured": true,
     "ok": true,
-    "generated_at": "2027-01-02T09:22:23.910913+07:00"
+    "generated_at": "2027-01-02T09:37:23.306790+07:00"
   }
 }
