@@ -876,6 +876,8 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 .tw-pill:active{transform:translateY(2px)}
 .tw-chart{background:#fbfaf7;border:1px solid #d9ebea;border-radius:14px;padding:6px 4px;overflow:hidden}
 .tw-svg{width:100%;height:auto;display:block;font-family:inherit}
+.tw-mapframe{display:block;width:100%;height:640px;border:0;border-radius:16px;margin-top:8px;background:#d7ebeb}
+@media (max-width:640px){.tw-mapframe{height:600px}}
 .tw-leg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 8px 2px;font-size:11.5px;font-weight:700;color:#4b6166}.tw-leg i{display:inline-block;width:18px;border-top:2px dashed;vertical-align:middle;margin-right:4px}
 .tw-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #d9ebea}
 .tw-tbl{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;background:#fff}
@@ -973,7 +975,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
 <div class="app"><div class="shell">
 <section class="panel">
   <div class="headbar"><h1><img class="mascot-mini" src="character-girl-hd.png" alt="น้องมายด์"><span>น้องมายด์เฝ้าภัย สมุทรปราการ 💗</span></h1>
-    <div class="sub">วิเคราะห์ฝนและฝุ่น PM10 / PM2.5 / PM1.0 / PM0.1 • O₃ CO NO₂ SO₂ UV • แผนที่ 3 มิติ • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b>v13.4 • Clear View</b></div>
+    <div class="sub">วิเคราะห์ฝนและฝุ่น PM10 / PM2.5 / PM1.0 / PM0.1 • O₃ CO NO₂ SO₂ UV • แผนที่ 3 มิติ • เรดาร์ TMD + ภาพเมฆดาวเทียม + พยากรณ์รายจุด • <b>v13.5 • Clear View</b></div>
   </div>
 
   <nav class="page-tabs" id="pageTabs" role="tablist" aria-label="เลือกหน้าข้อมูล">
@@ -981,7 +983,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
     <button type="button" role="tab" data-page="rain" class="on" aria-selected="true">🌧️ ข้อมูลฝน</button>
     <button type="button" role="tab" data-page="pm" aria-selected="false">😷 ฝุ่นและมลพิษ</button>
   </nav>
-  <div class="menu-credit" id="menuCredit">👨‍⚕️ พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> สสจ.สมุทรปราการ • <b>Version 13.4</b> • อัปเดต 2 มกราคม 2570 เวลา 16:41 น.</div>
+  <div class="menu-credit" id="menuCredit">👨‍⚕️ พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> สสจ.สมุทรปราการ • <b>Version 13.5</b> • อัปเดต 2 มกราคม 2570 เวลา 17:13 น.</div>
   <div class="gps-bar" id="gpsBar">
     <div class="gps-row"><button type="button" id="gpsBtn">📍 ใช้ตำแหน่งของฉัน</button><button type="button" id="gpsMap">🗺️ เลือกบนแผนที่</button><select id="gpsManual" aria-label="เลือกอำเภอเอง"></select><button type="button" id="gpsClear">ล้าง</button></div>
     <div class="gps-msg" id="gpsMsg" style="margin-top:6px"></div>
@@ -1225,7 +1227,7 @@ sup.rf{font-size:9.5px;font-weight:900;color:#6f8f3a}
   </div>
   <div class="footer">ข้อมูลเรดาร์/ดาวเทียม: TMD + JMA Himawari • พยากรณ์รายจุด: พยากรณ์อากาศ • ระบบวิเคราะห์ฝน <span class="app-version-slot">v10 Final Accuracy</span> • 30 AUG 2026</div>
   <div class="ga-note">📊 แอปนี้ใช้ Google Analytics นับจำนวนผู้เข้าใช้และเมนูที่เปิด (ไม่เก็บชื่อหรือพิกัดของคุณ) • พิกัด GPS เก็บไว้ในเครื่องนี้เท่านั้น</div>
-  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 13.4</b> • ปรับปรุงล่าสุด 2 มกราคม 2570 เวลา 16:41 น. (2 JAN 2027) • v13.4 หน้า 🌀 น้ำทะเลหนุน ใช้ตารางน้ำไฟล์กลางชุดเดียวกับแอปน้องมายด์เฝ้าน้ำหนุน (กรมอุทกศาสตร์ สถานีป้อมพระจุลฯ และปากน้ำบางปะกง) อัปเดตพร้อมกันทุกวันที่ 25 และแสดงแบบเดียวกัน: ระดับน้ำตอนนี้ ยอดน้ำถัดไป นับถอยหลัง วันที่น้ำสูงสุดใน 7 วัน ช่วงควรเลี่ยงขับรถริมน้ำ ค่าปรับลม ความกดอากาศ น้ำเหนือ เลือกได้ 11 จุด (ปากน้ำ พระสมุทรเจดีย์ คลองด่าน) กราฟ 7 วันสีไล่ตามระดับเสี่ยง และตารางเวลาเสี่ยงรายวัน • แผนที่และระดับภัยของหมวดนี้รวมระดับน้ำหนุนด้วย • v13.3 ย้ายปุ่ม 🌀 น้ำทะเลหนุน มาต่อจากปุ่ม 🌊 น้ำท่วม • หน้าน้ำทะเลหนุนมีปุ่มเปิดแอปน้องมายด์เฝ้าน้ำหนุน ปากน้ำ–พระสมุทรเจดีย์ • v13.2 หน้าข้อมูลฝนเรียงการ์ดจุดเฝ้าพิเศษใหม่: สสจ.สมุทรปราการ (อ.เมืองสมุทรปราการ) ขึ้นก่อน ตามด้วยสถาบันเทคโนโลยีไทย-ญี่ปุ่น • v13.1 ใส่เครดิตผู้พัฒนา เวอร์ชัน และเวลาอัปเดตใต้เมนู • หน้าภาพรวมภัยเรียงการ์ดจุดเฝ้าพิเศษใหม่: สสจ.สมุทรปราการ (อ.เมืองสมุทรปราการ) ขึ้นก่อน ตามด้วยสถาบันเทคโนโลยีไทย-ญี่ปุ่น • v13.0.1 โหมด IQAir บอกชัดว่าค่าเป็นของ IQAir และอำเภอที่ IQAir ไม่มีค่าสดให้กดกลับ Air4Thai • v13.0 แผนที่ฝุ่น 2 มิติและ 3 มิติมีปุ่มเลือกแหล่งค่าฝุ่นทีละแบบ: 🏢 Air4Thai (ค่าเริ่มต้น) หรือ 🌐 IQAir สี ค่า ป้ายจุดอ้างอิง เวลา และแท่งวิบวับของจุดเฝ้า TNI กับ สสจ. เปลี่ยนตามแหล่งที่เลือก (IQAir มีเฉพาะ PM2.5) • v12.9.1 ขยายกรอบแผนที่ฝุ่นให้เห็นแท่งวิบวับและป้ายของจุด TNI เต็มแท่ง • v12.9 เพิ่มจุดเฝ้าพิเศษที่ 2 สำนักงานสาธารณสุขจังหวัดสมุทรปราการ (ซ.อัศวนนท์ 35 ต.ปากน้ำ) ครบทุกหมวดเหมือน TNI: การ์ดหน้าภาพรวมภัย ฝนรายจุด ค่าฝุ่นจากสถานีใกล้สุดพร้อมป้ายและเวลา แท่งวิบวับบนแผนที่ และแจ้งเตือน Push ฝุ่นและฝน • IQAir ของจุดนี้ใช้ค่าร่วมกับอำเภอเมืองฯ (ห่างกันราว 1.2 กม.) จึงยังดึง 7 จุดเท่าเดิม ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี • v12.8 จุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (TNI) เข้าเงื่อนไขแจ้งเตือน Push แล้ว ทั้งฝุ่น PM2.5 (เกิน 37.5 µg/m³) และฝน (เกณฑ์เดียวกับอำเภอ) ข้อความเตือนระบุชื่อจุดชัดเจน • เพิ่มแท่งเรืองแสงวิบวับที่จุด TNI บนแผนที่ฝุ่นและแผนที่ภัยทุกหมวด ทั้ง 2 มิติและ 3 มิติ สีตามระดับ • v12.7.1 แก้แผนที่ฝุ่น 2 มิติให้แสดงป้ายสถานีครบทุกจุดและป้ายจุดเฝ้า TNI (วงน้ำเงิน) • v12.7 เพิ่มจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (ถ.พัฒนาการ สวนหลวง) ในทุกหมวดภัย: การ์ดจุดเฝ้าในหน้าภาพรวมภัย ฝนรายจุดในหน้าฝน ค่าฝุ่นจากสถานี Air4Thai ใกล้สุดพร้อมป้ายบนแผนที่ฝุ่น และหมุดบนแผนที่ภัยรายหมวด • IQAir ดึง 7 จุด 3 รอบ/ชม. ช่วง 05:00–18:00 น. (ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ (สสจ.สมุทรปราการ)</div>
+  <div class="footer credit" id="appCredit">น้องมายด์เฝ้าภัย สมุทรปราการ • <b>Version 13.5</b> • ปรับปรุงล่าสุด 2 มกราคม 2570 เวลา 17:13 น. (2 JAN 2027) • v13.5 แผนที่หน้า 🌀 น้ำทะเลหนุน เป็นแผนที่ 3 มิติตัวเดียวกับแอปน้องมายด์เฝ้าน้ำหนุน (ผิวน้ำยกตามระดับน้ำ เรือ 3 มิติ สะพาน หอชมเมือง ปุ่มดูระดับน้ำตอนนี้/ยอดน้ำ 24 ชม./สูงสุด 7 วัน/เล่น 72 ชม.) เปลี่ยนจุดตามปุ่มเลือกจุดริมตลิ่ง • v13.4 หน้า 🌀 น้ำทะเลหนุน ใช้ตารางน้ำไฟล์กลางชุดเดียวกับแอปน้องมายด์เฝ้าน้ำหนุน (กรมอุทกศาสตร์ สถานีป้อมพระจุลฯ และปากน้ำบางปะกง) อัปเดตพร้อมกันทุกวันที่ 25 และแสดงแบบเดียวกัน: ระดับน้ำตอนนี้ ยอดน้ำถัดไป นับถอยหลัง วันที่น้ำสูงสุดใน 7 วัน ช่วงควรเลี่ยงขับรถริมน้ำ ค่าปรับลม ความกดอากาศ น้ำเหนือ เลือกได้ 11 จุด (ปากน้ำ พระสมุทรเจดีย์ คลองด่าน) กราฟ 7 วันสีไล่ตามระดับเสี่ยง และตารางเวลาเสี่ยงรายวัน • แผนที่และระดับภัยของหมวดนี้รวมระดับน้ำหนุนด้วย • v13.3 ย้ายปุ่ม 🌀 น้ำทะเลหนุน มาต่อจากปุ่ม 🌊 น้ำท่วม • หน้าน้ำทะเลหนุนมีปุ่มเปิดแอปน้องมายด์เฝ้าน้ำหนุน ปากน้ำ–พระสมุทรเจดีย์ • v13.2 หน้าข้อมูลฝนเรียงการ์ดจุดเฝ้าพิเศษใหม่: สสจ.สมุทรปราการ (อ.เมืองสมุทรปราการ) ขึ้นก่อน ตามด้วยสถาบันเทคโนโลยีไทย-ญี่ปุ่น • v13.1 ใส่เครดิตผู้พัฒนา เวอร์ชัน และเวลาอัปเดตใต้เมนู • หน้าภาพรวมภัยเรียงการ์ดจุดเฝ้าพิเศษใหม่: สสจ.สมุทรปราการ (อ.เมืองสมุทรปราการ) ขึ้นก่อน ตามด้วยสถาบันเทคโนโลยีไทย-ญี่ปุ่น • v13.0.1 โหมด IQAir บอกชัดว่าค่าเป็นของ IQAir และอำเภอที่ IQAir ไม่มีค่าสดให้กดกลับ Air4Thai • v13.0 แผนที่ฝุ่น 2 มิติและ 3 มิติมีปุ่มเลือกแหล่งค่าฝุ่นทีละแบบ: 🏢 Air4Thai (ค่าเริ่มต้น) หรือ 🌐 IQAir สี ค่า ป้ายจุดอ้างอิง เวลา และแท่งวิบวับของจุดเฝ้า TNI กับ สสจ. เปลี่ยนตามแหล่งที่เลือก (IQAir มีเฉพาะ PM2.5) • v12.9.1 ขยายกรอบแผนที่ฝุ่นให้เห็นแท่งวิบวับและป้ายของจุด TNI เต็มแท่ง • v12.9 เพิ่มจุดเฝ้าพิเศษที่ 2 สำนักงานสาธารณสุขจังหวัดสมุทรปราการ (ซ.อัศวนนท์ 35 ต.ปากน้ำ) ครบทุกหมวดเหมือน TNI: การ์ดหน้าภาพรวมภัย ฝนรายจุด ค่าฝุ่นจากสถานีใกล้สุดพร้อมป้ายและเวลา แท่งวิบวับบนแผนที่ และแจ้งเตือน Push ฝุ่นและฝน • IQAir ของจุดนี้ใช้ค่าร่วมกับอำเภอเมืองฯ (ห่างกันราว 1.2 กม.) จึงยังดึง 7 จุดเท่าเดิม ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี • v12.8 จุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (TNI) เข้าเงื่อนไขแจ้งเตือน Push แล้ว ทั้งฝุ่น PM2.5 (เกิน 37.5 µg/m³) และฝน (เกณฑ์เดียวกับอำเภอ) ข้อความเตือนระบุชื่อจุดชัดเจน • เพิ่มแท่งเรืองแสงวิบวับที่จุด TNI บนแผนที่ฝุ่นและแผนที่ภัยทุกหมวด ทั้ง 2 มิติและ 3 มิติ สีตามระดับ • v12.7.1 แก้แผนที่ฝุ่น 2 มิติให้แสดงป้ายสถานีครบทุกจุดและป้ายจุดเฝ้า TNI (วงน้ำเงิน) • v12.7 เพิ่มจุดเฝ้าพิเศษ สถาบันเทคโนโลยีไทย-ญี่ปุ่น (ถ.พัฒนาการ สวนหลวง) ในทุกหมวดภัย: การ์ดจุดเฝ้าในหน้าภาพรวมภัย ฝนรายจุดในหน้าฝน ค่าฝุ่นจากสถานี Air4Thai ใกล้สุดพร้อมป้ายบนแผนที่ฝุ่น และหมุดบนแผนที่ภัยรายหมวด • IQAir ดึง 7 จุด 3 รอบ/ชม. ช่วง 05:00–18:00 น. (ราว 8,500 ครั้ง/เดือน อยู่ในโควตาฟรี) • v12.6 หน้าภาพรวมภัยเพิ่มหมวดเตือนฝุ่น PM2.5 เป็นหมวดแรก (ค่าวัดจริง Air4Thai รายอำเภอ ระดับเตือน เวลาของค่า และค่า IQAir ประกอบ) รวมเป็น 12 หมวด • v12.5.1 บนมือถือป้ายจุดอ้างอิงย่อให้เล็กลงไม่บังค่าฝุ่น แตะป้ายเพื่อดูชื่อจุดเต็มและเวลา มีปุ่มซ่อน/แสดงป้าย • v12.5 แผนที่ฝุ่น (PM10 PM2.5 PM1.0) แสดงป้ายจุดอ้างอิงของแต่ละค่า: สถานี Air4Thai เซ็นเซอร์ AirGradient และจุดวัด IQAir พร้อมเวลาของค่า และเส้นประจากอำเภอไปยังสถานีที่ใช้ค่า • v12.4.3 เปิดใช้ค่าจาก IQAir (AirVisual) เทียบกับ Air4Thai ช่วง 05:00–18:00 น. ทุก 15 นาที • v12.4.2 เตรียมส่วน IQAir ให้ดึงเฉพาะ 05:00–18:00 น. ทุก 15 นาที (6 จุดใกล้แต่ละอำเภอ ไม่เกินโควตาฟรี) ยังซ่อนไว้จนกว่าจะใส่คีย์ • v12.4.1 ใช้ Air4Thai (กรมควบคุมมลพิษ) เป็นแหล่งค่าฝุ่นหลัก ซ่อนส่วน IQAir ไว้จนกว่าจะมีคีย์ • v12.4 แก้ค่าฝุ่นไม่ตรง: ระบบดึงข้อมูลอัตโนมัติวนทำงานต่อเนื่อง (ฝนทุก 5 นาที ฝุ่นทุก 15 นาที) ไม่ต้องรอรอบของ GitHub ที่มักเลื่อนไปหลายชั่วโมง • เพิ่มค่าเทียบ US AQI แบบที่แอป IQAir แสดง (รองรับดึงค่าจาก IQAir เมื่อมีคีย์) • แสดงว่าเครื่องนี้ลงทะเบียนรับ Push จริงหรือยัง พร้อมจำนวนเครื่องที่ส่งถึงจาก OneSignal • เวลาสถานีแสดงเป็นเวลาไทยเสมอ • v12.3 จัดลำดับฝุ่นในแผนที่ ปุ่มเลือก ป้ายอำเภอ และการ์ดสถานี เป็น PM10 → PM2.5 → PM1.0 → PM0.1 แล้วตามด้วย O₃ CO NO₂ SO₂ และ UV • v12.2 เมนู ฝุ่น/เคมี/กลิ่น เปลี่ยนเป็น ☣️ สารพิษต่างๆ ใช้ข้อมูลจากแอปน้องมายด์เฝ้าแม่น้ำ (ผลตรวจ 64 จุด + ข่าวล่าสุด) บนแผนที่ GeoType3D • v12.1 แผนที่หน้าภัยทุกหมวดและหน้าต่างเลือกตำแหน่งเป็นแบบ GeoType3D (อาคาร 3 มิติเมื่อซูมใกล้) • v12.0 เพิ่มฝุ่น PM1.0 และมลพิษ O₃ NO₂ CO SO₂ UV พร้อมผลต่อสุขภาพและอ้างอิง • แผนที่ 3 มิติแบบ GeoType3D เห็นทุกค่าในแผนที่เดียว • ธีมชาเขียวมัทฉะนมร้อน<br>พัฒนาโดย <b>ภก.จีรภัทร พลายงาม</b> • สำนักงานสาธารณสุขจังหวัดสมุทรปราการ (สสจ.สมุทรปราการ)</div>
   <div class="footer"><button type="button" class="linkbtn" id="replayIntro">🎬 ดูอินโทรน้องมายด์อีกครั้ง</button></div>
 </section>
 </div></div>
@@ -2587,10 +2589,34 @@ function twCardHTML(){
  <div class="tw-src">📄 <b>ที่มา:</b> ตารางทำนายน้ำขึ้นน้ำลง กรมอุทกศาสตร์ กองทัพเรือ ${stN} · ตารางช่วง ${twDY(TW.S[stK])} – ${twDY(TW.E[stK])} · ตารางอัปเดต ${TW.upd[stK]||'–'} (ไฟล์กลาง tide-paknam.json ของแอปเฝ้าน้ำหนุน อัปเดตทุกวันที่ 25)<br>🌀 ลม ความกดอากาศ ฝน น้ำเหนือ: Open-Meteo · ${TW.liveAt?`ดึงล่าสุด ${twDY(TW.liveAt)} ${twT(TW.liveAt)} น.`:'ยังดึงไม่ได้ ใช้ตารางอย่างเดียว'} · คำนวณใหม่ ${twT(Date.now())} น. (เวลาไทย)</div>
 </div>`}
 function twBind(){const card=$('twCard');if(!card)return;
- card.querySelectorAll('[data-twspot]').forEach(b=>b.onclick=()=>{TW.spot=twSpot(b.dataset.twspot);try{localStorage.setItem('nf.tideSpot',JSON.stringify(TW.spot.id))}catch(e){}ga('tide_spot',{spot:TW.spot.id});twRedraw()});
+ card.querySelectorAll('[data-twspot]').forEach(b=>b.onclick=()=>{TW.spot=twSpot(b.dataset.twspot);try{localStorage.setItem('nf.tideSpot',JSON.stringify(TW.spot.id))}catch(e){}ga('tide_spot',{spot:TW.spot.id});twRedraw();twMapSpot(TW.spot.id)});
  card.querySelectorAll('[data-twspan]').forEach(b=>b.onclick=()=>{TW.span=+b.dataset.twspan;twRedraw()})}
 function twRedraw(){const card=$('twCard');if(!card)return;const y=window.scrollY;const w=document.createElement('div');w.innerHTML=twCardHTML();card.replaceWith(w.firstElementChild);twBind();window.scrollTo(0,y)}
 setInterval(()=>{if(D.tide&&$('twCard')&&!document.hidden)twRedraw()},60000);
+/* v13.5 แผนที่หน้าน้ำทะเลหนุน = แผนที่ 3 มิติตัวเดียวกับแอปน้องมายด์เฝ้าน้ำหนุน (ฝัง TideWatch.html?embed=map)
+   วางในกล่องที่ไม่ถูกวาดใหม่ทุกครั้งที่อัปเดตข้อมูล แผนที่จึงไม่โหลดซ้ำ และสลับจุดตามปุ่มเลือกจุดของการ์ดน้ำหนุน */
+const TIDE_MAP=TIDE_APP+'?embed=map';
+function twHost(el,c){
+ let host=$('twMapHost'),body=$('hzBody');
+ if(!host||!body||host.parentNode!==el){el.innerHTML='<div id="twMapHost" style="display:none"></div><div id="hzBody"></div>';host=$('twMapHost');body=$('hzBody')}
+ const on=c.id==='surge';host.style.display=on?'':'none';
+ if(on&&!$('twMapFrame')){
+  const sp=twCur().id;
+  host.innerHTML=`<div class="card pm-card tw-mapcard"><div class="province-title">🗺️ แผนที่ 3 มิติ น้ำทะเลหนุน <small class="tw-from">แผนที่ตัวเดียวกับแอปน้องมายด์เฝ้าน้ำหนุน</small></div>
+  <div class="province-note">ผิวน้ำเจ้าพระยายกตัวตามระดับน้ำ เกิน 3 ม. ล้นตลิ่ง มีเรือ 3 มิติแล่นตามร่องน้ำ สะพาน หอชมเมือง และจุดสำคัญตามตำแหน่งจริง • กดปุ่มด้านล่างแผนที่เพื่อดูระดับน้ำตอนนี้ ยอดน้ำ 24 ชม. สูงสุด 7 วัน หรือเล่น 72 ชม. • เปลี่ยนจุดได้ที่ “เลือกจุดริมตลิ่ง” ในการ์ดถัดไป</div>
+  <iframe id="twMapFrame" class="tw-mapframe" src="${TIDE_MAP}&spot=${encodeURIComponent(sp)}" title="แผนที่ 3 มิติ น้องมายด์เฝ้าน้ำหนุน" loading="lazy" allow="fullscreen"></iframe>
+  <div class="province-note" style="margin-top:6px"><a href="${TIDE_APP}" target="_blank" rel="noopener">เปิดแอปน้องมายด์เฝ้าน้ำหนุนเต็มหน้าจอ →</a></div></div>`;
+ }
+ return body;
+}
+function twMapSpot(id){const f=$('twMapFrame');if(f&&f.contentWindow)try{f.contentWindow.postMessage({twEmbed:'spot',id},location.origin)}catch(e){}}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.twEmbed!=='state')return;const f=$('twMapFrame');if(!f||e.source!==f.contentWindow)return;
+ if(e.data.h>200)f.style.height=Math.min(1100,e.data.h)+'px';
+ const sp=e.data.spot;if(!sp||!TW_SPOTS.some(x=>x.id===sp))return;const cur=twCur().id,first=TW.mapSpot==null,changed=!first&&sp!==TW.mapSpot;TW.mapSpot=sp;
+ if(sp===cur)return;
+ if(changed){TW.spot=twSpot(sp);try{localStorage.setItem('nf.tideSpot',JSON.stringify(sp))}catch(_){}twRedraw()} /* ผู้ใช้กดเปลี่ยนจุดในแผนที่ (เช่น ปุ่มคลองด่าน) */
+ else twMapSpot(cur); /* แผนที่ยังค้างจุดเก่า ให้ตามจุดที่เลือกในการ์ด */});
+
 let _twRz=0;window.addEventListener('resize',()=>{clearTimeout(_twRz);_twRz=setTimeout(()=>{if(D.tide&&$('twCard'))twRedraw()},300)});
 
 const F={tide:fTide,tox:fTox,wx:fWx,marine:fMarine,quake:fQuake,fire:fFire,air:async()=>{await airFetch(false);T.air=air.t}};
@@ -2869,8 +2895,8 @@ function renderHzPage(){
  const times=c.live.map(k=>k==='air'?air.t:T[k]).filter(Boolean);
  const tt=times.length?`ดึงข้อมูลเมื่อ ${hhmm(new Date(Math.max(...times.map(d=>d.getTime()))))} น.`:(live?'ยังไม่ได้ดึงข้อมูล':'ไม่มีข้อมูลสดอัตโนมัติ');
  const links=c.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener" data-hz="${c.id}" data-host="${S[k][1].split('/')[2]}">${esc(S[k][0])}</a>`).join(' • ');
- el.innerHTML=`
- ${live?`<div class="card pm-card"><div class="province-title">🗺️ แผนที่${esc(c.t)}</div><div class="province-note">${(()=>{try{return g3.miniFail}catch(e){return true}})()?(c.id==='dust'?'จุดสีแต่ละจุดคือเหตุการณ์สารพิษจากแอปเฝ้าแม่น้ำ':'วงกลมสีแสดงระดับรายอำเภอ'):(c.id==='dust'?'แผนที่ 3 มิติแบบ GeoType3D: แท่งสีคือเหตุการณ์สารพิษ แท่งสูงคือเกินเกณฑ์ • ซูมใกล้จะเห็นอาคาร 3 มิติ':'แผนที่ 3 มิติแบบ GeoType3D: แท่งอำเภอสูงและสีตามระดับภัย • ป้ายตัวเลขคือค่าของอำเภอ • ซูมใกล้จะเห็นอาคาร 3 มิติ')} แตะเพื่อดูรายละเอียด • 📍 คือตำแหน่งของคุณ</div><div id="hzMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div><div class="pm-legend">${L_.map((t,i)=>`<div><i style="background:${LVC[i]}"></i>${t.slice(2)}</div>`).join('')}</div></div>`:''}
+ const body=twHost(el,c);body.innerHTML=`
+ ${live&&c.id!=='surge'?`<div class="card pm-card"><div class="province-title">🗺️ แผนที่${esc(c.t)}</div><div class="province-note">${(()=>{try{return g3.miniFail}catch(e){return true}})()?(c.id==='dust'?'จุดสีแต่ละจุดคือเหตุการณ์สารพิษจากแอปเฝ้าแม่น้ำ':'วงกลมสีแสดงระดับรายอำเภอ'):(c.id==='dust'?'แผนที่ 3 มิติแบบ GeoType3D: แท่งสีคือเหตุการณ์สารพิษ แท่งสูงคือเกินเกณฑ์ • ซูมใกล้จะเห็นอาคาร 3 มิติ':'แผนที่ 3 มิติแบบ GeoType3D: แท่งอำเภอสูงและสีตามระดับภัย • ป้ายตัวเลขคือค่าของอำเภอ • ซูมใกล้จะเห็นอาคาร 3 มิติ')} แตะเพื่อดูรายละเอียด • 📍 คือตำแหน่งของคุณ</div><div id="hzMap" class="pm-map"><div class="pm-map-fail">กำลังโหลดแผนที่…</div></div><div class="pm-legend">${L_.map((t,i)=>`<div><i style="background:${LVC[i]}"></i>${t.slice(2)}</div>`).join('')}</div></div>`:''}
  ${c.id==='surge'?twCardHTML():''}
  <div class="card pm-card"><div class="province-title">${c.i} ${esc(c.t)} ${chip}</div>
   <div class="province-note">📍 จุดอ้างอิง: ${esc(rp.label)}${rp.user?'':' — กด “ใช้ตำแหน่งของฉัน” ด้านบนเพื่อเตือนตามพิกัดคุณ'}</div>
@@ -2893,10 +2919,10 @@ function renderHzPage(){
  if(c.id==='surge')twBind();
  el.querySelectorAll('a[data-hz]').forEach(a=>a.addEventListener('click',()=>ga('source_click',{hazard:a.dataset.hz,host:a.dataset.host})));
  let _g3m=false;try{_g3m=!g3.miniFail}catch(e){}
- if(live&&_g3m){
+ if(live&&_g3m&&c.id!=='surge'){
   const mel0=$('hzMap');
   g3Mini(mel0,b,()=>curHz===c.id&&tok===hzTok).then(m=>{if(m){hzMap=m}}).catch(()=>{g3.miniFail=true;if(curHz===c.id&&tok===hzTok)renderHzPage()});
- }else if(live&&typeof loadLeaflet==='function'){
+ }else if(live&&c.id!=='surge'&&typeof loadLeaflet==='function'){
   loadLeaflet().then(()=>{
    const mel=$('hzMap');if(!mel||curHz!==c.id||tok!==hzTok)return;
    mel.innerHTML='';
